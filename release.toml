@@ -1,4 +1,3 @@
-# Alpha.6 is republished as the first release of the public repository (sbddesign/tally).
-# Reset publication_ready to false in the first commit after it is published.
+# Alpha.6 is published. The next candidate must establish readiness in its own reviewed PR.
 tag = "v0.1.0-alpha.6"
-publication_ready = true
+publication_ready = false
