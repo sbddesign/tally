@@ -6,8 +6,15 @@ import { render, check, readConfig, PRIVATE_LEAKS } from "../lib.mjs";
 const index = readFileSync(new URL("../src/index.html", import.meta.url), "utf8");
 const config = JSON.parse(readFileSync(new URL("../site.config.json", import.meta.url), "utf8"));
 
-test("the committed flag starts off", () => {
-  assert.equal(config.public, false);
+test("the committed config is the public build, with a licence, and it passes the build checks", () => {
+  assert.equal(config.public, true);
+  const { isPublic, licence } = readConfig(config);
+  assert.equal(licence, "MIT");
+  const html = render(index, isPublic, licence);
+  assert.deepEqual(check(html, isPublic), []);
+  assert.match(html, /href="https:\/\/github.com\/sbddesign\/tally\/releases">Get it<\/a>/);
+  assert.match(html, /open source under the\s+MIT licence/);
+  assert.doesNotMatch(html, /coming soon|invited technical testers/);
 });
 
 test("a private build of the real page has no repository link or open-source wording", () => {
