@@ -1,0 +1,137 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Import into {{ title }}{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Account"><a href="/balances">Balances</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/accounts/{{ name }}">{{ title }}</a></nav>
+  <header class="page-head">
+    <div>
+      <h1 class="page-title">Import into {{ title }}</h1>
+      <p class="page-sub"><code class="path">{{ name }}</code></p>
+    </div>
+  </header>
+
+  {% if step == "none" %}
+    <div class="error" role="alert">{{ error }}</div>
+    <p><a class="textlink" href="/accounts/{{ name }}">Back to {{ title }}{{ icon("chevron") }}</a></p>
+
+  {% elif step == "upload" %}
+    <p class="lede">Upload the CSV your provider exports. You will match its columns to date, amount and description next, and see the transactions before anything is written to the books.</p>
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    <form class="map-form form-page" method="post" action="/accounts/{{ name }}/import" enctype="multipart/form-data">
+      <div class="field field-wide">
+        <label for="import-file">CSV file</label>
+        <input id="import-file" class="input" type="file" name="file" accept=".csv,text/csv" required>
+        <span class="hint">Any layout works. Only this account's side of each row is read; the other side is booked as uncategorized until it is sorted.</span>
+      </div>
+      <div class="field-row actions">
+        <button type="submit" class="btn btn-primary">{{ icon("arrow-in") }}Upload</button>
+        <a class="btn btn-quiet" href="/accounts/{{ name }}">Cancel</a>
+      </div>
+    </form>
+
+  {% else %}
+    <section class="import-step" aria-labelledby="sample-title">
+      <h2 class="section-title" id="sample-title">1 · What the file looks like</h2>
+      <p class="muted small">{{ file }} · first {{ sample.rows | length }} rows{% if sample.encoding != "utf-8" %} · <span class="tone-bad">not UTF-8 encoded; hledger may not read it as-is</span>{% endif %}</p>
+      <div class="grid-wrap">
+        <table class="grid">
+          <thead><tr>{% for col in sample.columns %}<th scope="col">{{ col or "(blank)" }}</th>{% endfor %}</tr></thead>
+          <tbody>{% for row in sample.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="import-step" aria-labelledby="map-title">
+      <h2 class="section-title" id="map-title">2 · Which column is which</h2>
+      {# `required` puts the HTML attribute on the select; the amount columns skip it because a hidden required
+         field would block the form, so they only drop the "(optional)" hint and are checked server-side. #}
+      {% macro colselect(id, role, label, required=False, optional=True) %}
+      <div class="field">
+        <label for="{{ id }}">{{ label }}{% if optional and not required %} <span class="muted">(optional)</span>{% endif %}</label>
+        <span class="select-wrap">
+          <select id="{{ id }}" name="{{ role }}" class="select"{% if required %} required{% endif %}>
+            <option value="">{% if required %}Choose a column…{% else %}None{% endif %}</option>
+            {% for col in sample.columns %}<option value="{{ loop.index0 }}"{% if mapping.get(role) | string == loop.index0 | string %} selected{% endif %}>{{ col or "column " ~ loop.index }}</option>{% endfor %}
+          </select>
+          {{ icon("chevron-down", "i select-icon") }}
+        </span>
+      </div>
+      {% endmacro %}
+      <form class="map-form form-page" method="post" action="/accounts/{{ name }}/import/{{ file }}/preview" data-mapping-form>
+        {{ colselect("map-date", "date", "Date", True) }}
+        <div class="field">
+          <label for="map-date-format">Date format</label>
+          <span class="select-wrap">
+            <select id="map-date-format" name="date_format" class="select">
+              {% for fmt, example in date_formats %}<option value="{{ fmt }}"{% if mapping.get("date_format", date_formats[0][0]) == fmt %} selected{% endif %}>{{ example }}</option>{% endfor %}
+            </select>
+            {{ icon("chevron-down", "i select-icon") }}
+          </span>
+        </div>
+        {{ colselect("map-description", "description", "Description", True) }}
+        <div class="field">
+          <label for="map-amount-mode">Amounts</label>
+          <span class="select-wrap">
+            <select id="map-amount-mode" name="amount_mode" class="select" data-amount-mode>
+              {% for mode, label in amount_modes.items() %}<option value="{{ mode }}"{% if mapping.get("amount_mode", "signed_in") == mode %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+            {{ icon("chevron-down", "i select-icon") }}
+          </span>
+        </div>
+        <div data-mode="signed"{% if mapping.get("amount_mode") == "in_out" %} hidden{% endif %}>{{ colselect("map-amount", "amount", "Amount", optional=False) }}</div>
+        <div data-mode="in_out"{% if mapping.get("amount_mode") != "in_out" %} hidden{% endif %}>{{ colselect("map-in", "amount_in", "Money in", optional=False) }}</div>
+        <div data-mode="in_out"{% if mapping.get("amount_mode") != "in_out" %} hidden{% endif %}>{{ colselect("map-out", "amount_out", "Money out", optional=False) }}</div>
+        {{ colselect("map-id", "id", "Transaction id") }}
+        {{ colselect("map-memo", "memo", "Memo") }}
+        <div class="field">
+          <label for="map-decimal-mark">Decimal mark</label>
+          <span class="select-wrap">
+            <select id="map-decimal-mark" name="decimal_mark" class="select">
+              {% for mark, example in decimal_marks.items() %}<option value="{{ mark }}"{% if mapping.get("decimal_mark", ".") == mark %} selected{% endif %}>{{ example }}</option>{% endfor %}
+            </select>
+            {{ icon("chevron-down", "i select-icon") }}
+          </span>
+        </div>
+        <div class="field">
+          <label for="map-skip">Lines to skip at the top</label>
+          <input id="map-skip" class="input input-amount" type="number" min="0" name="skip" value="{{ mapping.get('skip', sample.header_row) }}">
+          <span class="hint">The header line counts; blank lines don't. Footer rows with totals make the preview fail; remove them from the file.</span>
+        </div>
+        <div class="field-row actions">
+          <button type="submit" class="btn btn-primary">Preview</button>
+          <a class="btn btn-quiet" href="/accounts/{{ name }}/import">Choose another file</a>
+        </div>
+        {% if error %}<div class="error field-row" role="alert">{{ error }}</div>{% endif %}
+      </form>
+    </section>
+
+    {% if preview is not none %}
+    <section class="import-step" aria-labelledby="preview-title">
+      <h2 class="section-title" id="preview-title">3 · What will be imported</h2>
+      {% if preview %}
+      <div class="grid-wrap">
+        <table class="grid">
+          <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="num">Amount</th></tr></thead>
+          <tbody>
+          {% for t in preview[:20] %}
+          <tr><td>{{ t.posted.isoformat() }}</td><td>{{ t.payee }}{% if t.memo %} <span class="muted">· {{ t.memo }}</span>{% endif %}</td><td class="num{% if t.amount < 0 %} tone-neg{% endif %}">{{ t.amount | money(currency) }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if preview | length > 20 %}<p class="feed-note">Showing the first 20 of {{ preview | length | plural("transaction") }}.</p>{% endif %}
+      <p class="muted small">Positive amounts add to the account. Rows with matching identities are imported once. Overlapping statements can also contain separate identical purchases; use the provider’s unique transaction ID when available, and review any warnings.</p>
+      <p class="hint">The source file is retained for future statement processing. After submitting, check this account’s import history for the result.</p>
+      <form method="post" action="/accounts/{{ name }}/import/{{ file }}/run" class="field-row actions">
+        <button type="submit" class="btn btn-primary">{{ icon("check") }}Import {{ preview | length | plural("transaction") }}</button>
+      </form>
+      {% else %}
+      <p class="muted">The file read cleanly but holds no transactions with an amount. Check the amount column, or skip fewer lines.</p>
+      {% endif %}
+      <div id="run-import" class="run-slot"></div>
+    </section>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

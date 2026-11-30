@@ -1,0 +1,17 @@
+{# External accounts of one connector. With oob=true it is swapped in out-of-band by the run_status partial.
+   Each account is its own <tbody>: the row plus its (hidden) editor row, replaced together by the mapping form. #}
+{% set v = vocab(connector_id) %}
+<div class="table-wrap">
+<table class="table links" id="accounts-{{ connector_id }}"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <thead><tr>
+    <th scope="col">{{ v.account }}</th><th scope="col" class="num">{{ v.held }}</th><th scope="col">In the books</th><th scope="col">Status</th><th scope="col" class="col-action"><span class="visually-hidden">Actions</span></th>
+  </tr></thead>
+  {% for link in links %}
+    {% include "partials/link_row.html" %}
+  {% else %}
+  <tbody>
+    <tr><td colspan="5" class="table-empty">No external accounts discovered yet — press Refresh to find them.</td></tr>
+  </tbody>
+  {% endfor %}
+</table>
+</div>

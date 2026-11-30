@@ -1,0 +1,19 @@
+{
+  "source_commit": "3fe02f775900e520c8dd44fbecc4e681dc6711e9",
+  "command": [
+    ".venv/bin/python",
+    "<scratch>/tally-alpha4/run_repeated_completion_probes.py",
+    "--cases",
+    "44",
+    "110",
+    "112",
+    "117",
+    "--repeats",
+    "1",
+    "--out",
+    "<scratch>/tally-alpha4/issue-131-parent-32k/replay.json"
+  ],
+  "started_at": 1790448527.40451,
+  "finished_at": 1790448698.4210172,
+  "returncode": 0
+}

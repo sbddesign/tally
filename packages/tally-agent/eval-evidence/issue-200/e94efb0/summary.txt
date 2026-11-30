@@ -1,0 +1,12 @@
+head e94efb0 start 2026-11-03T11:36:31
+suite exit 0 1166 passed, 7 warnings in 465.16s (0:07:45)
+== test start 2026-11-03T11:55:30
+exit 0 end 2026-11-03T12:06:18
+SCORE 94.0%   perfect 37/41   645s
+report: test.json
+== train start 2026-11-03T12:06:18
+exit 0 end 2026-11-03T12:22:44
+SCORE 98.3%   perfect 47/51   983s
+report: train.json
+head at end e94efb0
+ALLDONE

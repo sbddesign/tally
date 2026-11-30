@@ -1,0 +1,37 @@
+{
+  "source_commit": "dd30581338e92b65931d5bda74fa29904c86a843",
+  "jobs": [
+    {
+      "label": "bulk-repeat",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr120-dd30581-bulk-repeat.log",
+      "report": "<scratch>/tally-backlog-20260924/pr120-dd30581-bulk-repeat.json",
+      "passed": true,
+      "score": 1.0
+    },
+    {
+      "label": "phoenix",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr120-dd30581-phoenix.log",
+      "report": "<scratch>/tally-backlog-20260924/pr120-dd30581-phoenix.json",
+      "passed": true,
+      "score": 1.0
+    },
+    {
+      "label": "lightning",
+      "exit_code": 1,
+      "log": "<scratch>/tally-backlog-20260924/pr120-dd30581-lightning.log",
+      "report": "<scratch>/tally-backlog-20260924/pr120-dd30581-lightning.json",
+      "passed": false,
+      "score": 0.4
+    },
+    {
+      "label": "sat",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr120-dd30581-sat.log",
+      "report": "<scratch>/tally-backlog-20260924/pr120-dd30581-sat.json",
+      "passed": true,
+      "score": 1.0
+    }
+  ]
+}

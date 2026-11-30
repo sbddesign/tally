@@ -1,0 +1,79 @@
+name: prebuilt MCP
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  nixos-mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            system-features = nixos-test benchmark big-parallel kvm
+      - name: Build and export the exact revision
+        run: |
+          python3 deploy/check_release.py
+          nix build .#tally-agent --out-link mcp-result --print-build-logs
+          python3 deploy/build_mcp_bundle.py --package mcp-result --output "$RUNNER_TEMP/mcp-bundle" --revision "$(git rev-parse HEAD)"
+      - name: Install the exported artifact on a fresh NixOS client and read a real server
+        run: |
+          nix build .#checks.x86_64-linux.mcp-install-driver --out-link mcp-driver --print-build-logs
+          mkdir "$RUNNER_TEMP/mcp-evidence"
+          # The default /run/user runtime tmpfs is too small for an isolated Nix store image.
+          mkdir -m 700 "$RUNNER_TEMP/mcp-state"
+          set -o pipefail
+          XDG_RUNTIME_DIR="$RUNNER_TEMP/mcp-state" TALLY_MCP_BUNDLE="$RUNNER_TEMP/mcp-bundle" LOGFILE="$RUNNER_TEMP/mcp-evidence/log.xml" \
+            ./mcp-driver/bin/nixos-test-driver --output_directory "$RUNNER_TEMP/mcp-evidence" \
+            2>&1 | tee "$RUNNER_TEMP/mcp-evidence/console.log"
+      - name: Boot the isolated-store client ten times from fresh disks (#134)
+        run: |
+          nix build .#checks.x86_64-linux.mcp-client-boot-driver --out-link mcp-boot-driver --print-build-logs
+          set -o pipefail
+          # Every VM start writes a fresh multi-gigabyte store.img plus a root disk into its
+          # runtime directory and leaves them behind. The install test's state is not evidence
+          # (its console.log and log.xml already sit in mcp-evidence), so free it first.
+          rm -rf "$RUNNER_TEMP/mcp-state"
+          # Exactly ten boots, no retries; each gets its own runtime directory so no disk or
+          # VM state can carry over, and the first failure stops the loop with its evidence kept.
+          # The state directory is removed after each successful boot to keep the runner's disk
+          # from filling; the console and driver logs are what we retain.
+          for i in $(seq -w 1 10); do
+            dir="$RUNNER_TEMP/mcp-evidence/boot-$i"
+            state="$RUNNER_TEMP/mcp-boot-state-$i"
+            mkdir -p "$dir"
+            mkdir -m 700 "$state"
+            df -h --output=avail,target "$RUNNER_TEMP" | tee "$dir/df-before.txt"
+            XDG_RUNTIME_DIR="$state" LOGFILE="$dir/log.xml" \
+              ./mcp-boot-driver/bin/nixos-test-driver --output_directory "$dir" \
+              2>&1 | tee "$dir/console.log"
+            grep -q "Mounted /sysroot/nix/.ro-store" "$dir/console.log"
+            du -sh "$state" | tee "$dir/state-size.txt"
+            rm -rf "$state"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prebuilt-mcp-x86_64-linux
+          path: ${{ runner.temp }}/mcp-bundle
+          if-no-files-found: error
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prebuilt-mcp-install-evidence
+          path: ${{ runner.temp }}/mcp-evidence
+          retention-days: 3

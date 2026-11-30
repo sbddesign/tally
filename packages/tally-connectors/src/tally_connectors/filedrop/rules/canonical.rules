@@ -1,0 +1,16 @@
+# tally's canonical transaction CSV. Used when a folder has no rules file of its own.
+#
+#   date,amount,description[,id][,memo]
+#   2026-03-31,1250.00,Employer contribution,c-2026q1-1,Q1 match
+#   2026-03-31,-12.50,Admin fee
+#
+# date: YYYY-MM-DD. amount: signed, positive = money into the account.
+# id (optional): a stable identifier from the source; without one tally hashes the row.
+# memo (optional): free text kept as a comment. Missing trailing columns are fine.
+skip 1
+fields date, amount, description, id, memo
+date-format %Y-%m-%d
+account1 assets:filedrop
+code %id
+comment %memo
+decimal-mark .

@@ -1,0 +1,23 @@
+{
+  "source_commit": "5565d08f218f8b8f4278ce4b6b01746a85031252",
+  "jobs": [
+    {
+      "label": "test",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr123-5565d08-test.log",
+      "report": "<scratch>/tally-backlog-20260924/pr123-5565d08-test/ollama__gemma4-e4b-it-qat-test-current.json",
+      "cases": 35,
+      "perfect": 32,
+      "average": 0.9429774436090225
+    },
+    {
+      "label": "imports",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr123-5565d08-imports.log",
+      "report": "<scratch>/tally-backlog-20260924/pr123-5565d08-imports.json",
+      "cases": 4,
+      "perfect": 4,
+      "average": 1.0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}{% if problem %}Invite{% else %}Welcome, {{ name }}{% endif %}{% endblock %}
+{% block scripts %}{% if not problem %}<script src="/static/passkeys.js?v={{ asset_version }}" defer></script>{% endif %}{% endblock %}
+{% block public %}
+<div class="login">
+  <div class="login-brand">tally</div>
+  {% if problem %}
+  <h1 class="login-title">{{ title }}</h1>
+  <p class="login-text">{{ explanation }}</p>
+  <a class="btn btn-quiet" href="/login">Go to the login page</a>
+  {% else %}
+  <h1 class="login-title">Welcome, {{ name }}</h1>
+  <p class="login-text">You've been invited to this household's books. Create a passkey on this device and you're in: no password to remember, and nothing leaves your device.</p>
+  <div class="field">
+    <label for="passkey_name">Name this device</label>
+    <input id="passkey_name" class="input" name="passkey_name" placeholder="e.g. iPhone, work laptop" maxlength="64" autocomplete="off">
+  </div>
+  <button type="button" class="btn btn-primary btn-wide" data-passkey="register" data-invite="{{ token }}">{{ icon("key") }}Create a passkey</button>
+  <p class="login-status" data-passkey-status aria-live="polite"></p>
+  <p class="login-text tone-bad" data-passkey-unsupported hidden>This browser can't create passkeys at this address. Open the link on a device with Touch ID, Face ID, Windows Hello or a security key, at the server's https address.</p>
+  <p class="muted login-note">This link works once and expires on {{ expires | short_date }}. Already have a passkey? <a href="/login">Sign in</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

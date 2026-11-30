@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "dep-1",
+      "amount": { "amount": "500.00", "currency": "USD" },
+      "fee": { "amount": "0.00", "currency": "USD" },
+      "totalAmount": { "amount": "500.00", "currency": "USD" },
+      "state": "COMPLETED"
+    },
+    {
+      "id": "dep-2",
+      "amount": { "amount": "100.00", "currency": "USD" },
+      "state": "PENDING"
+    },
+    {
+      "id": "dep-3",
+      "amount": { "amount": "250.00", "currency": "USD" },
+      "state": "COMPLETED"
+    }
+  ],
+  "count": 3
+}

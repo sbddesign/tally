@@ -1,0 +1,77 @@
+{# Shared pieces: an icon, a transaction row, the period control, an empty state. #}
+
+{% macro icon(name, cls="i") -%}
+<svg class="{{ cls }}" aria-hidden="true"><use href="#i-{{ name }}"/></svg>
+{%- endmacro %}
+
+{# One-click way out of an "auth required" run: the connector kind's re-authentication page, in a new tab.
+   Renders nothing unless the run says the login lapsed AND its kind knows where to fix that. #}
+{% macro reauth_link(run, cls="reauth-link") -%}
+{% if run and run.reauth %}<a class="{{ cls }}" href="{{ run.reauth.url }}" target="_blank" rel="noopener noreferrer">Re-authenticate in {{ run.reauth.service }}{{ icon("arrow-out") }}</a>{% endif %}
+{%- endmacro %}
+
+{# A transaction row as the household reads it: dot, merchant, category, amount. Opens the detail sheet. #}
+{% macro txn_row(v, amount_text=None, tone=None, today=None) -%}
+{% set text = amount_text if amount_text is not none else v.amount_text %}
+{# Tone follows the amount's direction, so refunds and income reversals read correctly. #}
+{% set t = tone if tone is not none else ("neutral" if v.kind in ("transfer", "opening", "balance-check") else ("pos" if v.amount > 0 else "neg")) %}
+<li>
+  <a class="row c-{{ v.color }}" href="/txn/{{ v.index }}" hx-get="/txn/{{ v.index }}" hx-target="#sheet-body" hx-swap="innerHTML" hx-push-url="false">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="row-main">
+      <span class="row-title">{{ v.description }}</span>
+      <span class="row-meta">
+        {% if v.kind == "transfer" %}{{ v.route or "Transfer" }}{% elif v.kind == "opening" %}Opening balance · {{ v.counter }}{% else %}{% if v.category_parent %}{{ v.category_parent }} · {% endif %}{{ v.category }}{% if v.counter %} · {{ v.counter }}{% endif %}{% endif %}
+      </span>
+    </span>
+    <span class="row-amt tone-{{ t }}">{{ text }}{% if v.native_text and v.native_text != text %}<small>{{ v.native_text }}</small>{% endif %}</span>
+  </a>
+</li>
+{%- endmacro %}
+
+{# Period selector that swaps a view in place. #}
+{% macro period_control(url, target, period, periods) -%}
+<form class="period" hx-get="{{ url }}" hx-target="{{ target }}" hx-swap="outerHTML transition:true" hx-trigger="change" hx-indicator="{{ target }}">
+  <label class="visually-hidden" for="period-select">Period</label>
+  <span class="select-wrap">
+    <select id="period-select" name="period" class="select">
+      {% for value, label in periods %}<option value="{{ value }}"{% if value == period %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    {{ icon("chevron-down", "i select-icon") }}
+  </span>
+</form>
+{%- endmacro %}
+
+{% macro empty(title, text="", icon_name="activity") -%}
+<div class="empty">
+  {{ icon(icon_name, "i empty-icon") }}
+  <p class="empty-title">{{ title }}</p>
+  {% if text %}<p class="empty-text">{{ text }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro badge(status, label=None) -%}
+<span class="badge badge-{{ status }}">{{ label or status }}</span>
+{%- endmacro %}
+
+{% macro freshness_badge(freshness, balance_date, max_balance_date, today_date) -%}
+{% if freshness == "no_source_date" %}<span class="badge badge-muted">No source date</span>{% elif freshness == "stale" %}<span class="badge badge-warn" title="This account's reported balance date is older than its feed's freshness limit">Data as of {{ balance_date | short_date(today_date) }}</span>{% elif freshness == "regressed" %}<span class="badge badge-bad">Date moved backward · {{ balance_date | short_date(today_date) }} (was {{ max_balance_date | short_date(today_date) }})</span>{% endif %}
+{%- endmacro %}
+
+{% macro chain_lag_badge(lag) -%}
+{% if lag and lag.state == "behind" %}<span class="badge badge-warn" title="{{ 'At its last refresh, peers had announced blocks this node had not applied' if lag.peers_ahead else 'Time since the newest block when this node last refreshed' }}. The balance may miss recent transactions.">Node behind · {{ lag.blocks_behind | plural("block") if lag.peers_ahead else lag.tip_age }}</span>{% elif lag and lag.state == "unknown" %}<span class="badge badge-muted" title="The node did not report its newest block's time at the last refresh">Chain tip not checked</span>{% endif %}
+{%- endmacro %}
+
+{% macro import_badge(status) -%}
+{% set state = {
+  'pending': ('queued', 'Pending'),
+  'processing': ('running', 'Processing'),
+  'completed': ('done', 'Completed'),
+  'completed_with_warnings': ('warn', 'Completed · warnings'),
+  'completed_empty': ('done', 'No transactions'),
+  'source_changed': ('warn', 'Source changed'),
+  'failed': ('failed', 'Failed'),
+  'retained': ('muted', 'Retained source')
+}.get(status, ('muted', status)) %}
+{{ badge(state[0], state[1]) }}
+{%- endmacro %}

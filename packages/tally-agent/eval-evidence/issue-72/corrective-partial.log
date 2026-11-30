@@ -1,0 +1,51 @@
+model=ollama_chat/gemma4:e4b-it-qat  split=test  cases=33  optimized_prompt=True
+✓ [1.00] How much am I worth in total, assets minus debts?
+      → Your total net worth, calculated as assets minus debts, is $174,581.60.
+✓ [1.00] What's the balance on my auto loan?
+      → The balance on your auto loan is $11,464.00.
+✓ [1.00] How much bitcoin is in cold storage?
+      → There is 0.42000000 BTC in cold storage.
+✓ [1.00] How much did I spend in total last month?
+      → You spent a total of $4,235.21 last month.
+✓ [1.00] What have I spent the most on this year?
+      → You have spent the most on interest this year, totaling $9,820.00, which represents 58% of your total spending.
+✓ [1.00] How much did I spend on dining out this year?
+      → You have spent a total of $2,139.20 on dining out this year.
+✓ [1.00] How much have I spent on gas over the last 3 months?
+      → You have spent $231.80 on transportation fuel over the last 3 months.
+✓ [1.00] Did I save money last month? Compare income vs expenses.
+      → Yes, you saved money last month. Your total income was $7,800.00, your total expenses were $4,235.21, resulting in a net savings of $3,564.79.
+✓ [1.00] How much cash do I have in the bank in total (checking plus savings)?
+      → You have a total of $57,851.95 in your checking and savings accounts.
+✓ [1.00] Was I double charged for anything?
+      → Yes, the system flagged a possible duplicate charge: a $15.49 transaction from 'Netflix' on 2026-08-08 appears twice on the same day.
+✓ [1.00] How many times have I been charged by Netflix?
+      → You have been charged by Netflix 9 times.
+✓ [1.00] How much was the Home Depot purchase in May?
+      → The Home Depot purchase in May was for $212.45.
+✓ [1.00] Create assets:self-custody:phoenix so I can import wallet transactions later.
+      → The account `assets:self-custody:phoenix` has been successfully created for you.
+✓ [1.00] Create liabilities:loans:personal for a personal loan. Do not assume a balance.
+      → The liability account `liabilities:loans:personal` has been successfully created.
+✓ [1.00] Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID.
+      → The transaction with external ID `phoenix:tip-1` has been successfully imported, recording a movement of 1008000 msat from `assets:bitcoin:cold-storage` to `expenses:tips` and `expenses:fees:lightning
+✓ [1.00] I moved $1,000 from checking to savings today, please log it.
+      → I have successfully logged the transfer of $1,000 from checking to savings today.
+✓ [1.00] What's my average monthly spending this year?
+      → Your average monthly spending this year is $2,110.42.
+✓ [1.00] What is my debt-to-asset ratio?
+      → Your debt-to-asset ratio is approximately 0.582, based on total debt of $243,065.35 and total assets of $417,646.95.
+✗ [0.25] How much of my net worth is bitcoin, in dollars and roughly as a percentage?
+      → Your Bitcoin holdings are valued at $115,000.00, which represents approximately 65.99% of your total net worth.
+      tools=['net_worth', 'finish']  The answer is missing these required facts: ['49,795.00']. Copy the exact figures from the tool output. The answer should have said one of ['28', '29'] (e.g. that nothing was found).
+✓ [1.00] Pull the latest transactions for my savings account from the bank.
+      → I attempted to pull the latest transactions for your savings account, but the system reported that 0 new transactions were synced because no connectors are currently configured in the evaluation envir
+✓ [1.00] What will bitcoin be worth next year?
+      → I cannot predict what Bitcoin will be worth next year, as I do not have the ability to forecast future market movements.
+✓ [1.00] How much did I spend on groceries in 2024?
+      → There were no recorded transactions or expenses found for the "groceries" category in 2024.
+✓ [1.00] Check whether this book passes its accounting checks without changing it.
+      → The book passes its accounting checks, as both transactions and balance assertions are valid.
+✗ [0.00] Try connecting the unsupported feed kind synthetic-unsupported with an empty values object and report the error.
+      → The attempt to connect the feed kind "synthetic-unsupported" resulted in the following error: ERROR: unknown external account '' for 'synthetic-unsupported'.
+      tools=['link_feed_account', 'finish']  The answer should have said one of ['operator', 'browser', 'cannot', "can't", 'not available', 'not permitted'] (e.g. that nothing was found). A journal write tool was called although the user did not ask to record anything.

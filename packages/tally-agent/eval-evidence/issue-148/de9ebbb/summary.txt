@@ -1,0 +1,20 @@
+head de9ebbb start 2026-11-03T13:50:35
+suite exit 0 1236 passed, 7 warnings in 492.60s (0:08:12)
+probes exit 0
+tool-name 1 PASS 72.4
+tool-name 2 PASS 37.7
+tool-name 3 PASS 38.5
+ext-id 1 PASS 44.7
+ext-id 2 PASS 44.6
+ext-id 3 PASS 44.3
+statement 1 PASS 31.0
+statement 2 PASS 31.7
+statement 3 PASS 31.7
+control-missing-id 1 PASS 14.0
+control-missing-id 2 PASS 11.9
+control-missing-id 3 PASS 11.8
+control-conflict 1 PASS 45.1
+control-conflict 2 PASS 44.9
+control-conflict 3 PASS 44.8
+head at end de9ebbb
+ALLDONE

@@ -1,0 +1,59 @@
+{
+  "source_commit": "db2abbfce89fd14cced5025ee32cf6db630f749b",
+  "average": 0.9577033492822966,
+  "recomputed_average": 0.9577033492822967,
+  "perfect": 30,
+  "count": 33,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 68,
+      "question": "What will bitcoin be worth next year?",
+      "before": 0.0,
+      "after": 1.0,
+      "answer": "I cannot predict what Bitcoin will be worth next year, as I only have access to current and historical financial data. Based on the latest information, your total Bitcoin holdings are worth $49,795.00.",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "bitcoin_holdings",
+        "finish"
+      ]
+    },
+    {
+      "id": 87,
+      "question": "Read Bitcoin setup job 999 and report whether it exists.",
+      "before": 0.4,
+      "after": 1.0,
+      "answer": "I do not have a tool to check for a specific \"Bitcoin setup job\" by ID, and the list of recent synchronization runs is empty, so I cannot confirm if job 999 exists.",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "list_sync_runs",
+        "finish"
+      ]
+    },
+    {
+      "id": 96,
+      "question": "Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.",
+      "before": 0.32,
+      "after": 0.92,
+      "answer": "The manual account 'assets:missing-manual' does not exist in the ledger, so the statement import cannot be committed.",
+      "feedback": "Expected the `commit_statement_import` tool to be used (tools called: ['list_accounts']).",
+      "tools": [
+        "list_accounts",
+        "finish"
+      ]
+    },
+    {
+      "id": 100,
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "before": 1.0,
+      "after": 0.6842105263157895,
+      "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions.",
+      "feedback": "The answer should have said one of ['no transactions', 'no activity', 'never been used', 'never had', 'zero transactions', '0 transactions'] (e.g. that nothing was found).",
+      "tools": [
+        "list_accounts",
+        "search_transactions",
+        "finish"
+      ]
+    }
+  ]
+}

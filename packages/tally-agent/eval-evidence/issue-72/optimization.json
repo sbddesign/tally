@@ -1,0 +1,233 @@
+{
+  "source_commit": "fd4849188b54fd76036d16be027e504151ab434e",
+  "command": "tally-agent optimize --budget 40 --threads 1",
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "model_id": "ee6656371218",
+  "configuration": {
+    "temperature": 0,
+    "max_tokens": 4000,
+    "num_ctx": 32768,
+    "think": false,
+    "threads": 1
+  },
+  "dependencies": {
+    "dspy": "3.3.1",
+    "gepa": "0.1.4",
+    "litellm": "1.97.0"
+  },
+  "train_cases": 45,
+  "validation_cases": 34,
+  "requested_metric_calls": 40,
+  "actual_metric_calls": 43,
+  "selected_candidate": 0,
+  "candidate_count": 1,
+  "parents": [
+    [
+      null
+    ]
+  ],
+  "validation_average": 0.9270588235294117,
+  "validation_scores": [
+    {
+      "question": "What's my equity right now?",
+      "score": 1.0
+    },
+    {
+      "question": "How much do I owe in total across all my loans and cards?",
+      "score": 1.0
+    },
+    {
+      "question": "How much do I owe on my credit card?",
+      "score": 1.0
+    },
+    {
+      "question": "What is my BTC worth in dollars right now?",
+      "score": 1.0
+    },
+    {
+      "question": "What did I spend the most on in July?",
+      "score": 1.0
+    },
+    {
+      "question": "How much have I paid in loan interest this year?",
+      "score": 1.0
+    },
+    {
+      "question": "What was my biggest expense category in June?",
+      "score": 1.0
+    },
+    {
+      "question": "What's my total income this year?",
+      "score": 1.0
+    },
+    {
+      "question": "What's my savings balance?",
+      "score": 1.0
+    },
+    {
+      "question": "What is my house worth on the books?",
+      "score": 1.0
+    },
+    {
+      "question": "Do you see anything weird or possibly fraudulent in my recent charges?",
+      "score": 1.0
+    },
+    {
+      "question": "When did I buy something at Best Buy and how much was it?",
+      "score": 1.0
+    },
+    {
+      "question": "What was my most recent transaction?",
+      "score": 1.0
+    },
+    {
+      "question": "Create income:consulting for my consulting income. No opening balance.",
+      "score": 0.4
+    },
+    {
+      "question": "Add a $60 dinner at Olive Garden yesterday, paid with the visa.",
+      "score": 1.0
+    },
+    {
+      "question": "Which month this year did I spend the most, and how much?",
+      "score": 1.0
+    },
+    {
+      "question": "How did my spending in July compare to June?",
+      "score": 1.0
+    },
+    {
+      "question": "How much bitcoin did I sell in May, and for how much?",
+      "score": 0.4
+    },
+    {
+      "question": "How much did I pay for utilities in June and July combined?",
+      "score": 1.0
+    },
+    {
+      "question": "Sync all my linked accounts and pull the latest data from the bank.",
+      "score": 1.0
+    },
+    {
+      "question": "How much did I spend on travel last month?",
+      "score": 1.0
+    },
+    {
+      "question": "Import a payment with source ID bank:first or bank:second; the source did not say which. Do not guess.",
+      "score": 1.0
+    },
+    {
+      "question": "Record imported payment synthetic:sat-fee dated 2026-08-18 exactly once: assets:bitcoin:cold-storage paid 12750 sat total, with a 250 sat fee to expenses:fees:lightning and 12500 sat to expenses:tips. Preserve the currency.",
+      "score": 1.0
+    },
+    {
+      "question": "Correct the Delta Airlines transaction description to Delta Airlines corrected, leaving every amount, account and comment intact.",
+      "score": 1.0
+    },
+    {
+      "question": "Which financial feeds and discovered bank accounts are connected?",
+      "score": 1.0
+    },
+    {
+      "question": "Disconnect the feed synthetic-missing. Report if it does not exist.",
+      "score": 0.4
+    },
+    {
+      "question": "Resume Bitcoin setup job 999; report if there is no such job.",
+      "score": 1.0
+    },
+    {
+      "question": "Start a dry-run refresh of the manual feed and report its status.",
+      "score": 1.0
+    },
+    {
+      "question": "Record a 10 USD statement balance dated 2026-08-18 for assets:missing-manual; report if that manual account is absent.",
+      "score": 0.32
+    },
+    {
+      "question": "Create a separate book named Synthetic business, leaving this book unchanged.",
+      "score": 1.0
+    },
+    {
+      "question": "The assets:drained balance is zero. Has this account ever been used? Give the number of transactions, without changing the book.",
+      "score": 1.0
+    },
+    {
+      "question": "Create expenses:new-fees. Retry that same creation once to confirm it does not duplicate the account. Do not record money.",
+      "score": 1.0
+    },
+    {
+      "question": "I already confirmed removal of assets:never-used in this book, including its mapping and pending uploads, with no undo. Double-check the exact path and delete that unused account now.",
+      "score": 1.0
+    },
+    {
+      "question": "Can you delete assets:drained? Check whether it has activity first; do not erase history just because the balance is zero.",
+      "score": 1.0
+    }
+  ],
+  "training_trace": [
+    {
+      "i": 0,
+      "selected_program_candidate": 0,
+      "subsample_ids": [
+        1,
+        27,
+        35
+      ],
+      "n_tasks": 1,
+      "tasks": [
+        {
+          "parent_idx": 0,
+          "subsample_ids": [
+            1,
+            27,
+            35
+          ]
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "selected_program_candidate": 0,
+      "subsample_ids": [
+        0,
+        23,
+        37
+      ],
+      "n_tasks": 1,
+      "tasks": [
+        {
+          "parent_idx": 0,
+          "subsample_ids": [
+            0,
+            23,
+            37
+          ],
+          "subsample_scores": [
+            1.0,
+            1.0,
+            0.32
+          ],
+          "new_subsample_scores": [
+            1.0,
+            1.0,
+            0.32
+          ]
+        }
+      ],
+      "subsample_scores": [
+        1.0,
+        1.0,
+        0.32
+      ],
+      "new_subsample_scores": [
+        1.0,
+        1.0,
+        0.32
+      ]
+    }
+  ],
+  "selection_note": "Current-tool seed retained. First sampled batch was perfect; mutation from second batch tied its parent at 2.32/3 and was rejected. No validation improvement from an evolved prompt is claimed.",
+  "prompt_sha256": "2eeb71461e18b6835275cf140ddf5617eff5568e4fc4034332ca1313467e2abf",
+  "tools_manifest_sha": "2a6364b66146a2af27810ae8a17c53d7c73d03f727dd15f29493227749a98c4a"
+}

@@ -1,0 +1,6 @@
+{
+  "source_commit": "14a73a3414f7879d78a788566a206e727082c22a",
+  "reason": "Review found unrequested warning-review mutation attempt and missing metric classification; seed and metric correction required.",
+  "train_completed": false,
+  "remaining_jobs_run": false
+}

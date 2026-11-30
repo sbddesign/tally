@@ -1,0 +1,56 @@
+{# The operator's view: a fresh invite link (shown once), who has joined, and invites still pending. #}
+{% from "macros.html" import empty %}
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+{% if new_invite %}
+<div class="reveal" role="status">
+  <p class="reveal-title">Invite link for {{ new_invite.name }}. It's shown once; send it to them privately.</p>
+  <div class="copy-row"><code class="reveal-code" id="invite-url">{{ new_invite.url }}</code><button type="button" class="btn btn-quiet btn-sm" data-copy="#invite-url">Copy</button></div>
+  {% if not passkeys %}<p class="tone-warn">{% if passkey_warning %}It can't be accepted yet: {{ passkey_warning }}.{% else %}This is a relative link because <code>TALLY_PUBLIC_URL</code> is not set. It can't be accepted until it is.{% endif %}</p>{% endif %}
+</div>
+{% endif %}
+<section class="facts" aria-labelledby="joined-title">
+  <h2 class="section-title" id="joined-title">Signed up</h2>
+  {% if people %}
+  <div class="table-wrap">
+  <table class="table">
+    <thead><tr><th scope="col">Name</th><th scope="col" class="num">Passkeys</th><th scope="col" class="num">Tokens</th><th scope="col">Joined</th><th scope="col">Last seen</th><th scope="col"></th></tr></thead>
+    <tbody>
+    {% for u in people %}
+      <tr>
+        <td data-label="Name"><span class="cell-title">{{ u.name }}</span></td>
+        <td data-label="Passkeys" class="num">{{ u.passkeys }}</td>
+        <td data-label="Tokens" class="num">{{ u.tokens }}</td>
+        <td data-label="Joined">{{ u.created_at[:10] | short_date(today_date) }}</td>
+        <td data-label="Last seen">{{ u.last_seen_at | rel }}</td>
+        <td data-label="" class="col-action">
+          <form hx-post="/users/{{ u.id }}/remove" hx-target="#people" hx-swap="innerHTML" hx-confirm="Remove {{ u.name }}? Their passkeys, sessions and tokens stop working immediately.">
+            <button type="submit" class="btn btn-quiet btn-sm">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  {{ empty("Nobody has joined yet.", "Invite someone above and send them the link.", "user") }}
+  {% endif %}
+</section>
+<section class="facts" aria-labelledby="pending-title">
+  <h2 class="section-title" id="pending-title">Pending invites</h2>
+  {% if invites %}
+  <ul class="items">
+  {% for i in invites %}
+    <li class="item">
+      <span class="item-main"><span class="cell-title">{{ i.name }}</span></span>
+      <span class="item-meta">Made {{ i.created_at | rel }} · expires {{ i.expires_at[:10] | short_date(today_date) }}</span>
+      <form class="item-action" hx-post="/users/invites/{{ i.id }}/revoke" hx-target="#people" hx-swap="innerHTML">
+        <button type="submit" class="btn btn-quiet btn-sm">Revoke</button>
+      </form>
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}
+  <p class="muted">None. An invite link is shown once, right after you make it.</p>
+  {% endif %}
+</section>

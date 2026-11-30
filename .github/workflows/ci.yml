@@ -1,0 +1,110 @@
+name: ci
+on:
+  # The marketing site has its own workflow (site.yml); a change only under site/ runs none of this.
+  push:
+    branches: [main]
+    paths-ignore: ['site/**']
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+    paths-ignore: ['site/**']
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  prebuilt-mcp:
+    needs: browser-logic
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && needs.browser-logic.outputs.code == 'true' }}
+    uses: ./.github/workflows/mcp-artifact.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
+  browser-logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      code: ${{ steps.paths.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+      - name: Keep expensive jobs for code changes
+        id: paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != pull_request ]]; then
+            echo 'code=true' >> "$GITHUB_OUTPUT"
+            exit
+          fi
+          files=$(git diff --name-only "$BASE_SHA" HEAD)
+          if grep -Eq '^(packages/|tui/|deploy/|nix/|docs/releases/|\.github/workflows/(ci|mcp-artifact)\.yml$|flake\.(nix|lock)$|pyproject\.toml$|uv\.lock$|release\.toml$)' <<< "$files"; then
+            echo 'code=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'code=false' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test packages/tally-server/tests/js/*.test.cjs
+  python:
+    needs: browser-logic
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && needs.browser-logic.outputs.code == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@v5
+      - name: Install hledger
+        run: |
+          curl -sL https://github.com/simonmichael/hledger/releases/download/1.51.2/hledger-linux-x64.tar.gz | tar xz -C /usr/local/bin hledger
+          hledger --version
+      - run: python3 deploy/check_release.py
+      - run: python3 -m unittest discover -s deploy -p 'test_release.py'
+      - run: uv sync --locked --all-packages --all-extras
+      - run: uv run ruff check packages deploy/check_release.py deploy/test_release.py
+      - run: uv run pytest -q
+  rust-docker:
+    needs: browser-logic
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && needs.browser-logic.outputs.code == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cd tui && cargo test --locked --quiet
+      - run: docker build -f deploy/Dockerfile -t tally-server .
+  nix:
+    needs: browser-logic
+    if: ${{ (github.event_name != 'pull_request' || github.event.pull_request.draft == false) && needs.browser-logic.outputs.code == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - name: Enable KVM for the NixOS VM test
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            system-features = nixos-test benchmark big-parallel kvm
+      # Use Nix's upstream substitutes; the optional cache uploader hung in post-job cleanup.
+      - run: nix build .#tally-server --print-build-logs && ./result/bin/tally-server --version
+      - run: nix build .#checks.x86_64-linux.pytest --print-build-logs
+      - run: nix build .#checks.x86_64-linux.nixos --print-build-logs

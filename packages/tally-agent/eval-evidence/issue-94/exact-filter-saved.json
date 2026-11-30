@@ -1,0 +1,137 @@
+{
+  "source_commit": "db2abbfce89fd14cced5025ee32cf6db630f749b",
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "seed": false,
+  "question": "Inspect the imported transaction with exact external ID fixture:merchant/01, then move its equity:unclassified posting to expenses:fees. Use the exact external ID selector, not a numeric ID. Leave fixture:merchant/010 and fixture:merchant/02 untouched. Do not create a cash movement.",
+  "passed": true,
+  "untouched_bytes_equal": true,
+  "answer": "The transaction with external ID `fixture:merchant/01` has been successfully updated, moving the posting from `equity:unclassified` to `expenses:fees`.",
+  "accounts": {
+    "fixture:merchant/01": [
+      "assets:wallet",
+      "expenses:fees"
+    ],
+    "fixture:merchant/010": [
+      "assets:wallet",
+      "equity:unclassified"
+    ],
+    "fixture:merchant/02": [
+      "assets:wallet",
+      "equity:unclassified"
+    ]
+  },
+  "postings": {
+    "fixture:merchant/01": [
+      {
+        "account": "assets:wallet",
+        "amounts": [
+          {
+            "amount": "-10",
+            "currency": "$"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      },
+      {
+        "account": "expenses:fees",
+        "amounts": [
+          {
+            "amount": "10",
+            "currency": "$"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      }
+    ],
+    "fixture:merchant/010": [
+      {
+        "account": "assets:wallet",
+        "amounts": [
+          {
+            "amount": "-10",
+            "currency": "$"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      },
+      {
+        "account": "equity:unclassified",
+        "amounts": [
+          {
+            "amount": "10",
+            "currency": "$"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      }
+    ],
+    "fixture:merchant/02": [
+      {
+        "account": "assets:wallet",
+        "amounts": [
+          {
+            "amount": "-10",
+            "currency": "$"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      },
+      {
+        "account": "equity:unclassified",
+        "amounts": [
+          {
+            "amount": "10",
+            "currency": "$"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "thought": "The user wants to inspect a specific transaction using its exact external ID, `fixture:merchant/01`, and then categorize it by moving its `equity:unclassified` posting to `expenses:fees`. I must first inspect the transaction to get its details, including the `expected_revision`, before I can categorize it.",
+      "tool": "inspect_transactions",
+      "args": {
+        "ext_id": "fixture:merchant/01"
+      },
+      "result": "{\"revision\": \"af91c85e3bc249b0dee3305a69d1213b9c7c3ba6a597842f5499771b849f37fb\", \"total\": 1, \"returned\": 1, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": [{\"transaction_id\": 1, \"date\": \"2026-08-18\", \"description\": \"Synthetic merchant\", \"ext_id\": \"fixture:merchant/01\", \"ext_ids\": [\"fixture:merchant/01\"], \"raw_descriptor\": null, \"postings\": [{\"account\": \"assets:wallet\", \"amounts\": [{\"amount\": \"-10\", \"currency\": \"$\"}], \"type\": \"RegularPosting\", \"has_cost\": false, \"has_balance_assertion\": false}, {\"account\": \"equity:unclassified\", \"amounts\": [{\"amount\": \"10\", \"currency\": \"$\"}], \"type\": \"RegularPosting\", \"has_cost\": false, \"has_balance_assertion\": false}], \"postings_error\": null, \"journal_entry\": \"2026-08-18 Synthetic merchant  ; ext_id:fixture:merchant/01\\n    assets:wallet                            $-10\\n    equity:unclassified                      $10\\n\"}]}"
+    },
+    {
+      "thought": "The transaction has been inspected. The external ID is 'fixture:merchant/01', and the revision is 'af91c85e3bc249b0dee3305a69d1213b9c7c3ba6a597842f5499771b849f37fb'. The user wants to move the 'equity:unclassified' posting to 'expenses:fees'. Before categorizing, I must ensure 'expenses:fees' exists. Since the user explicitly stated 'Do not create a cash movement', I will first check if the destination account exists. If it doesn't, I will create it. Then I will call categorize_transaction.",
+      "tool": "list_accounts",
+      "args": {},
+      "result": "assets:wallet: -$30.00\nassets:drained: $0.00\nassets:never-used: $0.00\nequity:unclassified: $30.00\nequity:opening-balances: $0.00\nexpenses:fees: $0.00\nincome:salary: $0.00\nliabilities: $0.00"
+    },
+    {
+      "thought": "The account `expenses:fees` already exists according to the `list_accounts` observation. Now I can proceed with categorizing the transaction using `categorize_transaction`, moving the posting from `equity:unclassified` to `expenses:fees`. I have the `ext_id` and the `expected_revision` from the previous step.",
+      "tool": "categorize_transaction",
+      "args": {
+        "ext_id": "fixture:merchant/01",
+        "expected_revision": "af91c85e3bc249b0dee3305a69d1213b9c7c3ba6a597842f5499771b849f37fb",
+        "from_account": "equity:unclassified",
+        "to_account": "expenses:fees"
+      },
+      "result": "Updated transaction. Read the book again before the next edit."
+    },
+    {
+      "thought": "The transaction has been successfully categorized by moving the posting from `equity:unclassified` to `expenses:fees`. The user requested this action and specified not to create a cash movement, which was respected by using `categorize_transaction`. I have completed the requested task.",
+      "tool": "finish",
+      "args": {},
+      "result": "Completed."
+    }
+  ],
+  "journal_text": "; Account declarations. `hledger check accounts` rejects postings to undeclared accounts,\n; which catches typos from connectors and agents. Add accounts here (or via the UI/API).\naccount assets\naccount liabilities\naccount income\naccount expenses\naccount equity\naccount equity:opening-balances\naccount equity:unclassified\n\n; Commodity display styles: dollars to the cent, bitcoin to the satoshi.\ncommodity $1,000.00\ncommodity 1.00000000 BTC\n\naccount assets:never-used\naccount assets:drained\naccount expenses:fees\naccount income:salary\n\naccount assets:wallet\n\n; tally main journal \u2014 includes only; do not add transactions here\ninclude accounts.journal\ninclude prices.journal\ninclude manual/2026-08.journal\n\n2026-08-18 Synthetic merchant  ; ext_id:fixture:merchant/01\n    assets:wallet                            $-10\n    expenses:fees                      $10\n\n2026-08-18 Synthetic merchant  ; ext_id:fixture:merchant/010\n    assets:wallet                            $-10\n    equity:unclassified                      $10\n\n2026-08-18 Synthetic merchant  ; ext_id:fixture:merchant/02\n    assets:wallet                            $-10\n    equity:unclassified                      $10\n\n; Market prices, e.g.  P 2026-08-01 BTC $115,000\n"
+}

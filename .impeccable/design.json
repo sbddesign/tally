@@ -1,0 +1,1739 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-23T00:12:21Z",
+  "title": "Design System: tally",
+  "source": {
+    "stylesheet": "packages/tally-server/src/tally_server/ui/static/tally.css",
+    "script": "packages/tally-server/src/tally_server/ui/static/tally.js",
+    "templates": "packages/tally-server/src/tally_server/ui/templates/",
+    "presentation": "packages/tally-server/src/tally_server/ui/present.py",
+    "directionContract": "first child of <body> in templates/base.html (seed ef88f261)",
+    "themeMechanism": "prefers-color-scheme only; color-scheme: light dark; tokens with a -dark suffix are the dark values"
+  },
+  "extensions": {
+    "accountStatementImports": {
+      "recordedAt": "2026-09-19",
+      "designSection": "DESIGN.md#account-statement-imports",
+      "flow": "Account Import statement opens CSV upload, column mapping and preview; submit returns to that book's account history. Acceptance alone does not imply completion. Preview explains matching transaction identities, overlap warnings and source retention.",
+      "history": "Existing disclosure with an event count and hairline-separated rows: text status badge, wrapping filename, submission time, source availability, result message and Import details for tracked uploads. Repeated uploads remain separate events; matching transaction identities are imported once.",
+      "states": {
+        "pending": "Pending uses the queued badge; an awaiting-processing sentence explains a busy refresh or exhausted budget and points to Retry import.",
+        "processing": "Processing uses the running badge; history polls every two seconds during an active shared refresh and reloads the account on completion.",
+        "completed": "Completed uses the done badge.",
+        "completed_with_warnings": "Completed · warnings uses the warning badge; details exposes the shared refresh results.",
+        "failed": "Failed uses the failed badge and an attention sentence; pending and failed events offer Retry import, disabled in account history while a refresh is active.",
+        "retained": "Retained source uses the muted badge; files retained before tracking explicitly have an unknown original result. Source availability is shown independently of import status."
+      },
+      "disclosure": "Statement history opens for pending or failed imports or an active shared refresh. Statement processing starts collapsed and offers Refresh statements and All refresh results.",
+      "details": "Existing page column with account backlink, wrapping filename, status and source availability; primary Retry import for pending or failed events. Associated run is labeled Shared refresh with counts and warnings that may include other files. Active-run details points back to account live progress.",
+      "processingScope": "Refresh statements processes retained files and recorded balances across accounts and books. Shared totals are not individual-upload totals; source files are kept for later processing.",
+      "layout": "History rows use 14px vertical padding, 6px paragraph margins and an 8px gap above actions. Badge and filename wrap with 6px / 10px gaps; long filenames break anywhere. Existing Figtree typography, theme tokens, buttons and disclosures remain authoritative.",
+      "feeds": "Built-in manual feed card is absent. Custom filedrop connectors retain mapping, inbox, refresh and run controls inside File sources · advanced; nested blocks use a top hairline without rounded borders or horizontal padding. The hint directs statement uploads to accounts on Balances.",
+      "sources": [
+        "packages/tally-server/src/tally_server/ui/routes.py",
+        "packages/tally-server/src/tally_server/ui/templates/account.html",
+        "packages/tally-server/src/tally_server/ui/templates/import.html",
+        "packages/tally-server/src/tally_server/ui/templates/statement_import.html",
+        "packages/tally-server/src/tally_server/ui/templates/macros.html",
+        "packages/tally-server/src/tally_server/ui/templates/partials/account_imports.html",
+        "packages/tally-server/src/tally_server/ui/templates/partials/feed_card.html",
+        "packages/tally-server/src/tally_server/ui/templates/connectors.html",
+        "packages/tally-server/src/tally_server/ui/static/tally.css"
+      ],
+      "evidence": [
+        ".impeccable/review/import-history-desktop.png",
+        ".impeccable/review/import-history-mobile.png",
+        ".impeccable/review/import-failed-mobile.png",
+        ".impeccable/review/import-detail-mobile.png",
+        ".impeccable/review/import-file-sources-mobile.png"
+      ]
+    },
+    "feedDisconnection": {
+      "recordedAt": "2026-09-19",
+      "designSection": "DESIGN.md#feed-disconnection-and-reconnect",
+      "confirmation": "Existing narrow page, plain-language consequences and an all-book affected-accounts table; labelled rows on phones; primary Disconnect feed and quiet Cancel.",
+      "cleanup": "Incomplete cleanup stays visible above connected feeds with an amber status sentence and operator Retry disconnecting action.",
+      "history": "Completed disconnections use a collapsed Disconnected feeds disclosure with retained destinations, earlier mismatch context, recent runs, All runs and operator Reconnect.",
+      "reconnect": "Existing credential and Bitcoin forms keep the original ID read-only, including after errors, and explain same-source identity and duplicate risk. Credentials are entered again.",
+      "sources": [
+        "packages/tally-server/src/tally_server/ui/templates/connectors.html",
+        "packages/tally-server/src/tally_server/ui/templates/connector_disconnect.html",
+        "packages/tally-server/src/tally_server/ui/templates/connector_form.html",
+        "packages/tally-server/src/tally_server/ui/templates/bitcoin_form.html",
+        "packages/tally-server/src/tally_server/ui/feeds.py"
+      ]
+    },
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "oklch(96.8% 0.003 146)",
+        "hex": "#f3f5f3",
+        "darkHex": "#0f1311",
+        "darkCanonical": "oklch(18.2% 0.007 164)",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 146)",
+          "oklch(26.0% 0.002 146)",
+          "oklch(37.0% 0.003 146)",
+          "oklch(48.0% 0.003 146)",
+          "oklch(59.0% 0.003 146)",
+          "oklch(71.0% 0.003 146)",
+          "oklch(83.0% 0.002 146)",
+          "oklch(95.0% 0.002 146)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas (dark)",
+        "canonical": "oklch(18.2% 0.007 164)",
+        "hex": "#0f1311",
+        "pairsWith": "canvas",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 164)",
+          "oklch(26.0% 0.005 164)",
+          "oklch(37.0% 0.006 164)",
+          "oklch(48.0% 0.007 164)",
+          "oklch(59.0% 0.007 164)",
+          "oklch(71.0% 0.006 164)",
+          "oklch(83.0% 0.005 164)",
+          "oklch(95.0% 0.004 164)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "hex": "#ffffff",
+        "darkHex": "#171c19",
+        "darkCanonical": "oklch(22.0% 0.009 159)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 90)",
+          "oklch(26.0% 0.000 90)",
+          "oklch(37.0% 0.000 90)",
+          "oklch(48.0% 0.000 90)",
+          "oklch(59.0% 0.000 90)",
+          "oklch(71.0% 0.000 90)",
+          "oklch(83.0% 0.000 90)",
+          "oklch(95.0% 0.000 90)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "oklch(22.0% 0.009 159)",
+        "hex": "#171c19",
+        "pairsWith": "surface",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 159)",
+          "oklch(26.0% 0.006 159)",
+          "oklch(37.0% 0.007 159)",
+          "oklch(48.0% 0.009 159)",
+          "oklch(59.0% 0.009 159)",
+          "oklch(71.0% 0.008 159)",
+          "oklch(83.0% 0.006 159)",
+          "oklch(95.0% 0.005 159)"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Surface, raised",
+        "canonical": "oklch(94.5% 0.006 154)",
+        "hex": "#eaeeeb",
+        "darkHex": "#1f2622",
+        "darkCanonical": "oklch(26.0% 0.012 160)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 154)",
+          "oklch(26.0% 0.004 154)",
+          "oklch(37.0% 0.005 154)",
+          "oklch(48.0% 0.005 154)",
+          "oklch(59.0% 0.006 154)",
+          "oklch(71.0% 0.005 154)",
+          "oklch(83.0% 0.004 154)",
+          "oklch(95.0% 0.003 154)"
+        ]
+      },
+      "surface-2-dark": {
+        "role": "neutral",
+        "displayName": "Surface, raised (dark)",
+        "canonical": "oklch(26.0% 0.012 160)",
+        "hex": "#1f2622",
+        "pairsWith": "surface-2",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 160)",
+          "oklch(26.0% 0.008 160)",
+          "oklch(37.0% 0.010 160)",
+          "oklch(48.0% 0.011 160)",
+          "oklch(59.0% 0.012 160)",
+          "oklch(71.0% 0.010 160)",
+          "oklch(83.0% 0.008 160)",
+          "oklch(95.0% 0.007 160)"
+        ]
+      },
+      "surface-3": {
+        "role": "neutral",
+        "displayName": "Surface, pressed",
+        "canonical": "oklch(91.6% 0.008 157)",
+        "hex": "#dfe5e1",
+        "darkHex": "#29312c",
+        "darkCanonical": "oklch(30.4% 0.014 158)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 157)",
+          "oklch(26.0% 0.005 157)",
+          "oklch(37.0% 0.007 157)",
+          "oklch(48.0% 0.008 157)",
+          "oklch(59.0% 0.008 157)",
+          "oklch(71.0% 0.007 157)",
+          "oklch(83.0% 0.006 157)",
+          "oklch(95.0% 0.004 157)"
+        ]
+      },
+      "surface-3-dark": {
+        "role": "neutral",
+        "displayName": "Surface, pressed (dark)",
+        "canonical": "oklch(30.4% 0.014 158)",
+        "hex": "#29312c",
+        "pairsWith": "surface-3",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 158)",
+          "oklch(26.0% 0.009 158)",
+          "oklch(37.0% 0.011 158)",
+          "oklch(48.0% 0.013 158)",
+          "oklch(59.0% 0.014 158)",
+          "oklch(71.0% 0.011 158)",
+          "oklch(83.0% 0.009 158)",
+          "oklch(95.0% 0.007 158)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(23.1% 0.019 161)",
+        "hex": "#15201a",
+        "darkHex": "#e9ede9",
+        "darkCanonical": "oklch(94.2% 0.007 146)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 161)",
+          "oklch(26.0% 0.013 161)",
+          "oklch(37.0% 0.015 161)",
+          "oklch(48.0% 0.018 161)",
+          "oklch(59.0% 0.019 161)",
+          "oklch(71.0% 0.016 161)",
+          "oklch(83.0% 0.013 161)",
+          "oklch(95.0% 0.010 161)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(94.2% 0.007 146)",
+        "hex": "#e9ede9",
+        "pairsWith": "ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 146)",
+          "oklch(26.0% 0.004 146)",
+          "oklch(37.0% 0.005 146)",
+          "oklch(48.0% 0.006 146)",
+          "oklch(59.0% 0.006 146)",
+          "oklch(71.0% 0.006 146)",
+          "oklch(83.0% 0.005 146)",
+          "oklch(95.0% 0.004 146)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink, secondary",
+        "canonical": "oklch(47.6% 0.020 162)",
+        "hex": "#536059",
+        "darkHex": "#b0b8b3",
+        "darkCanonical": "oklch(77.5% 0.011 159)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 162)",
+          "oklch(26.0% 0.013 162)",
+          "oklch(37.0% 0.015 162)",
+          "oklch(48.0% 0.018 162)",
+          "oklch(59.0% 0.019 162)",
+          "oklch(71.0% 0.016 162)",
+          "oklch(83.0% 0.013 162)",
+          "oklch(95.0% 0.010 162)"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink, secondary (dark)",
+        "canonical": "oklch(77.5% 0.011 159)",
+        "hex": "#b0b8b3",
+        "pairsWith": "ink-2",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 159)",
+          "oklch(26.0% 0.007 159)",
+          "oklch(37.0% 0.009 159)",
+          "oklch(48.0% 0.010 159)",
+          "oklch(59.0% 0.011 159)",
+          "oklch(71.0% 0.009 159)",
+          "oklch(83.0% 0.008 159)",
+          "oklch(95.0% 0.006 159)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink, tertiary",
+        "canonical": "oklch(51.8% 0.018 166)",
+        "hex": "#5f6c66",
+        "darkHex": "#8a958f",
+        "darkCanonical": "oklch(65.9% 0.015 162)",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 166)",
+          "oklch(26.0% 0.012 166)",
+          "oklch(37.0% 0.014 166)",
+          "oklch(48.0% 0.017 166)",
+          "oklch(59.0% 0.017 166)",
+          "oklch(71.0% 0.015 166)",
+          "oklch(83.0% 0.012 166)",
+          "oklch(95.0% 0.010 166)"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ink, tertiary (dark)",
+        "canonical": "oklch(65.9% 0.015 162)",
+        "hex": "#8a958f",
+        "pairsWith": "ink-3",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 162)",
+          "oklch(26.0% 0.010 162)",
+          "oklch(37.0% 0.012 162)",
+          "oklch(48.0% 0.014 162)",
+          "oklch(59.0% 0.015 162)",
+          "oklch(71.0% 0.012 162)",
+          "oklch(83.0% 0.010 162)",
+          "oklch(95.0% 0.008 162)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(92.0% 0.008 152)",
+        "hex": "#e1e6e2",
+        "darkHex": "#252c28",
+        "darkCanonical": "oklch(28.5% 0.012 161)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 152)",
+          "oklch(26.0% 0.005 152)",
+          "oklch(37.0% 0.006 152)",
+          "oklch(48.0% 0.007 152)",
+          "oklch(59.0% 0.007 152)",
+          "oklch(71.0% 0.006 152)",
+          "oklch(83.0% 0.005 152)",
+          "oklch(95.0% 0.004 152)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "oklch(28.5% 0.012 161)",
+        "hex": "#252c28",
+        "pairsWith": "line",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 161)",
+          "oklch(26.0% 0.008 161)",
+          "oklch(37.0% 0.010 161)",
+          "oklch(48.0% 0.011 161)",
+          "oklch(59.0% 0.012 161)",
+          "oklch(71.0% 0.010 161)",
+          "oklch(83.0% 0.008 161)",
+          "oklch(95.0% 0.006 161)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline, strong",
+        "canonical": "oklch(84.7% 0.011 159)",
+        "hex": "#c7cfca",
+        "darkHex": "#38423c",
+        "darkCanonical": "oklch(36.8% 0.017 159)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 159)",
+          "oklch(26.0% 0.007 159)",
+          "oklch(37.0% 0.009 159)",
+          "oklch(48.0% 0.010 159)",
+          "oklch(59.0% 0.011 159)",
+          "oklch(71.0% 0.009 159)",
+          "oklch(83.0% 0.007 159)",
+          "oklch(95.0% 0.006 159)"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Hairline, strong (dark)",
+        "canonical": "oklch(36.8% 0.017 159)",
+        "hex": "#38423c",
+        "pairsWith": "line-strong",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 159)",
+          "oklch(26.0% 0.011 159)",
+          "oklch(37.0% 0.013 159)",
+          "oklch(48.0% 0.015 159)",
+          "oklch(59.0% 0.016 159)",
+          "oklch(71.0% 0.013 159)",
+          "oklch(83.0% 0.011 159)",
+          "oklch(95.0% 0.009 159)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Ledger Green",
+        "canonical": "oklch(51.7% 0.101 166)",
+        "hex": "#157a5b",
+        "darkHex": "#4fc79a",
+        "darkCanonical": "oklch(75.0% 0.127 165)",
+        "tonalRamp": [
+          "oklch(15.0% 0.053 166)",
+          "oklch(26.0% 0.066 166)",
+          "oklch(37.0% 0.079 166)",
+          "oklch(48.0% 0.092 166)",
+          "oklch(59.0% 0.096 166)",
+          "oklch(71.0% 0.082 166)",
+          "oklch(83.0% 0.067 166)",
+          "oklch(95.0% 0.053 166)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Ledger Green (dark)",
+        "canonical": "oklch(75.0% 0.127 165)",
+        "hex": "#4fc79a",
+        "pairsWith": "accent",
+        "tonalRamp": [
+          "oklch(15.0% 0.067 165)",
+          "oklch(26.0% 0.083 165)",
+          "oklch(37.0% 0.100 165)",
+          "oklch(48.0% 0.116 165)",
+          "oklch(59.0% 0.121 165)",
+          "oklch(71.0% 0.103 165)",
+          "oklch(83.0% 0.085 165)",
+          "oklch(95.0% 0.067 165)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Ledger Green, pressed",
+        "canonical": "oklch(44.9% 0.088 166)",
+        "hex": "#0f6449",
+        "darkHex": "#6fd6ae",
+        "darkCanonical": "oklch(80.3% 0.113 166)",
+        "tonalRamp": [
+          "oklch(15.0% 0.047 166)",
+          "oklch(26.0% 0.058 166)",
+          "oklch(37.0% 0.070 166)",
+          "oklch(48.0% 0.081 166)",
+          "oklch(59.0% 0.084 166)",
+          "oklch(71.0% 0.072 166)",
+          "oklch(83.0% 0.059 166)",
+          "oklch(95.0% 0.047 166)"
+        ]
+      },
+      "accent-hover-dark": {
+        "role": "primary",
+        "displayName": "Ledger Green, pressed (dark)",
+        "canonical": "oklch(80.3% 0.113 166)",
+        "hex": "#6fd6ae",
+        "pairsWith": "accent-hover",
+        "tonalRamp": [
+          "oklch(15.0% 0.060 166)",
+          "oklch(26.0% 0.074 166)",
+          "oklch(37.0% 0.089 166)",
+          "oklch(48.0% 0.104 166)",
+          "oklch(59.0% 0.108 166)",
+          "oklch(71.0% 0.092 166)",
+          "oklch(83.0% 0.076 166)",
+          "oklch(95.0% 0.060 166)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "hex": "#ffffff",
+        "darkHex": "#0a1b13",
+        "darkCanonical": "oklch(20.4% 0.028 162)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 90)",
+          "oklch(26.0% 0.000 90)",
+          "oklch(37.0% 0.000 90)",
+          "oklch(48.0% 0.000 90)",
+          "oklch(59.0% 0.000 90)",
+          "oklch(71.0% 0.000 90)",
+          "oklch(83.0% 0.000 90)",
+          "oklch(95.0% 0.000 90)"
+        ]
+      },
+      "accent-ink-dark": {
+        "role": "primary",
+        "displayName": "On Accent (dark)",
+        "canonical": "oklch(20.4% 0.028 162)",
+        "hex": "#0a1b13",
+        "pairsWith": "accent-ink",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 162)",
+          "oklch(26.0% 0.019 162)",
+          "oklch(37.0% 0.022 162)",
+          "oklch(48.0% 0.026 162)",
+          "oklch(59.0% 0.027 162)",
+          "oklch(71.0% 0.023 162)",
+          "oklch(83.0% 0.019 162)",
+          "oklch(95.0% 0.015 162)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Accent Tint",
+        "canonical": "oklch(94.2% 0.022 165)",
+        "hex": "#dff1e8",
+        "darkHex": "#173627",
+        "darkCanonical": "oklch(30.4% 0.046 161)",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 165)",
+          "oklch(26.0% 0.015 165)",
+          "oklch(37.0% 0.018 165)",
+          "oklch(48.0% 0.021 165)",
+          "oklch(59.0% 0.021 165)",
+          "oklch(71.0% 0.018 165)",
+          "oklch(83.0% 0.015 165)",
+          "oklch(95.0% 0.012 165)"
+        ]
+      },
+      "accent-soft-dark": {
+        "role": "primary",
+        "displayName": "Accent Tint (dark)",
+        "canonical": "oklch(30.4% 0.046 161)",
+        "hex": "#173627",
+        "pairsWith": "accent-soft",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 161)",
+          "oklch(26.0% 0.030 161)",
+          "oklch(37.0% 0.037 161)",
+          "oklch(48.0% 0.043 161)",
+          "oklch(59.0% 0.044 161)",
+          "oklch(71.0% 0.038 161)",
+          "oklch(83.0% 0.031 161)",
+          "oklch(95.0% 0.024 161)"
+        ]
+      },
+      "pos": {
+        "role": "primary",
+        "displayName": "Positive amount",
+        "canonical": "oklch(51.7% 0.101 166)",
+        "hex": "#157a5b",
+        "darkHex": "#5fcf9f",
+        "darkCanonical": "oklch(77.6% 0.125 163)",
+        "tonalRamp": [
+          "oklch(15.0% 0.053 166)",
+          "oklch(26.0% 0.066 166)",
+          "oklch(37.0% 0.079 166)",
+          "oklch(48.0% 0.092 166)",
+          "oklch(59.0% 0.096 166)",
+          "oklch(71.0% 0.082 166)",
+          "oklch(83.0% 0.067 166)",
+          "oklch(95.0% 0.053 166)"
+        ]
+      },
+      "pos-dark": {
+        "role": "primary",
+        "displayName": "Positive amount (dark)",
+        "canonical": "oklch(77.6% 0.125 163)",
+        "hex": "#5fcf9f",
+        "pairsWith": "pos",
+        "tonalRamp": [
+          "oklch(15.0% 0.066 163)",
+          "oklch(26.0% 0.082 163)",
+          "oklch(37.0% 0.098 163)",
+          "oklch(48.0% 0.115 163)",
+          "oklch(59.0% 0.119 163)",
+          "oklch(71.0% 0.101 163)",
+          "oklch(83.0% 0.084 163)",
+          "oklch(95.0% 0.066 163)"
+        ]
+      },
+      "warn": {
+        "role": "secondary",
+        "displayName": "Caution Amber",
+        "canonical": "oklch(50.3% 0.113 65)",
+        "hex": "#8f5400",
+        "darkHex": "#f1b75c",
+        "darkCanonical": "oklch(81.5% 0.127 77)",
+        "tonalRamp": [
+          "oklch(15.0% 0.059 65)",
+          "oklch(26.0% 0.074 65)",
+          "oklch(37.0% 0.089 65)",
+          "oklch(48.0% 0.103 65)",
+          "oklch(59.0% 0.107 65)",
+          "oklch(71.0% 0.091 65)",
+          "oklch(83.0% 0.075 65)",
+          "oklch(95.0% 0.059 65)"
+        ]
+      },
+      "warn-dark": {
+        "role": "secondary",
+        "displayName": "Caution Amber (dark)",
+        "canonical": "oklch(81.5% 0.127 77)",
+        "hex": "#f1b75c",
+        "pairsWith": "warn",
+        "tonalRamp": [
+          "oklch(15.0% 0.067 77)",
+          "oklch(26.0% 0.084 77)",
+          "oklch(37.0% 0.100 77)",
+          "oklch(48.0% 0.117 77)",
+          "oklch(59.0% 0.121 77)",
+          "oklch(71.0% 0.103 77)",
+          "oklch(83.0% 0.085 77)",
+          "oklch(95.0% 0.067 77)"
+        ]
+      },
+      "warn-soft": {
+        "role": "secondary",
+        "displayName": "Caution Amber tint",
+        "canonical": "oklch(96.2% 0.038 84)",
+        "hex": "#fff1d6",
+        "darkHex": "#3a2a10",
+        "darkCanonical": "oklch(29.7% 0.046 77)",
+        "tonalRamp": [
+          "oklch(15.0% 0.020 84)",
+          "oklch(26.0% 0.025 84)",
+          "oklch(37.0% 0.030 84)",
+          "oklch(48.0% 0.035 84)",
+          "oklch(59.0% 0.037 84)",
+          "oklch(71.0% 0.031 84)",
+          "oklch(83.0% 0.026 84)",
+          "oklch(95.0% 0.020 84)"
+        ]
+      },
+      "warn-soft-dark": {
+        "role": "secondary",
+        "displayName": "Caution Amber tint (dark)",
+        "canonical": "oklch(29.7% 0.046 77)",
+        "hex": "#3a2a10",
+        "pairsWith": "warn-soft",
+        "tonalRamp": [
+          "oklch(15.0% 0.024 77)",
+          "oklch(26.0% 0.030 77)",
+          "oklch(37.0% 0.036 77)",
+          "oklch(48.0% 0.042 77)",
+          "oklch(59.0% 0.044 77)",
+          "oklch(71.0% 0.037 77)",
+          "oklch(83.0% 0.031 77)",
+          "oklch(95.0% 0.024 77)"
+        ]
+      },
+      "bad": {
+        "role": "secondary",
+        "displayName": "Mismatch Red",
+        "canonical": "oklch(50.1% 0.178 29)",
+        "hex": "#b3261e",
+        "darkHex": "#ff8d83",
+        "darkCanonical": "oklch(76.5% 0.140 26)",
+        "tonalRamp": [
+          "oklch(15.0% 0.094 29)",
+          "oklch(26.0% 0.117 29)",
+          "oklch(37.0% 0.140 29)",
+          "oklch(48.0% 0.164 29)",
+          "oklch(59.0% 0.170 29)",
+          "oklch(71.0% 0.145 29)",
+          "oklch(83.0% 0.119 29)",
+          "oklch(95.0% 0.094 29)"
+        ]
+      },
+      "bad-dark": {
+        "role": "secondary",
+        "displayName": "Mismatch Red (dark)",
+        "canonical": "oklch(76.5% 0.140 26)",
+        "hex": "#ff8d83",
+        "pairsWith": "bad",
+        "tonalRamp": [
+          "oklch(15.0% 0.074 26)",
+          "oklch(26.0% 0.092 26)",
+          "oklch(37.0% 0.110 26)",
+          "oklch(48.0% 0.128 26)",
+          "oklch(59.0% 0.133 26)",
+          "oklch(71.0% 0.113 26)",
+          "oklch(83.0% 0.093 26)",
+          "oklch(95.0% 0.074 26)"
+        ]
+      },
+      "bad-soft": {
+        "role": "secondary",
+        "displayName": "Mismatch Red tint",
+        "canonical": "oklch(94.3% 0.022 24)",
+        "hex": "#fbe7e5",
+        "darkHex": "#3d1a17",
+        "darkCanonical": "oklch(26.8% 0.056 26)",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 24)",
+          "oklch(26.0% 0.015 24)",
+          "oklch(37.0% 0.017 24)",
+          "oklch(48.0% 0.020 24)",
+          "oklch(59.0% 0.021 24)",
+          "oklch(71.0% 0.018 24)",
+          "oklch(83.0% 0.015 24)",
+          "oklch(95.0% 0.012 24)"
+        ]
+      },
+      "bad-soft-dark": {
+        "role": "secondary",
+        "displayName": "Mismatch Red tint (dark)",
+        "canonical": "oklch(26.8% 0.056 26)",
+        "hex": "#3d1a17",
+        "pairsWith": "bad-soft",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 26)",
+          "oklch(26.0% 0.037 26)",
+          "oklch(37.0% 0.044 26)",
+          "oklch(48.0% 0.051 26)",
+          "oklch(59.0% 0.053 26)",
+          "oklch(71.0% 0.045 26)",
+          "oklch(83.0% 0.037 26)",
+          "oklch(95.0% 0.029 26)"
+        ]
+      },
+      "info": {
+        "role": "secondary",
+        "displayName": "Status Blue",
+        "canonical": "oklch(49.7% 0.145 260)",
+        "hex": "#2b5fb3",
+        "darkHex": "#8fb5f3",
+        "darkCanonical": "oklch(76.9% 0.099 260)",
+        "tonalRamp": [
+          "oklch(15.0% 0.076 260)",
+          "oklch(26.0% 0.095 260)",
+          "oklch(37.0% 0.114 260)",
+          "oklch(48.0% 0.133 260)",
+          "oklch(59.0% 0.138 260)",
+          "oklch(71.0% 0.117 260)",
+          "oklch(83.0% 0.097 260)",
+          "oklch(95.0% 0.076 260)"
+        ]
+      },
+      "info-dark": {
+        "role": "secondary",
+        "displayName": "Status Blue (dark)",
+        "canonical": "oklch(76.9% 0.099 260)",
+        "hex": "#8fb5f3",
+        "pairsWith": "info",
+        "tonalRamp": [
+          "oklch(15.0% 0.052 260)",
+          "oklch(26.0% 0.065 260)",
+          "oklch(37.0% 0.078 260)",
+          "oklch(48.0% 0.090 260)",
+          "oklch(59.0% 0.094 260)",
+          "oklch(71.0% 0.080 260)",
+          "oklch(83.0% 0.066 260)",
+          "oklch(95.0% 0.052 260)"
+        ]
+      },
+      "info-soft": {
+        "role": "secondary",
+        "displayName": "Status Blue tint",
+        "canonical": "oklch(93.8% 0.021 262)",
+        "hex": "#e3ebf9",
+        "darkHex": "#1b2b47",
+        "darkCanonical": "oklch(29.0% 0.056 261)",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 262)",
+          "oklch(26.0% 0.014 262)",
+          "oklch(37.0% 0.016 262)",
+          "oklch(48.0% 0.019 262)",
+          "oklch(59.0% 0.020 262)",
+          "oklch(71.0% 0.017 262)",
+          "oklch(83.0% 0.014 262)",
+          "oklch(95.0% 0.011 262)"
+        ]
+      },
+      "info-soft-dark": {
+        "role": "secondary",
+        "displayName": "Status Blue tint (dark)",
+        "canonical": "oklch(29.0% 0.056 261)",
+        "hex": "#1b2b47",
+        "pairsWith": "info-soft",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 261)",
+          "oklch(26.0% 0.037 261)",
+          "oklch(37.0% 0.044 261)",
+          "oklch(48.0% 0.051 261)",
+          "oklch(59.0% 0.053 261)",
+          "oklch(71.0% 0.045 261)",
+          "oklch(83.0% 0.037 261)",
+          "oklch(95.0% 0.029 261)"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus ring",
+        "canonical": "oklch(58.0% 0.112 165)",
+        "hex": "#1f8f6a",
+        "darkHex": "#5fd4a8",
+        "darkCanonical": "oklch(79.0% 0.125 166)",
+        "tonalRamp": [
+          "oklch(15.0% 0.059 165)",
+          "oklch(26.0% 0.074 165)",
+          "oklch(37.0% 0.089 165)",
+          "oklch(48.0% 0.103 165)",
+          "oklch(59.0% 0.107 165)",
+          "oklch(71.0% 0.091 165)",
+          "oklch(83.0% 0.075 165)",
+          "oklch(95.0% 0.059 165)"
+        ]
+      },
+      "focus-dark": {
+        "role": "neutral",
+        "displayName": "Focus ring (dark)",
+        "canonical": "oklch(79.0% 0.125 166)",
+        "hex": "#5fd4a8",
+        "pairsWith": "focus",
+        "tonalRamp": [
+          "oklch(15.0% 0.066 166)",
+          "oklch(26.0% 0.082 166)",
+          "oklch(37.0% 0.098 166)",
+          "oklch(48.0% 0.114 166)",
+          "oklch(59.0% 0.119 166)",
+          "oklch(71.0% 0.101 166)",
+          "oklch(83.0% 0.083 166)",
+          "oklch(95.0% 0.066 166)"
+        ]
+      },
+      "cat-green": {
+        "role": "tertiary",
+        "displayName": "Category green (groceries)",
+        "canonical": "oklch(62.0% 0.126 160)",
+        "hex": "#2a9d6b",
+        "darkHex": "#4fbf8a",
+        "darkCanonical": "oklch(72.6% 0.129 160)",
+        "tonalRamp": [
+          "oklch(15.0% 0.067 160)",
+          "oklch(26.0% 0.083 160)",
+          "oklch(37.0% 0.100 160)",
+          "oklch(48.0% 0.116 160)",
+          "oklch(59.0% 0.121 160)",
+          "oklch(71.0% 0.103 160)",
+          "oklch(83.0% 0.085 160)",
+          "oklch(95.0% 0.067 160)"
+        ]
+      },
+      "cat-green-dark": {
+        "role": "tertiary",
+        "displayName": "Category green (groceries) (dark)",
+        "canonical": "oklch(72.6% 0.129 160)",
+        "hex": "#4fbf8a",
+        "pairsWith": "cat-green",
+        "tonalRamp": [
+          "oklch(15.0% 0.068 160)",
+          "oklch(26.0% 0.085 160)",
+          "oklch(37.0% 0.102 160)",
+          "oklch(48.0% 0.119 160)",
+          "oklch(59.0% 0.123 160)",
+          "oklch(71.0% 0.105 160)",
+          "oklch(83.0% 0.086 160)",
+          "oklch(95.0% 0.068 160)"
+        ]
+      },
+      "cat-orange": {
+        "role": "tertiary",
+        "displayName": "Category orange (dining)",
+        "canonical": "oklch(67.5% 0.156 51)",
+        "hex": "#e0762b",
+        "darkHex": "#f0904a",
+        "darkCanonical": "oklch(74.2% 0.144 54)",
+        "tonalRamp": [
+          "oklch(15.0% 0.082 51)",
+          "oklch(26.0% 0.103 51)",
+          "oklch(37.0% 0.123 51)",
+          "oklch(48.0% 0.143 51)",
+          "oklch(59.0% 0.149 51)",
+          "oklch(71.0% 0.127 51)",
+          "oklch(83.0% 0.104 51)",
+          "oklch(95.0% 0.082 51)"
+        ]
+      },
+      "cat-orange-dark": {
+        "role": "tertiary",
+        "displayName": "Category orange (dining) (dark)",
+        "canonical": "oklch(74.2% 0.144 54)",
+        "hex": "#f0904a",
+        "pairsWith": "cat-orange",
+        "tonalRamp": [
+          "oklch(15.0% 0.076 54)",
+          "oklch(26.0% 0.094 54)",
+          "oklch(37.0% 0.113 54)",
+          "oklch(48.0% 0.132 54)",
+          "oklch(59.0% 0.137 54)",
+          "oklch(71.0% 0.117 54)",
+          "oklch(83.0% 0.096 54)",
+          "oklch(95.0% 0.076 54)"
+        ]
+      },
+      "cat-blue": {
+        "role": "tertiary",
+        "displayName": "Category blue (housing)",
+        "canonical": "oklch(58.2% 0.160 259)",
+        "hex": "#3b78d8",
+        "darkHex": "#6b9cf0",
+        "darkCanonical": "oklch(69.5% 0.135 261)",
+        "tonalRamp": [
+          "oklch(15.0% 0.085 259)",
+          "oklch(26.0% 0.105 259)",
+          "oklch(37.0% 0.126 259)",
+          "oklch(48.0% 0.147 259)",
+          "oklch(59.0% 0.153 259)",
+          "oklch(71.0% 0.130 259)",
+          "oklch(83.0% 0.107 259)",
+          "oklch(95.0% 0.085 259)"
+        ]
+      },
+      "cat-blue-dark": {
+        "role": "tertiary",
+        "displayName": "Category blue (housing) (dark)",
+        "canonical": "oklch(69.5% 0.135 261)",
+        "hex": "#6b9cf0",
+        "pairsWith": "cat-blue",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 261)",
+          "oklch(26.0% 0.089 261)",
+          "oklch(37.0% 0.106 261)",
+          "oklch(48.0% 0.124 261)",
+          "oklch(59.0% 0.129 261)",
+          "oklch(71.0% 0.110 261)",
+          "oklch(83.0% 0.090 261)",
+          "oklch(95.0% 0.071 261)"
+        ]
+      },
+      "cat-teal": {
+        "role": "tertiary",
+        "displayName": "Category teal (utilities)",
+        "canonical": "oklch(63.0% 0.102 195)",
+        "hex": "#1c9c9c",
+        "darkHex": "#3fbcbc",
+        "darkCanonical": "oklch(72.8% 0.107 195)",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 195)",
+          "oklch(26.0% 0.067 195)",
+          "oklch(37.0% 0.080 195)",
+          "oklch(48.0% 0.094 195)",
+          "oklch(59.0% 0.097 195)",
+          "oklch(71.0% 0.083 195)",
+          "oklch(83.0% 0.068 195)",
+          "oklch(95.0% 0.054 195)"
+        ]
+      },
+      "cat-teal-dark": {
+        "role": "tertiary",
+        "displayName": "Category teal (utilities) (dark)",
+        "canonical": "oklch(72.8% 0.107 195)",
+        "hex": "#3fbcbc",
+        "pairsWith": "cat-teal",
+        "tonalRamp": [
+          "oklch(15.0% 0.057 195)",
+          "oklch(26.0% 0.071 195)",
+          "oklch(37.0% 0.084 195)",
+          "oklch(48.0% 0.098 195)",
+          "oklch(59.0% 0.102 195)",
+          "oklch(71.0% 0.087 195)",
+          "oklch(83.0% 0.072 195)",
+          "oklch(95.0% 0.057 195)"
+        ]
+      },
+      "cat-indigo": {
+        "role": "tertiary",
+        "displayName": "Category indigo (transportation)",
+        "canonical": "oklch(53.8% 0.182 278)",
+        "hex": "#5a5bd4",
+        "darkHex": "#8a8af2",
+        "darkCanonical": "oklch(67.9% 0.151 282)",
+        "tonalRamp": [
+          "oklch(15.0% 0.096 278)",
+          "oklch(26.0% 0.119 278)",
+          "oklch(37.0% 0.143 278)",
+          "oklch(48.0% 0.167 278)",
+          "oklch(59.0% 0.173 278)",
+          "oklch(71.0% 0.147 278)",
+          "oklch(83.0% 0.122 278)",
+          "oklch(95.0% 0.096 278)"
+        ]
+      },
+      "cat-indigo-dark": {
+        "role": "tertiary",
+        "displayName": "Category indigo (transportation) (dark)",
+        "canonical": "oklch(67.9% 0.151 282)",
+        "hex": "#8a8af2",
+        "pairsWith": "cat-indigo",
+        "tonalRamp": [
+          "oklch(15.0% 0.080 282)",
+          "oklch(26.0% 0.099 282)",
+          "oklch(37.0% 0.119 282)",
+          "oklch(48.0% 0.139 282)",
+          "oklch(59.0% 0.144 282)",
+          "oklch(71.0% 0.123 282)",
+          "oklch(83.0% 0.101 282)",
+          "oklch(95.0% 0.080 282)"
+        ]
+      },
+      "cat-purple": {
+        "role": "tertiary",
+        "displayName": "Category purple (subscriptions)",
+        "canonical": "oklch(57.3% 0.183 302)",
+        "hex": "#8d56d0",
+        "darkHex": "#ad7ee8",
+        "darkCanonical": "oklch(68.3% 0.157 303)",
+        "tonalRamp": [
+          "oklch(15.0% 0.096 302)",
+          "oklch(26.0% 0.120 302)",
+          "oklch(37.0% 0.144 302)",
+          "oklch(48.0% 0.167 302)",
+          "oklch(59.0% 0.174 302)",
+          "oklch(71.0% 0.148 302)",
+          "oklch(83.0% 0.122 302)",
+          "oklch(95.0% 0.096 302)"
+        ]
+      },
+      "cat-purple-dark": {
+        "role": "tertiary",
+        "displayName": "Category purple (subscriptions) (dark)",
+        "canonical": "oklch(68.3% 0.157 303)",
+        "hex": "#ad7ee8",
+        "pairsWith": "cat-purple",
+        "tonalRamp": [
+          "oklch(15.0% 0.083 303)",
+          "oklch(26.0% 0.103 303)",
+          "oklch(37.0% 0.124 303)",
+          "oklch(48.0% 0.144 303)",
+          "oklch(59.0% 0.150 303)",
+          "oklch(71.0% 0.127 303)",
+          "oklch(83.0% 0.105 303)",
+          "oklch(95.0% 0.083 303)"
+        ]
+      },
+      "cat-pink": {
+        "role": "tertiary",
+        "displayName": "Category pink (entertainment)",
+        "canonical": "oklch(62.2% 0.180 350)",
+        "hex": "#d24f95",
+        "darkHex": "#ea78b4",
+        "darkCanonical": "oklch(72.0% 0.156 349)",
+        "tonalRamp": [
+          "oklch(15.0% 0.095 350)",
+          "oklch(26.0% 0.118 350)",
+          "oklch(37.0% 0.141 350)",
+          "oklch(48.0% 0.165 350)",
+          "oklch(59.0% 0.171 350)",
+          "oklch(71.0% 0.146 350)",
+          "oklch(83.0% 0.120 350)",
+          "oklch(95.0% 0.095 350)"
+        ]
+      },
+      "cat-pink-dark": {
+        "role": "tertiary",
+        "displayName": "Category pink (entertainment) (dark)",
+        "canonical": "oklch(72.0% 0.156 349)",
+        "hex": "#ea78b4",
+        "pairsWith": "cat-pink",
+        "tonalRamp": [
+          "oklch(15.0% 0.082 349)",
+          "oklch(26.0% 0.102 349)",
+          "oklch(37.0% 0.123 349)",
+          "oklch(48.0% 0.143 349)",
+          "oklch(59.0% 0.148 349)",
+          "oklch(71.0% 0.126 349)",
+          "oklch(83.0% 0.104 349)",
+          "oklch(95.0% 0.082 349)"
+        ]
+      },
+      "cat-sky": {
+        "role": "tertiary",
+        "displayName": "Category sky (travel, education)",
+        "canonical": "oklch(65.5% 0.126 237)",
+        "hex": "#2f9bd3",
+        "darkHex": "#5db8e8",
+        "darkCanonical": "oklch(74.6% 0.111 234)",
+        "tonalRamp": [
+          "oklch(15.0% 0.066 237)",
+          "oklch(26.0% 0.083 237)",
+          "oklch(37.0% 0.099 237)",
+          "oklch(48.0% 0.115 237)",
+          "oklch(59.0% 0.120 237)",
+          "oklch(71.0% 0.102 237)",
+          "oklch(83.0% 0.084 237)",
+          "oklch(95.0% 0.066 237)"
+        ]
+      },
+      "cat-sky-dark": {
+        "role": "tertiary",
+        "displayName": "Category sky (travel, education) (dark)",
+        "canonical": "oklch(74.6% 0.111 234)",
+        "hex": "#5db8e8",
+        "pairsWith": "cat-sky",
+        "tonalRamp": [
+          "oklch(15.0% 0.059 234)",
+          "oklch(26.0% 0.073 234)",
+          "oklch(37.0% 0.087 234)",
+          "oklch(48.0% 0.102 234)",
+          "oklch(59.0% 0.106 234)",
+          "oklch(71.0% 0.090 234)",
+          "oklch(83.0% 0.074 234)",
+          "oklch(95.0% 0.059 234)"
+        ]
+      },
+      "cat-amber": {
+        "role": "tertiary",
+        "displayName": "Category amber (household)",
+        "canonical": "oklch(72.2% 0.146 81)",
+        "hex": "#d39a12",
+        "darkHex": "#e8b33a",
+        "darkCanonical": "oklch(79.5% 0.145 84)",
+        "tonalRamp": [
+          "oklch(15.0% 0.077 81)",
+          "oklch(26.0% 0.096 81)",
+          "oklch(37.0% 0.115 81)",
+          "oklch(48.0% 0.134 81)",
+          "oklch(59.0% 0.139 81)",
+          "oklch(71.0% 0.118 81)",
+          "oklch(83.0% 0.097 81)",
+          "oklch(95.0% 0.077 81)"
+        ]
+      },
+      "cat-amber-dark": {
+        "role": "tertiary",
+        "displayName": "Category amber (household) (dark)",
+        "canonical": "oklch(79.5% 0.145 84)",
+        "hex": "#e8b33a",
+        "pairsWith": "cat-amber",
+        "tonalRamp": [
+          "oklch(15.0% 0.076 84)",
+          "oklch(26.0% 0.095 84)",
+          "oklch(37.0% 0.114 84)",
+          "oklch(48.0% 0.133 84)",
+          "oklch(59.0% 0.138 84)",
+          "oklch(71.0% 0.117 84)",
+          "oklch(83.0% 0.097 84)",
+          "oklch(95.0% 0.076 84)"
+        ]
+      },
+      "cat-cyan": {
+        "role": "tertiary",
+        "displayName": "Category cyan (electronics)",
+        "canonical": "oklch(65.5% 0.113 220)",
+        "hex": "#1fa0c0",
+        "darkHex": "#45bcdc",
+        "darkCanonical": "oklch(74.2% 0.113 219)",
+        "tonalRamp": [
+          "oklch(15.0% 0.059 220)",
+          "oklch(26.0% 0.074 220)",
+          "oklch(37.0% 0.089 220)",
+          "oklch(48.0% 0.103 220)",
+          "oklch(59.0% 0.107 220)",
+          "oklch(71.0% 0.091 220)",
+          "oklch(83.0% 0.075 220)",
+          "oklch(95.0% 0.059 220)"
+        ]
+      },
+      "cat-cyan-dark": {
+        "role": "tertiary",
+        "displayName": "Category cyan (electronics) (dark)",
+        "canonical": "oklch(74.2% 0.113 219)",
+        "hex": "#45bcdc",
+        "pairsWith": "cat-cyan",
+        "tonalRamp": [
+          "oklch(15.0% 0.060 219)",
+          "oklch(26.0% 0.074 219)",
+          "oklch(37.0% 0.089 219)",
+          "oklch(48.0% 0.104 219)",
+          "oklch(59.0% 0.108 219)",
+          "oklch(71.0% 0.092 219)",
+          "oklch(83.0% 0.076 219)",
+          "oklch(95.0% 0.060 219)"
+        ]
+      },
+      "cat-rose": {
+        "role": "tertiary",
+        "displayName": "Category rose (shopping, gifts)",
+        "canonical": "oklch(63.6% 0.166 16)",
+        "hex": "#dd5868",
+        "darkHex": "#f07a88",
+        "darkCanonical": "oklch(71.7% 0.145 14)",
+        "tonalRamp": [
+          "oklch(15.0% 0.088 16)",
+          "oklch(26.0% 0.109 16)",
+          "oklch(37.0% 0.131 16)",
+          "oklch(48.0% 0.153 16)",
+          "oklch(59.0% 0.158 16)",
+          "oklch(71.0% 0.135 16)",
+          "oklch(83.0% 0.111 16)",
+          "oklch(95.0% 0.088 16)"
+        ]
+      },
+      "cat-rose-dark": {
+        "role": "tertiary",
+        "displayName": "Category rose (shopping, gifts) (dark)",
+        "canonical": "oklch(71.7% 0.145 14)",
+        "hex": "#f07a88",
+        "pairsWith": "cat-rose",
+        "tonalRamp": [
+          "oklch(15.0% 0.077 14)",
+          "oklch(26.0% 0.095 14)",
+          "oklch(37.0% 0.114 14)",
+          "oklch(48.0% 0.133 14)",
+          "oklch(59.0% 0.138 14)",
+          "oklch(71.0% 0.118 14)",
+          "oklch(83.0% 0.097 14)",
+          "oklch(95.0% 0.077 14)"
+        ]
+      },
+      "cat-lime": {
+        "role": "tertiary",
+        "displayName": "Category lime (health)",
+        "canonical": "oklch(70.5% 0.157 127)",
+        "hex": "#86b136",
+        "darkHex": "#a5cd5a",
+        "darkCanonical": "oklch(79.6% 0.150 126)",
+        "tonalRamp": [
+          "oklch(15.0% 0.083 127)",
+          "oklch(26.0% 0.103 127)",
+          "oklch(37.0% 0.123 127)",
+          "oklch(48.0% 0.144 127)",
+          "oklch(59.0% 0.149 127)",
+          "oklch(71.0% 0.127 127)",
+          "oklch(83.0% 0.105 127)",
+          "oklch(95.0% 0.083 127)"
+        ]
+      },
+      "cat-lime-dark": {
+        "role": "tertiary",
+        "displayName": "Category lime (health) (dark)",
+        "canonical": "oklch(79.6% 0.150 126)",
+        "hex": "#a5cd5a",
+        "pairsWith": "cat-lime",
+        "tonalRamp": [
+          "oklch(15.0% 0.079 126)",
+          "oklch(26.0% 0.099 126)",
+          "oklch(37.0% 0.118 126)",
+          "oklch(48.0% 0.138 126)",
+          "oklch(59.0% 0.143 126)",
+          "oklch(71.0% 0.122 126)",
+          "oklch(83.0% 0.100 126)",
+          "oklch(95.0% 0.079 126)"
+        ]
+      },
+      "cat-slate": {
+        "role": "tertiary",
+        "displayName": "Category slate (interest, fees, insurance, taxes)",
+        "canonical": "oklch(61.9% 0.023 242)",
+        "hex": "#7a8893",
+        "darkHex": "#94a1ab",
+        "darkCanonical": "oklch(70.2% 0.021 241)",
+        "tonalRamp": [
+          "oklch(15.0% 0.012 242)",
+          "oklch(26.0% 0.015 242)",
+          "oklch(37.0% 0.018 242)",
+          "oklch(48.0% 0.021 242)",
+          "oklch(59.0% 0.022 242)",
+          "oklch(71.0% 0.019 242)",
+          "oklch(83.0% 0.016 242)",
+          "oklch(95.0% 0.012 242)"
+        ]
+      },
+      "cat-slate-dark": {
+        "role": "tertiary",
+        "displayName": "Category slate (interest, fees, insurance, taxes) (dark)",
+        "canonical": "oklch(70.2% 0.021 241)",
+        "hex": "#94a1ab",
+        "pairsWith": "cat-slate",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 241)",
+          "oklch(26.0% 0.014 241)",
+          "oklch(37.0% 0.016 241)",
+          "oklch(48.0% 0.019 241)",
+          "oklch(59.0% 0.020 241)",
+          "oklch(71.0% 0.017 241)",
+          "oklch(83.0% 0.014 241)",
+          "oklch(95.0% 0.011 241)"
+        ]
+      },
+      "cat-transfer": {
+        "role": "tertiary",
+        "displayName": "Transfer grey",
+        "canonical": "oklch(66.7% 0.020 243)",
+        "hex": "#8a96a0",
+        "darkHex": "#8e9aa4",
+        "darkCanonical": "oklch(68.0% 0.020 243)",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 243)",
+          "oklch(26.0% 0.013 243)",
+          "oklch(37.0% 0.016 243)",
+          "oklch(48.0% 0.019 243)",
+          "oklch(59.0% 0.019 243)",
+          "oklch(71.0% 0.016 243)",
+          "oklch(83.0% 0.014 243)",
+          "oklch(95.0% 0.011 243)"
+        ]
+      },
+      "cat-transfer-dark": {
+        "role": "tertiary",
+        "displayName": "Transfer grey (dark)",
+        "canonical": "oklch(68.0% 0.020 243)",
+        "hex": "#8e9aa4",
+        "pairsWith": "cat-transfer",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 243)",
+          "oklch(26.0% 0.013 243)",
+          "oklch(37.0% 0.016 243)",
+          "oklch(48.0% 0.019 243)",
+          "oklch(59.0% 0.019 243)",
+          "oklch(71.0% 0.016 243)",
+          "oklch(83.0% 0.014 243)",
+          "oklch(95.0% 0.011 243)"
+        ]
+      },
+      "cat-none": {
+        "role": "tertiary",
+        "displayName": "Uncategorized ring",
+        "canonical": "oklch(79.1% 0.011 159)",
+        "hex": "#b5bdb8",
+        "darkHex": "#5b655f",
+        "darkCanonical": "oklch(49.6% 0.016 159)",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 159)",
+          "oklch(26.0% 0.007 159)",
+          "oklch(37.0% 0.009 159)",
+          "oklch(48.0% 0.010 159)",
+          "oklch(59.0% 0.011 159)",
+          "oklch(71.0% 0.009 159)",
+          "oklch(83.0% 0.008 159)",
+          "oklch(95.0% 0.006 159)"
+        ]
+      },
+      "cat-none-dark": {
+        "role": "tertiary",
+        "displayName": "Uncategorized ring (dark)",
+        "canonical": "oklch(49.6% 0.016 159)",
+        "hex": "#5b655f",
+        "pairsWith": "cat-none",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 159)",
+          "oklch(26.0% 0.010 159)",
+          "oklch(37.0% 0.012 159)",
+          "oklch(48.0% 0.014 159)",
+          "oklch(59.0% 0.015 159)",
+          "oklch(71.0% 0.013 159)",
+          "oklch(83.0% 0.010 159)",
+          "oklch(95.0% 0.008 159)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display figure",
+        "purpose": "The net figure in the summary strip and net worth on Balances; the sheet amount (2rem) and account balance (1.75rem) are the same role smaller."
+      },
+      "headline": {
+        "displayName": "Page title",
+        "purpose": "One per page: Activity, Balances, Feeds, Books, an account's name. 1.75rem on a phone, 2rem from 900px."
+      },
+      "title": {
+        "displayName": "Section title",
+        "purpose": "Needs attention, Spending, Assets, The journal. The strip's period title is 1.15rem; a connector name is 700 at 1.25rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes and login copy; limited to 62ch."
+      },
+      "row": {
+        "displayName": "Row lead",
+        "purpose": "Merchant and category names, attention titles, button labels, row amounts (with -0.01em)."
+      },
+      "meta": {
+        "displayName": "Row meta",
+        "purpose": "The second line under a lead: category · parent · account; feed meta; attention detail. ink-2."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "dt labels, day headers, table headers, stacked-table labels, the sheet caption. ink-3, sentence case, never uppercase."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Status pills; lowercase words."
+      },
+      "path": {
+        "displayName": "Path (mono)",
+        "purpose": "hledger account paths, feed ids, commit SHAs, file names, CLI commands."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Figtree",
+        "files": [
+          "static/fonts/figtree.woff2",
+          "static/fonts/figtree-italic.woff2"
+        ],
+        "weights": "300–900 variable",
+        "display": "swap",
+        "preload": true
+      }
+    ],
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 18px 48px -16px rgba(15, 32, 24, .35), 0 2px 6px -2px rgba(15, 32, 24, .12)",
+        "dark": "0 18px 48px -12px rgba(0, 0, 0, .7), 0 2px 6px -2px rgba(0, 0, 0, .5)",
+        "purpose": "The open <dialog> sheet; the only shadow in the system."
+      },
+      {
+        "name": "focus-ring-field",
+        "value": "0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent)",
+        "purpose": "Inputs and selects on :focus-visible, with the border turned accent and the outline removed."
+      },
+      {
+        "name": "focus-outline",
+        "value": "outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px",
+        "purpose": "Every other :focus-visible."
+      },
+      {
+        "name": "backdrop",
+        "value": "rgba(12, 20, 16, .45) + backdrop-filter: blur(2px)",
+        "dark": "rgba(0, 0, 0, .6)",
+        "purpose": "Behind the open sheet."
+      },
+      {
+        "name": "tabbar-glass",
+        "value": "background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: saturate(1.2) blur(12px); border-top: 1px solid var(--line)",
+        "purpose": "The phone tab bar separates from scrolling content by translucency, not a shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform 80ms ease",
+        "purpose": "Button :active nudges 1px down."
+      },
+      {
+        "name": "hover",
+        "value": "120ms ease",
+        "purpose": "background-color, color, border-color on rows, buttons, nav items, inputs, disclosure summaries."
+      },
+      {
+        "name": "swap",
+        "value": "160ms ease",
+        "purpose": "Disclosure chevron rotate, period-view opacity dip to .5 during an htmx request, htmx view transitions (::view-transition-old/new(root))."
+      },
+      {
+        "name": "sheet-in",
+        "value": "260ms cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Sheet opens: translateY(40px)→0 on a phone, translateX(32px)→0 on desktop, with opacity."
+      },
+      {
+        "name": "sheet-out",
+        "value": "180ms ease-in",
+        "purpose": "Sheet closes: 24px in the opening direction, fading; JS waits for animationend before dialog.close()."
+      },
+      {
+        "name": "backdrop-in",
+        "value": "200ms ease-out",
+        "purpose": "Backdrop fade-in."
+      },
+      {
+        "name": "bar-grow",
+        "value": "transform 420ms cubic-bezier(.2, .8, .2, 1) from scaleX(0) via @starting-style",
+        "purpose": "Category bar fills on first paint."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "The empty sheet body while its partial loads (160px block)."
+      },
+      {
+        "name": "progress",
+        "value": "1.4s cubic-bezier(.4, 0, .2, 1) infinite",
+        "purpose": "3px accent rule sliding along the top of a queued/running run-status block."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: .01ms; transition-duration: .01ms; view transitions off; progress static at 50% opacity; sheet closes without animating",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "strip-row",
+        "value": "600px",
+        "purpose": "Summary strip goes from Net-over-In/Out to a 1.4fr 1fr 1fr row."
+      },
+      {
+        "name": "table",
+        "value": "720px",
+        "purpose": "Tables stop stacking into labelled blocks; the mapping form goes two-column."
+      },
+      {
+        "name": "desktop",
+        "value": "900px",
+        "purpose": "232px side rail replaces top bar + tab bar; sheet becomes a 460px right panel; page titles 2rem; 40px gutters."
+      }
+    ],
+    "layout": {
+      "pageMaxWidth": "720px",
+      "pageWideMaxWidth": "1040px",
+      "detailPageMaxWidth": "560px",
+      "loginWidth": "min(100% - 40px, 380px)",
+      "gutter": {
+        "phone": "20px",
+        "desktop": "40px"
+      },
+      "rail": {
+        "width": "232px",
+        "padding": "28px 16px 20px"
+      },
+      "tabbar": {
+        "height": "64px",
+        "cells": 4
+      },
+      "sheet": {
+        "phone": "bottom, 100% wide, max-height 88dvh, 20px top radius",
+        "desktop": "right, 460px, full height"
+      },
+      "spacingBase": "4px",
+      "halfSteps": [
+        "6px",
+        "10px",
+        "14px",
+        "18px"
+      ]
+    },
+    "accessibility": {
+      "contrast": {
+        "light": {
+          "ink/surface": 16.75,
+          "ink-2/surface": 6.59,
+          "ink-3/surface": 5.49,
+          "ink-3/surface-2": 4.69,
+          "accent/surface": 5.29,
+          "accent-ink/accent": 5.29,
+          "accent/accent-soft": 4.51,
+          "warn/warn-soft": 5.47,
+          "bad/bad-soft": 5.5,
+          "info/info-soft": 5.17,
+          "focus/surface (non-text)": 4.04
+        },
+        "dark": {
+          "ink/surface": 14.59,
+          "ink-2/surface": 8.51,
+          "ink-3/surface": 5.57,
+          "ink-3/surface-2": 4.99,
+          "accent/surface": 8.19,
+          "accent-ink/accent": 8.45,
+          "accent/accent-soft": 6.26,
+          "warn/warn-soft": 7.68,
+          "bad/bad-soft": 6.91,
+          "info/info-soft": 6.79,
+          "focus/surface (non-text)": 9.43
+        }
+      },
+      "focus": "2px solid var(--focus) outline, 2px offset, 6px radius; fields swap to an accent border + 3px ring. The sheet moves focus to its close button on open and back to the opener on close; the mapping editor focuses its first field and returns focus on cancel.",
+      "dialog": "<dialog>.showModal() gives the sheet focus trapping and Escape; cancel is intercepted to animate out.",
+      "liveRegions": "Run status is role=status aria-live=polite; errors are role=alert.",
+      "numerals": "font-variant-numeric: tabular-nums lining-nums on every amount container.",
+      "signRedundancy": "True minus (U+2212) and explicit + in the text; tone classes only restate the sign.",
+      "reducedMotion": "Global collapse of animations and transitions; view transitions disabled; progress bar static.",
+      "touch": "Tab bar 64px + safe-area; .btn-sm grows from 32px to 36px under 900px; scroll-padding-bottom clears the tab bar.",
+      "language": "Sentence-case labels; errors, empty states and disabled-button titles are full sentences."
+    },
+    "copy": {
+      "leadLabel": "Plain-English display name from present.py; hledger path second or behind a disclosure.",
+      "amounts": "$1,234.56 with a true minus; + on income and positive net; native commodity shown beneath the USD figure.",
+      "dates": "Today / Yesterday / Sat, Aug 15 / Mon, Aug 3 (upcoming) / Aug 15, 2025; relative times (just now, 5 min ago, yesterday) with the exact UTC timestamp on disclosure.",
+      "badges": "lowercase words: linked, not linked, ignored, reconciled, off by $x, done, running, queued, failed, dry run, disabled.",
+      "errors": "Sentences, never codes: \"That transaction could not be loaded.\"",
+      "emptyStates": "Name the period or thing, then teach the next step.",
+      "groups": "assets → Assets, liabilities → Debts, income/revenues → Income, expenses → Spending, equity:unclassified → Uncategorized."
+    },
+    "openDecisions": [
+      "Display-name source: leaf-segment derivation now (present.display_name); a declared-name mechanism in accounts.journal is a product decision.",
+      "Category colour assignment: CATEGORY_COLORS keyword map + crc32 hash into twelve buckets now; declared colours or a different key are undecided.",
+      "Merchant cleanup: none; the journal description is shown as written. Any cleanup must stay reversible in the sheet.",
+      "Future agent surface: both nav lists have four items and no reserved label; a fifth item must fit the tab bar's equal-cell grid.",
+      "Wordmark or logo: none; \"tally\" is set in the UI face at 700."
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one action per block: Refresh, Link account, Log in. Accent fill, accent-ink text.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 0 1-14.2 5\"/><path d=\"M4 12a8 8 0 0 1 14.2-5\"/><path d=\"M20 4v4h-4\"/><path d=\"M4 20v-4h4\"/></svg>Refresh</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; font-family: var(--font, Figtree, system-ui, sans-serif); font-weight: 600; font-size: .925rem; cursor: pointer; white-space: nowrap; color: var(--ink, #15201a); background: var(--surface-2, #eaeeeb); transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 80ms ease; } .ds-btn:hover { background: var(--surface-3, #dfe5e1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #1f8f6a); outline-offset: 2px; } .ds-btn .ds-i { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-btn-primary { background: var(--accent, #157a5b); color: var(--accent-ink, #fff); } .ds-btn-primary:hover { background: var(--accent-hover, #0f6449); } .ds-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary actions: Log out, All runs, Link / Change, Ignore, Unlink, Cancel, the sheet close.",
+      "html": "<button class=\"ds-btn ds-btn-quiet ds-btn-sm\">Change</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; font-family: var(--font, Figtree, system-ui, sans-serif); font-weight: 600; font-size: .925rem; cursor: pointer; white-space: nowrap; color: var(--ink, #15201a); background: var(--surface-2, #eaeeeb); transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease, transform 80ms ease; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #1f8f6a); outline-offset: 2px; } .ds-btn-quiet { background: transparent; color: var(--ink-2, #536059); border-color: var(--line-strong, #c7cfca); } .ds-btn-quiet:hover { background: var(--surface-2, #eaeeeb); color: var(--ink, #15201a); } .ds-btn-sm { height: 32px; padding: 0 11px; font-size: .85rem; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text, date and token fields: hairline-strong border, 10px radius, accent border and 3px 35% ring on focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Or declare a new one</span><input class=\"ds-input\" type=\"text\" placeholder=\"assets:bank:ally-checking\" spellcheck=\"false\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: var(--font, Figtree, system-ui, sans-serif); } .ds-label { font-size: .8rem; font-weight: 600; color: var(--ink-2, #536059); } .ds-input { font: inherit; color: var(--ink, #15201a); background: var(--surface, #fff); border: 1px solid var(--line-strong, #c7cfca); border-radius: 10px; height: 38px; padding: 0 12px; transition: border-color 120ms ease, box-shadow 120ms ease; } .ds-input::placeholder { color: var(--ink-3, #5f6c66); } .ds-input:hover { border-color: var(--ink-3, #5f6c66); } .ds-input:focus-visible { outline: none; border-color: var(--accent, #157a5b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #157a5b) 35%, transparent); }"
+    },
+    {
+      "name": "Period Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "The period control: native select with the native arrow hidden and the sprite chevron drawn at right; swaps its view on change.",
+      "html": "<span class=\"ds-select-wrap\"><select class=\"ds-select\" aria-label=\"Period\"><option>This month</option><option>Last month</option><option>Last 3 months</option><option>This year</option><option>Last year</option><option>All time</option></select><svg class=\"ds-select-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></span>",
+      "css": ".ds-select-wrap { position: relative; display: inline-flex; align-items: center; font-family: var(--font, Figtree, system-ui, sans-serif); } .ds-select { appearance: none; -webkit-appearance: none; font: inherit; font-weight: 500; color: var(--ink, #15201a); background: var(--surface, #fff); border: 1px solid var(--line-strong, #c7cfca); border-radius: 10px; height: 38px; padding: 0 34px 0 12px; min-width: 9.5rem; transition: border-color 120ms ease, box-shadow 120ms ease; } .ds-select:hover { border-color: var(--ink-3, #5f6c66); } .ds-select:focus-visible { outline: none; border-color: var(--accent, #157a5b); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #157a5b) 35%, transparent); } .ds-select-icon { position: absolute; right: 10px; width: 1rem; height: 1rem; color: var(--ink-3, #5f6c66); pointer-events: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Lowercase status words as pills: linked / reconciled / done (accent), running / queued (blue), not linked / off by (amber), failed (red), ignored / dry run (muted).",
+      "html": "<span class=\"ds-badges\"><span class=\"ds-badge ds-badge-ok\">linked</span><span class=\"ds-badge ds-badge-info\">running</span><span class=\"ds-badge ds-badge-warn\">off by $1,234.56</span><span class=\"ds-badge ds-badge-bad\">failed</span><span class=\"ds-badge ds-badge-muted\">ignored</span></span>",
+      "css": ".ds-badges { display: inline-flex; gap: 6px; flex-wrap: wrap; font-family: var(--font, Figtree, system-ui, sans-serif); } .ds-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: .75rem; font-weight: 600; line-height: 1.5; white-space: nowrap; background: var(--surface-2, #eaeeeb); color: var(--ink-2, #536059); font-variant-numeric: tabular-nums; } .ds-badge-ok { background: var(--accent-soft, #dff1e8); color: var(--accent, #157a5b); } .ds-badge-info { background: var(--info-soft, #e3ebf9); color: var(--info, #2b5fb3); } .ds-badge-warn { background: var(--warn-soft, #fff1d6); color: var(--warn, #8f5400); } .ds-badge-bad { background: var(--bad-soft, #fbe7e5); color: var(--bad, #b3261e); } .ds-badge-muted { color: var(--ink-3, #5f6c66); }"
+    },
+    {
+      "name": "Transaction Row",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "The household's line: category dot, merchant (600), category · account meta, right-aligned signed tabular amount. Opens the sheet.",
+      "html": "<ul class=\"ds-rows\"><li><a class=\"ds-row\" href=\"#\" style=\"--c: var(--cat-orange, #e0762b)\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><span class=\"ds-row-main\"><span class=\"ds-row-title\">Chipotle</span><span class=\"ds-row-meta\">Dining · Visa</span></span><span class=\"ds-row-amt ds-tone-neg\">−$15.95</span></a></li><li><a class=\"ds-row\" href=\"#\" style=\"--c: var(--accent, #157a5b)\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><span class=\"ds-row-main\"><span class=\"ds-row-title\">Paycheck</span><span class=\"ds-row-meta\">Salary · Checking</span></span><span class=\"ds-row-amt ds-tone-pos\">+$3,900.00</span></a></li><li><a class=\"ds-row ds-c-none\" href=\"#\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><span class=\"ds-row-main\"><span class=\"ds-row-title\">Coinbase</span><span class=\"ds-row-meta\">Uncategorized · Checking</span></span><span class=\"ds-row-amt ds-tone-neg\">−$200.00<small>0.002 BTC</small></span></a></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0 10px; display: flex; flex-direction: column; font-family: var(--font, Figtree, system-ui, sans-serif); } .ds-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 10px; margin: 0 -10px; border-radius: 10px; color: var(--ink, #15201a); text-decoration: none; border-bottom: 1px solid var(--line, #e1e6e2); transition: background-color 120ms ease; } .ds-rows li:last-child .ds-row { border-bottom-color: transparent; } .ds-row:hover { background: var(--surface-2, #eaeeeb); } .ds-row:active { background: var(--surface-3, #dfe5e1); } .ds-row:focus-visible { outline: 2px solid var(--focus, #1f8f6a); outline-offset: 2px; } .ds-row-main { display: flex; flex-direction: column; min-width: 0; } .ds-row-title { font-weight: 600; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-row-meta { color: var(--ink-2, #536059); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-row-amt { display: flex; flex-direction: column; align-items: flex-end; font-weight: 600; font-size: .95rem; white-space: nowrap; letter-spacing: -.01em; font-variant-numeric: tabular-nums lining-nums; } .ds-row-amt small { color: var(--ink-3, #5f6c66); font-weight: 500; font-size: .75rem; } .ds-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--c, var(--cat-none, #b5bdb8)); flex: none; } .ds-c-none .ds-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--cat-none, #b5bdb8); } .ds-tone-pos { color: var(--pos, #157a5b); } .ds-tone-neg { color: var(--ink, #15201a); }"
+    },
+    {
+      "name": "Summary Strip",
+      "kind": "card",
+      "refersTo": "strip",
+      "description": "The period summary: title + note, Net first and largest, In in accent, Out in ink, a By category link. The only block on the home screen that is a bordered surface.",
+      "html": "<section class=\"ds-strip\"><div class=\"ds-strip-head\"><h2 class=\"ds-strip-title\">August 2026</h2><span class=\"ds-strip-note\">through Aug 24</span></div><dl class=\"ds-strip-figures\"><div class=\"ds-fig ds-fig-net\"><dt>Net</dt><dd class=\"ds-tone-pos\">+$6,154.47</dd></div><div class=\"ds-fig\"><dt>In</dt><dd class=\"ds-tone-pos\">$7,800.00</dd></div><div class=\"ds-fig\"><dt>Out</dt><dd>−$1,645.53</dd></div></dl><a class=\"ds-strip-link\" href=\"#\">By category <svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></a></section>",
+      "css": ".ds-strip { font-family: var(--font, Figtree, system-ui, sans-serif); background: var(--surface, #fff); color: var(--ink, #15201a); border: 1px solid var(--line, #e1e6e2); border-radius: 16px; padding: 18px 20px 16px; max-width: 680px; } .ds-strip-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; } .ds-strip-title { margin: 0; font-size: 1.15rem; font-weight: 650; letter-spacing: -.01em; } .ds-strip-note { color: var(--ink-3, #5f6c66); font-size: .875rem; } .ds-strip-figures { margin: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px 20px; } .ds-fig dt { font-size: .8rem; color: var(--ink-3, #5f6c66); font-weight: 500; } .ds-fig dd { margin: 2px 0 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.2; font-variant-numeric: tabular-nums lining-nums; } .ds-fig-net { padding-right: 20px; border-right: 1px solid var(--line, #e1e6e2); } .ds-fig-net dd { font-size: 2.1rem; font-weight: 700; letter-spacing: -.03em; } .ds-strip-figures .ds-fig:not(.ds-fig-net) { align-self: end; } .ds-strip-link { display: inline-flex; align-items: center; gap: 2px; margin-top: 16px; font-weight: 600; font-size: .9rem; color: var(--accent, #157a5b); text-decoration: none; } .ds-strip-link:hover { text-decoration: underline; text-underline-offset: .18em; } .ds-strip-link .ds-i { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-tone-pos { color: var(--pos, #157a5b); }"
+    },
+    {
+      "name": "Attention Item",
+      "kind": "card",
+      "refersTo": "attention-item",
+      "description": "One thing that needs a person: warm icon disc, a sentence with the count first, a detail line, a chevron. Rendered only when non-empty.",
+      "html": "<a class=\"ds-attn ds-attn-bad\" href=\"#\"><svg class=\"ds-attn-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l9.5 16.5h-19z\"/><path d=\"M12 10v4\"/><path d=\"M12 17.5v.5\"/></svg><span class=\"ds-attn-main\"><span class=\"ds-attn-title\">1 account doesn't match the bank</span><span class=\"ds-attn-detail\">Ally Checking</span></span><svg class=\"ds-attn-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-attn { font-family: var(--font, Figtree, system-ui, sans-serif); display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; color: var(--ink, #15201a); background: var(--surface, #fff); border: 1px solid var(--line, #e1e6e2); text-decoration: none; max-width: 680px; transition: background-color 120ms ease, border-color 120ms ease; } .ds-attn:hover { background: var(--surface-2, #eaeeeb); } .ds-attn:focus-visible { outline: 2px solid var(--focus, #1f8f6a); outline-offset: 2px; } .ds-attn-icon, .ds-attn-chev { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-attn-icon { width: 2.2rem; height: 2.2rem; padding: .5rem; border-radius: 999px; background: var(--warn-soft, #fff1d6); color: var(--warn, #8f5400); } .ds-attn-bad .ds-attn-icon { background: var(--bad-soft, #fbe7e5); color: var(--bad, #b3261e); } .ds-attn-main { display: flex; flex-direction: column; min-width: 0; flex: 1; } .ds-attn-title { font-weight: 600; font-size: .95rem; } .ds-attn-detail { color: var(--ink-2, #536059); font-size: .85rem; } .ds-attn-chev { width: 1.25rem; height: 1.25rem; color: var(--ink-3, #5f6c66); }"
+    },
+    {
+      "name": "Category Bar",
+      "kind": "custom",
+      "refersTo": "category-bar",
+      "description": "Spending by category: dot · name · share · amount over a 6px pill bar scaled to the largest category; grows from the left on first paint.",
+      "html": "<ul class=\"ds-cat-list\"><li><a class=\"ds-cat\" href=\"#\" style=\"--c: var(--cat-green, #2a9d6b)\"><span class=\"ds-cat-row\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><span class=\"ds-cat-name\">Groceries</span><span class=\"ds-cat-pct\">58%</span><span class=\"ds-cat-amt\">$954.40</span></span><span class=\"ds-bar\" aria-hidden=\"true\"><span class=\"ds-bar-fill\" style=\"width:100%\"></span></span></a></li><li><a class=\"ds-cat\" href=\"#\" style=\"--c: var(--cat-teal, #1c9c9c)\"><span class=\"ds-cat-row\"><span class=\"ds-dot\" aria-hidden=\"true\"></span><span class=\"ds-cat-name\">Utilities</span><span class=\"ds-cat-pct\">11%</span><span class=\"ds-cat-amt\">$189.10</span></span><span class=\"ds-bar\" aria-hidden=\"true\"><span class=\"ds-bar-fill\" style=\"width:20%\"></span></span></a></li></ul>",
+      "css": ".ds-cat-list { list-style: none; margin: 0; padding: 0 10px; display: flex; flex-direction: column; font-family: var(--font, Figtree, system-ui, sans-serif); max-width: 680px; } .ds-cat { display: block; padding: 12px 10px 14px; margin: 0 -10px; border-radius: 10px; color: var(--ink, #15201a); text-decoration: none; border-bottom: 1px solid var(--line, #e1e6e2); transition: background-color 120ms ease; } .ds-cat-list li:last-child .ds-cat { border-bottom-color: transparent; } .ds-cat:hover { background: var(--surface-2, #eaeeeb); } .ds-cat:focus-visible { outline: 2px solid var(--focus, #1f8f6a); outline-offset: 2px; } .ds-cat-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; margin-bottom: 8px; } .ds-cat-name { font-weight: 600; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ds-cat-pct { color: var(--ink-3, #5f6c66); font-size: .82rem; font-variant-numeric: tabular-nums; } .ds-cat-amt { font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums lining-nums; } .ds-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--c, var(--cat-none, #b5bdb8)); flex: none; } .ds-bar { display: block; height: 6px; border-radius: 999px; background: var(--surface-2, #eaeeeb); overflow: hidden; } .ds-bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--cat-none, #b5bdb8)); transform-origin: left center; transition: transform 420ms cubic-bezier(.2, .8, .2, 1); } @starting-style { .ds-bar-fill { transform: scaleX(0); } }"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-rail-item",
+      "description": "Desktop side rail: wordmark, labeled native book selector, then four items; current item is accent on accent-soft. On a phone the selector stays beside the wordmark and the four sections become a bottom tab bar.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"Sections\"><a class=\"ds-brand\" href=\"#\">tally</a><div class=\"ds-book-selector\"><label for=\"ds-book\">Book</label><select id=\"ds-book\"><option>Household (sample)</option><option>Business (sample)</option></select></div><ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"page\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12h4l3-7 4 14 3-7h4\"/></svg>Activity</a></li><li><a href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/><path d=\"M4 7V6a2 2 0 0 1 2-2h10\"/><path d=\"M15 12h5v4h-5a2 2 0 0 1 0-4z\"/></svg>Balances</a></li><li><a href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 15.5-6.3L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15.5 6.3L3 16\"/><path d=\"M3 21v-5h5\"/></svg>Feeds</a></li><li><a href=\"#\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 19a2 2 0 0 1 2-2h13\"/><path d=\"M8 7h7\"/></svg>Books</a></li></ul></nav>",
+      "css": ".ds-rail { font-family: var(--font, Figtree, system-ui, sans-serif); display: flex; flex-direction: column; gap: 28px; width: 232px; padding: 28px 16px 20px; border-right: 1px solid var(--line, #e1e6e2); background: var(--surface, #fff); } .ds-brand { padding: 0 12px; font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; color: var(--ink, #15201a); text-decoration: none; } .ds-nav { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; } .ds-nav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--ink-2, #536059); font-weight: 500; font-size: .95rem; text-decoration: none; transition: background-color 120ms ease, color 120ms ease; } .ds-nav a:hover { background: var(--surface-2, #eaeeeb); color: var(--ink, #15201a); } .ds-nav a[aria-current=\"page\"] { background: var(--accent-soft, #dff1e8); color: var(--accent, #157a5b); font-weight: 600; } .ds-nav a:focus-visible { outline: 2px solid var(--focus, #1f8f6a); outline-offset: 2px; } .ds-i { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-book-selector { display: grid; gap: 4px; min-width: 0; margin: 0 16px 20px; } .ds-book-selector label { color: var(--ink-2); font-size: .8125rem; } .ds-book-selector select { width: 100%; min-height: 44px; padding: 0 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; font: inherit; text-overflow: ellipsis; } .ds-book-selector select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }"
+    },
+    {
+      "name": "Posting Disclosure",
+      "kind": "custom",
+      "refersTo": "disclosure",
+      "description": "\"In the books\": the hledger truth under the plain-English line. Display name + mono path per posting, tabular amount, then a provenance key-value list.",
+      "html": "<details class=\"ds-disclosure\" open><summary><svg class=\"ds-disc-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg>In the books</summary><div class=\"ds-disc-body\"><ul class=\"ds-postings\"><li class=\"ds-posting\"><span class=\"ds-posting-main\"><a class=\"ds-posting-name\" href=\"#\">Dining</a><code class=\"ds-path\">expenses:dining</code></span><span class=\"ds-posting-amt ds-tone-pos\">$15.95</span></li><li class=\"ds-posting\"><span class=\"ds-posting-main\"><a class=\"ds-posting-name\" href=\"#\">Visa</a><code class=\"ds-path\">liabilities:credit-card:visa</code></span><span class=\"ds-posting-amt\">−$15.95</span></li></ul><dl class=\"ds-kv ds-kv-tech\"><div><dt>Journal entry</dt><dd>#104</dd></div><div><dt>Feed id</dt><dd><code>TRN-7f3a9c</code></dd></div><div><dt>Sync run</dt><dd><a href=\"#\">#12</a> · commit <code>a1b2c3d</code></dd></div></dl></div></details>",
+      "css": ".ds-disclosure { font-family: var(--font, Figtree, system-ui, sans-serif); color: var(--ink, #15201a); border: 1px solid var(--line, #e1e6e2); border-radius: 12px; background: var(--surface, #fff); max-width: 460px; } .ds-disclosure summary { display: flex; align-items: center; gap: 6px; padding: 12px 14px; cursor: pointer; font-weight: 600; font-size: .95rem; list-style: none; border-radius: 12px; transition: background-color 120ms ease; } .ds-disclosure summary::-webkit-details-marker { display: none; } .ds-disclosure summary:hover { background: var(--surface-2, #eaeeeb); } .ds-disclosure[open] summary { border-bottom: 1px solid var(--line, #e1e6e2); border-radius: 12px 12px 0 0; } .ds-disc-chev { width: 1rem; height: 1rem; color: var(--ink-3, #5f6c66); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms ease; } .ds-disclosure[open] .ds-disc-chev { transform: rotate(90deg); } .ds-disc-body { padding: 12px 14px 14px; } .ds-postings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; } .ds-posting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line, #e1e6e2); } .ds-postings li:last-child { border-bottom: 0; } .ds-posting-main { display: flex; flex-direction: column; min-width: 0; } .ds-posting-name { font-weight: 600; color: var(--ink, #15201a); font-size: .925rem; text-decoration: none; } .ds-posting-name:hover { text-decoration: underline; text-underline-offset: .18em; } .ds-path { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); color: var(--ink-3, #5f6c66); font-size: .8rem; overflow-wrap: anywhere; } .ds-posting-amt { font-weight: 600; font-size: .925rem; white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; } .ds-tone-pos { color: var(--pos, #157a5b); } .ds-kv { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line, #e1e6e2); display: flex; flex-direction: column; gap: 10px; } .ds-kv > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; align-items: baseline; } .ds-kv dt { color: var(--ink-3, #5f6c66); font-size: .85rem; font-weight: 500; } .ds-kv dd { margin: 0; font-size: .875rem; min-width: 0; overflow-wrap: anywhere; } .ds-kv code { font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .86em; } .ds-kv a { color: var(--accent, #157a5b); text-decoration: none; } .ds-kv a:hover { text-decoration: underline; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Category Standard, Played Straight",
+    "overview": "tally's web UI is a well-made personal-finance app and nothing more exotic than that. The direction chosen over three dealt worlds (seed ef88f261, recorded in PRODUCT.md › Brand Commitments) was the convention itself, executed at Copilot Money's craft bar: mobile-first, generous type, one accent, soft per-category colour used only as data colour, polished motion, plain language. It refuses both of its neighbours. It is not a KPI-card dashboard (there are no stat cards in a grid, no chart library, no sparkline) and it is not a terminal ledger (no hledger syntax leads a line). The household member reads \"August 2026 · Net +$6,154.47\", sees whether anything is waiting on them, scans merchants and categories, and taps one to see exactly where it sits in the books.\n\nThe structural thesis is one scrolling column: summary, then attention (only when non-empty), then activity. On a phone that column runs under a top bar with the wordmark and labeled book selector and above a four-tab bottom bar; from 900px it gains a 232px side rail and the detail sheet becomes a right-hand panel. Detail is always a disclosure, never a page: a transaction row opens a <dialog> whose upper half is plain English and whose lower half, headed \"In the books\", is the full hledger truth (postings, paths, feed id, run, commit). That row-to-sheet moment is the product's mechanism made visible and the one place the system allows a shadow.\n\nMaterially the world is green-grey and flat. Surfaces differ from the canvas by a single hairline and a half-step of tone; depth comes from tonal layering, not elevation. The only saturated colours are the deep green accent (actions, selection, income, positive net) and, strictly for exceptions, amber and red. Category hues exist as 10px dots and 6px bars and never as text or fills. Figtree carries everything, with tabular lining figures wherever money appears.",
+    "keyCharacteristics": [
+      "One column, summary → attention → activity; detail as a sheet, never a page.",
+      "Green-grey neutrals, a single deep green accent, amber/red reserved for exceptions.",
+      "Category colour is data colour: dots and bars only, keyword-mapped then hashed.",
+      "Figtree throughout; hierarchy carried by weight (500 / 600 / 650 / 700) and negative tracking, not by many sizes.",
+      "Hairline separators and tonal surfaces; one shadow in the whole system (the sheet).",
+      "Plain English leads; the hledger path is one disclosure away in monospace.",
+      "Amounts are right-aligned tabular figures with an explicit sign and a colour redundant with the sign."
+    ],
+    "rules": [
+      {
+        "name": "The One Green Rule",
+        "section": "colors",
+        "body": "The accent is the only colour that means \"you can act here\" or \"money came in\". Buttons, links, the active section, income dots and positive amounts share it; nothing decorative borrows it."
+      },
+      {
+        "name": "The Exceptions-Only Warmth Rule",
+        "section": "colors",
+        "body": "Amber and red appear only when something needs a person: an uncategorized or unlinked item, a bank/books mismatch, a failed run, an error. Ordinary spending is ink. A healthy household shows no warm colour at all."
+      },
+      {
+        "name": "The Data Colour Rule",
+        "section": "colors",
+        "body": "Category hues are drawn only as the 10px (14px in the sheet header) dot and the 6px bar fill. They never colour text, backgrounds, borders or icons."
+      },
+      {
+        "name": "The Sign-and-Colour Rule",
+        "section": "colors",
+        "body": "Every amount carries its sign in the glyphs (a true minus −, an explicit + for income and positive net) and its colour only restates it: tone-pos accent, tone-neg ink, tone-neutral ink-2, tone-zero ink-3. Colour alone never carries meaning."
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "section": "typography",
+        "body": "Every element that can hold an amount (.row-amt, .fig dd, .cat-amt, totals, balances, posting amounts, td.num) sets font-variant-numeric: tabular-nums lining-nums and never wraps. Amounts are right-aligned; on a phone the row's amount column is auto and the title column ellipsises instead."
+      },
+      {
+        "name": "The Weight-Not-Size Rule",
+        "section": "typography",
+        "body": "Inside a row the lead and the meta line differ by 0.13rem and two weights; inside the strip the net and its siblings differ by weight 700 vs 600 as much as by size. Add hierarchy with weight (500 → 600 → 650 → 700) and ink tier before reaching for a new size."
+      },
+      {
+        "name": "The Plain-English Lead Rule",
+        "section": "typography",
+        "body": "The first line of anything is a display name from present.py (\"Ally Checking\", \"Electric\" under \"Utilities\", \"Uncategorized\"); the hledger path appears second, in mono, at 0.8rem in ink-3, or behind a disclosure. Never as the lead label."
+      },
+      {
+        "name": "The One Shadow Rule",
+        "section": "elevation",
+        "body": "Only the sheet casts a shadow. Cards, blocks, buttons and the rail are separated by a hairline and a tone; if a new surface seems to need a shadow it is probably a modal, or it should be a hairline."
+      },
+      {
+        "name": "The Tone Ladder Rule",
+        "section": "elevation",
+        "body": "Interactive rest → hover → active is transparent/surface → surface-2 → surface-3, with a 120ms ease. No borders appear or thicken on hover; no element scales."
+      },
+      {
+        "name": "The No-Nesting Rule",
+        "section": "shapes",
+        "body": "Never place a bordered container inside a bordered container. Subdivide a block with a hairline rule or a tonal panel instead."
+      }
+    ],
+    "dos": [
+      "Do lead every line with the plain-English display name from present.py and put the hledger path second, in mono at 0.8rem ink-3, or behind \"In the books\".",
+      "Do set money in tabular lining figures, right-aligned, never wrapping, with an explicit sign: a true minus (−) for outflows, + for income and positive net, and a tone class that only restates the sign.",
+      "Do keep the home screen in its order: period title and select, the strip with Net largest, the attention list only when non-empty, then day-grouped rows.",
+      "Do open detail in the sheet (bottom sheet under 900px, 460px right panel above) and make the same URL work as a page without htmx.",
+      "Do separate with 1px line hairlines and the surface → surface-2 → surface-3 tone ladder; reserve the shadow for the sheet.",
+      "Do use the accent for actions, selection, links and income only; amber and red only for things that need a person; category colour only in dots and bars.",
+      "Do write labels in sentence case and errors, empty states and disabled-button titles as full sentences that say what happened and what to do next.",
+      "Do keep every htmx action's request, success and error states present (indicator dim, swapped result, role=\"alert\" sentence), and poll running work with aria-live=\"polite\".",
+      "Do honour prefers-color-scheme with the paired -dark tokens and prefers-reduced-motion with the global collapse; keep all text pairs at or above 4.5:1 in both themes (ink-3 on surface-2 is the current floor at 4.69:1).",
+      "Do give every interactive element a visible :focus-visible ring (2px focus, 2px offset) and move focus into and back out of any disclosure you open (the sheet and the mapping editor already do)."
+    ],
+    "donts": [
+      "Don't build a dashboard of KPI cards or a stat grid; the strip is one block with Net first, and balances are grouped lists.",
+      "Don't add a chart library or canvas charts; the only data graphic is the 6px category bar.",
+      "Don't lead with hledger syntax: no expenses:utilities:electric, equity:unclassified, ext_id or a SHA as a title, label or badge text.",
+      "Don't colour ordinary spending red or any negative amount with bad; spend is ink, and red means a mismatch, a failure or an error.",
+      "Don't nest a bordered container inside a bordered container, or add shadows, thicker borders or hover scaling to blocks and rows.",
+      "Don't use uppercase labels, kickers, eyebrows, letter-spaced caps, glyph or emoji icons, or a second typeface beyond the mono for paths.",
+      "Don't add a centred spinner; loading is the period-view dim, the sheet shimmer, or the progress rule.",
+      "Don't remove the labeled book selector from the phone header or desktop rail; keep Log out in the rail foot and the Books page foot.",
+      "Don't commit hostnames, IPs, tokens, real household data or deployment details into templates, copy or sample figures; label synthetic data as such where a viewer could mistake it.",
+      "Don't invent any of the still-open product decisions below."
+    ]
+  }
+}

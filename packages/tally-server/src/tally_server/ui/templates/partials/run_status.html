@@ -1,0 +1,63 @@
+{# Sync run status. While queued/running it polls itself every 2 s; once finished it also swaps the
+   connector's accounts table and re-auth notice out-of-band (oob=true, links + declared provided by the route). #}
+{% from "macros.html" import icon, reauth_link, freshness_badge, chain_lag_badge %}
+{% set polling = run.status in ("queued", "running") %}
+{% set v = vocab(connector_id or run.connector_id) %}
+<div class="run-status run-{{ run.status }}"{% if polling %} hx-get="/sync/runs/{{ run.id }}/status{% if back %}?back={{ back | urlencode }}{% endif %}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %} role="status" aria-live="polite">
+  {% if polling %}
+  <div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
+  <p class="run-line"><span class="badge badge-{{ run.status }}">{{ run.status }}</span> <span>{{ "Processing retained statements…" if (connector_id or run.connector_id) == "manual" else v.checking }} started {{ run.started_at | rel }}{% if run.requests_used %} · {{ run.requests_used | plural("request") }} so far{% endif %}</span></p>
+  {% else %}
+  <p class="run-line">
+    <span class="badge badge-{{ run.status }}">{{ run.status }}</span>
+    <span>{% if run.status == "done" %}Refreshed {{ (run.finished_at or run.started_at) | rel }}{% else %}Run #{{ run.id }} {{ run.status }} {{ (run.finished_at or run.started_at) | rel }}{% endif %}
+      · {{ run.txns_new }} new · {{ run.txns_skipped }} already in the books · {{ run.requests_used | plural("request") }}
+      {% if run.window_start %} · {{ run.window_start | short_date(today_date) }} → {{ run.window_end | short_date(today_date) }}{% endif %}
+      {% if run.git_sha %} · commit <code>{{ run.git_sha | shortsha }}</code>{% endif %}</span>
+  </p>
+  {% if run.error %}<div class="error" role="alert">{{ run.error }}{% if run.reauth %}<p class="reauth">{{ reauth_link(run) }}</p>{% endif %}</div>{% endif %}
+  {% with warning_expanded=true %}{% include "partials/warning_groups.html" %}{% endwith %}
+  {% if run.books %}
+  <ul class="file-list">{% for result in run.books %}<li>{% for book in available_books if book.id == result.book_id %}{{ book.name }}{% endfor %}: {{ result.status }} · {{ result.txns_new }} new{% if result.error %} · {{ result.error }}{% endif %}{% if result.git_sha %} · <code>{{ result.git_sha | shortsha }}</code>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if back and run.status != "done" %}<a class="textlink" href="{{ back }}">Back to the account{{ icon("chevron") }}</a>{% endif %}
+  {% if run.accounts and run.accounts.accounts %}
+  <ul class="run-accounts">
+    {% for s in run.accounts.accounts %}
+    <li>
+      <span class="run-acct-main"><strong>{{ s.ledger_account | name }}</strong> <span class="muted">({{ s.name }})</span> · +{{ s.new }} new{% if s.skipped %}, {{ s.skipped }} skipped{% endif %}{% if s.pending %}, {{ s.pending }} pending{% endif %} · {{ v.balance }} {{ s.balance | money }}{% if s.freshness != "no_source_date" %} as of {{ s.balance_date | short_date(today_date) }}{% endif %}</span>
+      {{ freshness_badge(s.freshness, s.balance_date, s.max_balance_date, today_date) }}
+      {{ chain_lag_badge(s.chain_lag) }}
+      {% if s.chain_tip %}<span class="muted small">Node at block {{ "{:,}".format(s.chain_tip.height) }}{% if s.chain_lag.tip_age %}, newest block {{ s.chain_lag.tip_age }} old{% endif %}.</span>{% endif %}
+      {% if s.possible_duplicates %}
+        <span class="badge badge-warn" title="Rows another import already wrote to this account">{{ s.possible_duplicates | plural("possible duplicate") }}</span>
+      {% endif %}
+      {% if s.source_changed %}
+        <span class="badge badge-warn" title="The source files now differ from what was imported">{{ s.source_changed | length | plural("row") }} changed in source</span>
+      {% endif %}
+      {% if s.opening_undated %}
+        <span class="badge badge-warn" title="The feed gave no date for the balance this opening came from">opening balance not confirmed</span>
+        <span class="muted small">It came from a balance with no date. If that figure was old, correct the opening entry.</span>
+      {% endif %}
+      {% if s.reconciled is sameas false and s.delta and s.delta | float != 0 %}
+        <span class="badge badge-warn">books {{ s.ledger_balance | money }} · off by {{ s.delta | money }}</span>
+      {% elif s.balance_unverified %}
+        <span class="badge badge-muted">balance not checked</span>
+        {% if s.balance_unreported %}<span class="muted small">The feed returned transactions but no balance.</span>{% endif %}
+        {% if s.delta %}<span class="muted small">Feed reports {{ s.balance | money }} with no date; books show {{ s.ledger_balance | money }}.</span>{% endif %}
+        {% if s.dated_check %}<span class="badge badge-warn">off by {{ s.dated_check.delta | money }} on {{ s.dated_check.date }}</span>
+        <span class="muted small">Feed reported {{ s.dated_check.balance | money }} on {{ s.dated_check.date }}; books show {{ s.dated_check.ledger_balance | money }} for that day.</span>{% endif %}
+      {% elif s.balance_check_off %}
+        <span class="badge badge-muted">balance check off</span>
+        {% if s.delta %}<span class="muted small">Feed reports {{ s.balance | money }}; books show {{ s.ledger_balance | money }} (difference {{ s.delta | money }}). <a href="/b/{{ s.book_id }}/connectors#connector-{{ run.connector_id }}">Turn on balance checking</a>.</span>{% endif %}
+      {% elif s.reconciled %}{% if s.freshness in ("stale", "regressed", "no_source_date") or (s.chain_lag and s.chain_lag.state != "current") %}<span class="badge badge-muted">books match reported balance</span>{% else %}<span class="badge badge-ok">reconciled</span>{% endif %}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if run.accounts and run.accounts.unmapped %}
+  <p class="muted small">{{ run.accounts.unmapped | length | plural(v.one, v.accounts) }} not linked yet — choose where each one goes below.</p>
+  {% endif %}
+  {% endif %}
+</div>
+{% if oob %}{% include "partials/accounts_table.html" %}{% include "partials/reauth_notice.html" %}{% endif %}

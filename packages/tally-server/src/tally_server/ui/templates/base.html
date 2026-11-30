@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="tally">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)">
+<meta name="htmx-config" content='{"globalViewTransitions": true, "scrollBehavior": "instant"}'>
+<title>{% block title %}tally{% endblock %} · tally</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/favicon.svg?v={{ asset_version }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png?v={{ asset_version }}">
+<link rel="manifest" href="/static/site.webmanifest?v={{ asset_version }}">
+<link rel="preload" href="/static/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/tally.css?v={{ asset_version }}">
+<script src="/static/htmx.min.js?v={{ asset_version }}" defer></script>
+<script src="/static/tally.js?v={{ asset_version }}" defer></script>
+<script src="/static/copy.js?v={{ asset_version }}" defer></script>
+<script src="/static/install.js?v={{ asset_version }}" defer></script>
+{% block scripts %}{% endblock %}
+</head>
+<body>
+<!--
+impeccable direction contract · seed ef88f261 · chosen: the category standard (canon)
+THESIS: tally is a well-made personal-finance app whose every figure opens onto the hledger truth beneath it. It refuses the KPI-card dashboard and the terminal ledger alike: one column, summary → attention → activity, detail as a disclosure.
+OWN-WORLD: green-grey neutrals, one deep green accent for action and income, amber/red only for attention, soft per-category dots as data colour; Figtree throughout with tabular figures; hairline separators, no cards-in-cards; a bottom-sheet (phone) / side-panel (desktop) for detail.
+STORY: the household member reads "August 2026 · in / out / net", sees nothing is waiting on them, scans merchants and categories, and taps one to see exactly where it sits in the books.
+FIRST VIEWPORT: period title and control, the in/out/net strip with net largest, the attention list when non-empty, then today's activity rows with category dots and right-aligned signed amounts.
+FORM: the category standard at Copilot Money's craft bar; the standing exit taken over three dealt directions.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
+-->
+{% include "partials/icons.html" %}
+{% if authed %}
+<div class="app{% if book_selection %} app-choose{% endif %}">
+  {% if book_selection %}
+  <header class="selection-header">
+    <a class="brand" href="/" aria-label="tally home">tally</a>
+    <nav class="selection-tools" aria-label="Your profile">
+      <a class="btn btn-quiet" href="/settings"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>Profile</a>
+      <form method="post" action="/logout"><button type="submit" class="btn btn-quiet"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg>Log out</button></form>
+    </nav>
+  </header>
+  {% else %}
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="tally home">tally</a>
+    {% with selector_id="mobile-book" %}{% include "partials/book_selector.html" %}{% endwith %}
+  </header>
+  <nav class="rail" aria-label="Sections">
+    <a class="brand rail-brand" href="/">tally</a>
+    {% with selector_id="desktop-book" %}{% include "partials/book_selector.html" %}{% endwith %}
+    <ul class="nav">
+      <li><a href="/" {% if active == "activity" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></a></li>
+      <li><a href="/balances" {% if active == "balances" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-balances"/></svg><span>Balances</span></a></li>
+      <li><a href="/connectors" {% if active == "feeds" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-feeds"/></svg><span>Feeds</span></a></li>
+      <li><a href="/books" {% if active == "books" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-books"/></svg><span>Books</span></a></li>
+    </ul>
+    <div class="rail-foot">
+      {% if is_operator %}
+      <a class="rail-me" href="/users" {% if active == "users" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-users"/></svg><span>People</span></a>
+      <a class="rail-me" href="/settings" {% if active == "settings" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>Settings</span></a>
+      {% elif principal %}
+      <a class="rail-me" href="/settings" {% if active == "settings" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span>{{ principal.name }}</span></a>
+      {% endif %}
+      <form method="post" action="/logout"><button type="submit" class="btn btn-quiet btn-sm"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg>Log out</button></form>
+    </div>
+  </nav>
+  {% endif %}
+  <main class="main" id="main">
+{% block content %}{% endblock %}
+  </main>
+  {% if not book_selection %}<nav class="tabbar" aria-label="Sections">
+    <a href="/" {% if active == "activity" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></a>
+    <a href="/balances" {% if active == "balances" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-balances"/></svg><span>Balances</span></a>
+    <a href="/connectors" {% if active == "feeds" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-feeds"/></svg><span>Feeds</span></a>
+    <a href="/books" {% if active == "books" %}aria-current="page"{% endif %}><svg class="i" aria-hidden="true"><use href="#i-books"/></svg><span>Books</span></a>
+  </nav>{% endif %}
+</div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-bar">
+    <span class="sheet-title" id="sheet-title">Transaction</span>
+    <button type="button" class="btn btn-quiet btn-icon" data-close-sheet aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+{% else %}
+<main class="main main-public">
+{% block public %}{% endblock %}
+</main>
+{% endif %}
+</body>
+</html>

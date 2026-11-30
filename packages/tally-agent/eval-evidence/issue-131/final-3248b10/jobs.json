@@ -1,0 +1,116 @@
+[
+  {
+    "name": "test",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790451073.402161,
+    "command": [
+      ".venv/bin/tally-agent",
+      "eval",
+      "--split",
+      "test"
+    ],
+    "returncode": 0,
+    "finished_at": 1790451669.70903
+  },
+  {
+    "name": "train",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790451671.422857,
+    "command": [
+      ".venv/bin/tally-agent",
+      "eval",
+      "--split",
+      "train"
+    ],
+    "returncode": 0,
+    "finished_at": 1790452763.615716
+  },
+  {
+    "name": "imports",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790452765.310152,
+    "command": [
+      ".venv/bin/python",
+      "packages/tally-agent/eval-evidence/issue-110/run_uncached_effect_model_probes.py",
+      "--mode",
+      "imports",
+      "--out",
+      "<scratch>/tally-alpha4/issue-131-final-corrected/imports.json"
+    ],
+    "returncode": 1,
+    "finished_at": 1790452897.9707708
+  },
+  {
+    "name": "bulk",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790452899.653288,
+    "command": [
+      ".venv/bin/python",
+      "packages/tally-agent/eval-evidence/issue-110/run_bulk_model_probe.py",
+      "--out",
+      "<scratch>/tally-alpha4/issue-131-final-corrected/bulk.json"
+    ],
+    "returncode": 0,
+    "finished_at": 1790453289.4051242
+  },
+  {
+    "name": "phoenix",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790453291.054456,
+    "command": [
+      ".venv/bin/python",
+      "packages/tally-agent/eval-evidence/issue-110/run_mixed_unit_probe.py",
+      "--case",
+      "phoenix:tip-1",
+      "--out",
+      "<scratch>/tally-alpha4/issue-131-final-corrected/phoenix.json"
+    ],
+    "returncode": 0,
+    "finished_at": 1790453330.752387
+  },
+  {
+    "name": "lightning",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790453332.3783948,
+    "command": [
+      ".venv/bin/python",
+      "packages/tally-agent/eval-evidence/issue-110/run_mixed_unit_probe.py",
+      "--case",
+      "synthetic:lightning-fee",
+      "--out",
+      "<scratch>/tally-alpha4/issue-131-final-corrected/lightning.json"
+    ],
+    "returncode": 1,
+    "finished_at": 1790453385.4699671
+  },
+  {
+    "name": "sat",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790453387.0950131,
+    "command": [
+      ".venv/bin/python",
+      "packages/tally-agent/eval-evidence/issue-110/run_mixed_unit_probe.py",
+      "--case",
+      "synthetic:sat-fee",
+      "--out",
+      "<scratch>/tally-alpha4/issue-131-final-corrected/sat.json"
+    ],
+    "returncode": 1,
+    "finished_at": 1790453412.169145
+  },
+  {
+    "name": "deletion-105",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "started_at": 1790453413.7963572,
+    "command": [
+      ".venv/bin/python",
+      "packages/tally-agent/eval-evidence/issue-113/run_model_case_probe.py",
+      "--case-id",
+      "105",
+      "--out",
+      "<scratch>/tally-alpha4/issue-131-final-corrected/deletion-105.json"
+    ],
+    "returncode": 0,
+    "finished_at": 1790453447.424621
+  }
+]

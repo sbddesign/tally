@@ -1,0 +1,738 @@
+{
+  "commit": "86309d87c96076d0c0cbb270ecf28d1e6f86b132",
+  "scope": "Local TestClient response latency; synthetic books; no network or browser time",
+  "sizes": {
+    "100": {
+      "/": {
+        "cold": {
+          "response_ms": 212.84,
+          "ledger_ms": 130.48,
+          "transaction_decode_ms": 2.41,
+          "render_ms": 21.69,
+          "ledger_calls": 3,
+          "ledger_bytes": 312801
+        },
+        "warm_median": {
+          "response_ms": 6.41,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 1.42,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 212.84,
+            "ledger_ms": 130.48,
+            "transaction_decode_ms": 2.41,
+            "render_ms": 21.69,
+            "ledger_calls": 3,
+            "ledger_bytes": 312801
+          },
+          {
+            "response_ms": 7.19,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.42,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 6.41,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.43,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 6.07,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.39,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/balances": {
+        "cold": {
+          "response_ms": 146.1,
+          "ledger_ms": 125.55,
+          "transaction_decode_ms": 0,
+          "render_ms": 6.66,
+          "ledger_calls": 3,
+          "ledger_bytes": 4612
+        },
+        "warm_median": {
+          "response_ms": 5.43,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 1.05,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 146.1,
+            "ledger_ms": 125.55,
+            "transaction_decode_ms": 0,
+            "render_ms": 6.66,
+            "ledger_calls": 3,
+            "ledger_bytes": 4612
+          },
+          {
+            "response_ms": 6.59,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.04,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 5.43,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.11,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 5.07,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.05,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/books": {
+        "cold": {
+          "response_ms": 215.23,
+          "ledger_ms": 158.56,
+          "transaction_decode_ms": 0,
+          "render_ms": 8.81,
+          "ledger_calls": 4,
+          "ledger_bytes": 3441
+        },
+        "warm_median": {
+          "response_ms": 15.27,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0.9,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 215.23,
+            "ledger_ms": 158.56,
+            "transaction_decode_ms": 0,
+            "render_ms": 8.81,
+            "ledger_calls": 4,
+            "ledger_bytes": 3441
+          },
+          {
+            "response_ms": 14.89,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.9,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 15.33,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.49,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 15.27,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.81,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/accounts/assets:three": {
+        "cold": {
+          "response_ms": 60.72,
+          "ledger_ms": 39.23,
+          "transaction_decode_ms": 0.15,
+          "render_ms": 11.99,
+          "ledger_calls": 1,
+          "ledger_bytes": 7590
+        },
+        "warm_median": {
+          "response_ms": 3.71,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0.51,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 60.72,
+            "ledger_ms": 39.23,
+            "transaction_decode_ms": 0.15,
+            "render_ms": 11.99,
+            "ledger_calls": 1,
+            "ledger_bytes": 7590
+          },
+          {
+            "response_ms": 4.11,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.51,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 3.71,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.45,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 3.71,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.61,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/accounts/assets:bank:account-0": {
+        "cold": {
+          "response_ms": 46.74,
+          "ledger_ms": 37.63,
+          "transaction_decode_ms": 0.14,
+          "render_ms": 0.81,
+          "ledger_calls": 1,
+          "ledger_bytes": 5089
+        },
+        "warm_median": {
+          "response_ms": 3.8,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0.52,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 46.74,
+            "ledger_ms": 37.63,
+            "transaction_decode_ms": 0.14,
+            "render_ms": 0.81,
+            "ledger_calls": 1,
+            "ledger_bytes": 5089
+          },
+          {
+            "response_ms": 3.9,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.5,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 3.8,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.54,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 3.2,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.52,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/users": {
+        "cold": {
+          "response_ms": 19.6,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "warm_median": {
+          "response_ms": 2.22,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 19.6,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 2.31,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 2.22,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.95,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/settings": {
+        "cold": {
+          "response_ms": 5.13,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "warm_median": {
+          "response_ms": 2.0,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 5.13,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 2.11,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 2.0,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.81,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      }
+    },
+    "10000": {
+      "/": {
+        "cold": {
+          "response_ms": 2929.15,
+          "ledger_ms": 2463.51,
+          "transaction_decode_ms": 351.77,
+          "render_ms": 2.4,
+          "ledger_calls": 3,
+          "ledger_bytes": 30665701
+        },
+        "warm_median": {
+          "response_ms": 17.89,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 2.17,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 2929.15,
+            "ledger_ms": 2463.51,
+            "transaction_decode_ms": 351.77,
+            "render_ms": 2.4,
+            "ledger_calls": 3,
+            "ledger_bytes": 30665701
+          },
+          {
+            "response_ms": 17.89,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 2.17,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 17.44,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 2.13,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 17.94,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 2.48,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/balances": {
+        "cold": {
+          "response_ms": 1326.11,
+          "ledger_ms": 1242.92,
+          "transaction_decode_ms": 0,
+          "render_ms": 1.33,
+          "ledger_calls": 3,
+          "ledger_bytes": 4852
+        },
+        "warm_median": {
+          "response_ms": 22.2,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 1.12,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 1326.11,
+            "ledger_ms": 1242.92,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.33,
+            "ledger_calls": 3,
+            "ledger_bytes": 4852
+          },
+          {
+            "response_ms": 20.84,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.12,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 23.79,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.86,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 22.2,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.97,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/books": {
+        "cold": {
+          "response_ms": 1684.42,
+          "ledger_ms": 1594.09,
+          "transaction_decode_ms": 0,
+          "render_ms": 1.21,
+          "ledger_calls": 4,
+          "ledger_bytes": 3458
+        },
+        "warm_median": {
+          "response_ms": 42.36,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 1.0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 1684.42,
+            "ledger_ms": 1594.09,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.21,
+            "ledger_calls": 4,
+            "ledger_bytes": 3458
+          },
+          {
+            "response_ms": 42.36,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.84,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 42.36,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.22,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 42.78,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 1.0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/accounts/assets:three": {
+        "cold": {
+          "response_ms": 467.27,
+          "ledger_ms": 421.89,
+          "transaction_decode_ms": 0.13,
+          "render_ms": 0.73,
+          "ledger_calls": 1,
+          "ledger_bytes": 7620
+        },
+        "warm_median": {
+          "response_ms": 8.23,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0.44,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 467.27,
+            "ledger_ms": 421.89,
+            "transaction_decode_ms": 0.13,
+            "render_ms": 0.73,
+            "ledger_calls": 1,
+            "ledger_bytes": 7620
+          },
+          {
+            "response_ms": 8.54,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.42,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 8.23,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.44,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 8.04,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0.56,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/accounts/assets:bank:account-0": {
+        "cold": {
+          "response_ms": 487.54,
+          "ledger_ms": 437.46,
+          "transaction_decode_ms": 2.24,
+          "render_ms": 2.72,
+          "ledger_calls": 1,
+          "ledger_bytes": 427178
+        },
+        "warm_median": {
+          "response_ms": 11.06,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 2.38,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 487.54,
+            "ledger_ms": 437.46,
+            "transaction_decode_ms": 2.24,
+            "render_ms": 2.72,
+            "ledger_calls": 1,
+            "ledger_bytes": 427178
+          },
+          {
+            "response_ms": 11.06,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 2.28,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 11.41,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 2.53,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 10.98,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 2.38,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/users": {
+        "cold": {
+          "response_ms": 12.91,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "warm_median": {
+          "response_ms": 1.98,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 12.91,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 2.13,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.98,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.79,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      },
+      "/settings": {
+        "cold": {
+          "response_ms": 1.88,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "warm_median": {
+          "response_ms": 1.8,
+          "ledger_ms": 0,
+          "transaction_decode_ms": 0,
+          "render_ms": 0,
+          "ledger_calls": 0,
+          "ledger_bytes": 0
+        },
+        "samples": [
+          {
+            "response_ms": 1.88,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.8,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.84,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          },
+          {
+            "response_ms": 1.71,
+            "ledger_ms": 0,
+            "transaction_decode_ms": 0,
+            "render_ms": 0,
+            "ledger_calls": 0,
+            "ledger_bytes": 0
+          }
+        ]
+      }
+    }
+  }
+}

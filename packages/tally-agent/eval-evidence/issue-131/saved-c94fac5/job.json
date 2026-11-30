@@ -1,0 +1,25 @@
+{
+  "source_commit": "c94fac58e8a45aab84be545675129cf08e193cab",
+  "command": [
+    ".venv/bin/python",
+    "packages/tally-agent/eval-evidence/issue-131/run_completion_probes.py",
+    "--cases",
+    "63",
+    "73",
+    "118",
+    "--out",
+    "<scratch>/tally-alpha4/issue-131-revised-val-controls/probes.json"
+  ],
+  "configuration": {
+    "TALLY_AGENT_NUM_CTX": "32768",
+    "TALLY_AGENT_PROVIDER": "ollama",
+    "TALLY_AGENT_MODEL": "gemma4:e4b-it-qat",
+    "TALLY_AGENT_API_BASE": "http://127.0.0.1:11434",
+    "TALLY_AGENT_TEMPERATURE": "0",
+    "TALLY_AGENT_MAX_TOKENS": "4000",
+    "TALLY_AGENT_THINK": "0"
+  },
+  "started_at": 1790450447.058204,
+  "finished_at": 1790450512.692836,
+  "returncode": 0
+}

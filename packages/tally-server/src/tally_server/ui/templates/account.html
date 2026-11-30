@@ -1,0 +1,96 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, period_control %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Account path">
+    {% if crumbs %}
+      {% for label, path in crumbs %}{% if not loop.first %}<span class="crumb-sep" aria-hidden="true">/</span>{% endif %}<a href="/accounts/{{ path }}">{{ label }}</a>{% endfor %}
+    {% else %}
+      <a href="/balances">Balances</a>
+    {% endif %}
+  </nav>
+  <header class="page-head page-head-account">
+    <div>
+      <h1 class="page-title{% if color %} c-{{ color }}{% endif %}">{% if color %}<span class="dot dot-lg" aria-hidden="true"></span>{% endif %}{{ title }}</h1>
+      <p class="page-sub"><code class="path" title="hledger account">{{ name }}</code></p>
+    </div>
+    <div class="acct-balance">
+      <span class="acct-balance-label">{{ balance_label }}</span>
+      {% if native_primary %}{% for n in natives %}<span class="acct-balance-value">{{ n }}</span>{% endfor %}{% endif %}
+      {% if missing_prices %}
+      <span class="acct-balance-native">USD value unavailable · no price for {{ missing_prices | join(", ") }}</span>
+      {% else %}
+      <span class="{{ 'acct-balance-native' if native_primary else 'acct-balance-value' }}{% if balance < 0 %} tone-neg{% endif %}">{{ balance | usd }}{% if natives %} USD valuation{% endif %}</span>
+      {% endif %}
+      {% if not native_primary %}{% for n in natives %}<span class="acct-balance-native">{{ n }}</span>{% endfor %}{% endif %}
+    </div>
+  </header>
+
+  {% if ':' in name and name not in ('equity:opening-balances', 'equity:unclassified') %}
+  <p class="field-row"><a class="btn btn-quiet btn-sm" href="/accounts/{{ name }}/rename">Rename account</a>
+    <a class="btn btn-quiet btn-sm" href="/accounts/{{ name }}/delete">Delete account</a></p>
+  {% endif %}
+
+  {% if has_btc %}{% include "partials/bitcoin_price.html" %}{% endif %}
+
+  {% if manual %}
+  <section class="manual-tools" aria-label="Keep this account current">
+    {% if opening == "queued" %}
+    <div class="inline-warn">{{ icon("alert") }}The account is created, but its starting balance isn't in the books yet: a refresh was already running or today's refresh budget is used up. Use Refresh statements below when one is free.</div>
+    {% elif opening == "failed" %}
+    <div class="error" role="alert">The account is created, but the refresh that books its starting balance failed. Review the latest statement refresh below, fix the cause, and use Refresh statements.</div>
+    {% endif %}
+    <div class="field-row">
+      <a class="btn btn-primary" href="/accounts/{{ name }}/import">{{ icon("arrow-in") }}Import statement</a>
+      <button type="button" class="btn btn-quiet" data-toggle-editor aria-expanded="false" aria-controls="balance-editor">Record a balance</button>
+      {% if manual.last_balance is not none %}<span class="muted small">Last statement {{ manual.last_balance | money(manual.external.currency) }} on {{ manual.last_balance_date | short_date(today_date) }}{% if manual.needs_reconciliation %} · <span class="tone-bad">{% if manual.delta %}books off by {{ manual.delta | money(manual.external.currency) }}{% else %}books need review{% endif %}</span>{% endif %}</span>{% endif %}
+    </div>
+    <div id="balance-editor" hidden>
+      <form class="map-form" hx-post="/accounts/{{ name }}/balance" hx-target="#run-manual" hx-swap="innerHTML">
+        <div class="field">
+          <label for="bal-date">Statement date</label>
+          <input id="bal-date" class="input" type="date" name="date" value="{{ today }}" required>
+        </div>
+        <div class="field">
+          <label for="bal-amount">Balance{% if group == "liabilities" %} owed{% endif %}</label>
+          <input id="bal-amount" class="input" type="text" inputmode="decimal" name="balance" placeholder="0.00" required>
+        </div>
+        <div class="field-row actions">
+          <button type="submit" class="btn btn-primary btn-sm">Save and refresh</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-toggle-editor aria-controls="balance-editor">Cancel</button>
+        </div>
+        <p class="hint field-row">Transactions dated on or before this date must add up to it{% if manual.valuation_account %}; whatever they don't explain is booked to {{ manual.valuation_account | name }}{% else %}, or the account is flagged for reconciliation{% endif %}.{% if not manual.assert_balance %} Recording a balance turns balance checking on for this account.{% endif %}</p>
+      </form>
+    </div>
+    <div id="run-manual" class="run-slot"></div>
+    {% include "partials/account_imports.html" %}
+  </section>
+  {% endif %}
+
+  {% if children %}
+  <section class="group" aria-labelledby="sub-title">
+    <h2 class="section-title" id="sub-title">Inside {{ title }}</h2>
+    <ul class="rows">
+      {% for r in children %}
+      <li>
+        <a class="row row-acct" href="/accounts/{{ r.path }}">
+          <span class="row-main"><span class="row-title">{{ r.name }}</span>{% if r.parent %}<span class="row-meta">{{ r.parent }}</span>{% endif %}</span>
+          <span class="row-amt{% if r.value < 0 and group not in ('income', 'revenues', 'liabilities') %} tone-neg{% endif %}">{% if r.native %}{{ r.native }}<small>{% endif %}{% if r.missing_price %}USD value unavailable{% elif group in ('income', 'revenues', 'liabilities') %}{{ (0 - r.value) | usd }}{% else %}{{ r.value | usd }}{% endif %}{% if r.native %}</small>{% endif %}</span>
+          {{ icon("chevron", "i row-chev") }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="feed" aria-labelledby="txns-title">
+    <div class="toolbar">
+      <h2 class="section-title" id="txns-title">Transactions</h2>
+      {{ period_control("/accounts/" ~ name ~ "/transactions", "#txns", period | default(""), periods | reverse | list) }}
+    </div>
+    {% include "partials/txns.html" %}
+  </section>
+</div>
+{% endblock %}

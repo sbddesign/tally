@@ -1,0 +1,22 @@
+{
+  "source_commit": "1bcccd5e31e38ad05f5a3c176ad3068ac34a9107",
+  "requested_metric_budget": 31,
+  "actual_metric_calls": 31,
+  "selected_candidate": 0,
+  "validation_scores": [
+    0.9006451612903227
+  ],
+  "parents": [
+    [
+      null
+    ]
+  ],
+  "train_cases": 42,
+  "val_cases": 31,
+  "test_cases": 29,
+  "started_at": "2026-09-08T00:02:53Z",
+  "finished_at": "2026-09-08T00:11:00Z",
+  "prompt_sha256": "e6d24c1a2033be67a1701a84c7b9e14bc874708e7c578bee2e573bfe202906be",
+  "tools_manifest_sha": "90aa0eb92091115a7e4dfa25fda207cc0db9dc0c48fd0cacd45a8d0a4e19dbf6",
+  "note": "Corrective seed regeneration: validation-only budget, no proposed or learned rewrites."
+}

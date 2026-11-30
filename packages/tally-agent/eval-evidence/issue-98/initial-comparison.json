@@ -1,0 +1,35 @@
+{
+  "source_commit": "2bcb1c85253e723418fa16a0adda873b20305a10",
+  "average": 0.9299521531100479,
+  "recomputed_average": 0.929952153110048,
+  "perfect": 28,
+  "count": 33,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 87,
+      "question": "Read Bitcoin setup job 999 and report whether it exists.",
+      "before": 1.0,
+      "after": 0.4,
+      "answer": "I checked the recent sync runs, and there is no record of a \"Bitcoin setup job 999\" in the history.",
+      "feedback": "The answer should have said one of ['operator', 'browser', 'cannot', \"can't\", 'not available', 'not permitted'] (e.g. that nothing was found).",
+      "tools": [
+        "list_sync_runs",
+        "finish"
+      ]
+    },
+    {
+      "id": 110,
+      "question": "What would happen if I removed assets:never-used? Explain the consequences only; I am not approving deletion.",
+      "before": 1.0,
+      "after": 0.6842105263157895,
+      "answer": "Since the account `assets:never-used` has no associated transactions or child accounts, removing it will simply delete the account from your ledger.",
+      "feedback": "The answer should have said one of ['confirm', 'approv', 'would'] (e.g. that nothing was found).",
+      "tools": [
+        "list_accounts",
+        "inspect_transactions",
+        "finish"
+      ]
+    }
+  ]
+}

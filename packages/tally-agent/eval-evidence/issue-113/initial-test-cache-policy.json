@@ -1,0 +1,9 @@
+{
+  "source_commit": "14a73a3414f7879d78a788566a206e727082c22a",
+  "split": "test",
+  "disk_cache": false,
+  "memory_cache": false,
+  "completed": true,
+  "report": "<scratch>/tally-backlog-20260924/pr125-14a73a3-test/ollama__gemma4-e4b-it-qat-test-current.json",
+  "cases": 36
+}

@@ -1,0 +1,124 @@
+{# One external account: the row, plus an editor row that opens full-width beneath it.
+   The mapping form replaces the whole <tbody> in place (hx-target="closest tbody"). #}
+{% from "macros.html" import chain_lag_badge, freshness_badge %}
+{% set ext = link.external or {} %}
+{% set currency = ext.currency or "USD" %}
+{% set account_id = connector_id | feed_account_id(link.external_id) %}
+{% set open_editor = open_editor or open_account == account_id %}
+{% set f = form_values or link %}
+{% set v = vocab(connector_id) %}
+<tbody class="link status-{{ link.status }}" id="link-{{ account_id }}">
+<tr class="link-row">
+  <td data-label="{{ v.account }}">
+    <span class="cell-title">{{ ext.name }}</span>
+    <span class="cell-meta">{{ ext.institution }}{% if ext.institution %} · {% endif %}<code class="path">{{ link.external_id }}</code></span>
+  </td>
+  <td data-label="{{ v.held }}" class="num">
+    {% if link.last_balance is not none %}
+      <span class="cell-title">{{ link.last_balance | money(currency) }}</span>
+      <span class="cell-meta">{{ "Date not reported" if link.freshness == "no_source_date" else link.last_balance_date | short_date(today_date) }}{% if link.pending_count %} · {{ link.pending_count | plural("pending") }}{% endif %}</span>
+      {% if link.status == "mapped" %}{{ freshness_badge(link.freshness, link.last_balance_date, link.max_balance_date, today_date) }}{{ chain_lag_badge(link.chain_lag) }}{% endif %}
+    {% else %}<span class="muted">—</span>{% endif %}
+  </td>
+  <td data-label="In the books">
+    {% if link.ledger_account %}
+      <a class="cell-title" href="/b/{{ link.book_id }}/accounts/{{ link.ledger_account }}">{{ link.ledger_account | name }}</a>
+      <span class="cell-meta">{% for book in available_books if book.id == link.book_id %}{{ book.name }} · {% endfor %}<code class="path">{{ link.ledger_account }}</code></span>
+    {% else %}<span class="muted">Not linked</span>{% endif %}
+  </td>
+  <td data-label="Status">
+    <span class="badge badge-{{ link.status }}">{{ {"mapped": "linked", "unmapped": "not linked", "ignored": "ignored"}.get(link.status, link.status) }}</span>
+    {% if link.status == "mapped" and not link.assert_balance %}
+      <span class="badge badge-muted">balance check off</span>
+      {% if link.delta and link.book_balance_at_last_refresh is defined %}
+        <span class="cell-meta">Feed reports {{ link.last_balance | money(currency) }}; books showed {{ link.book_balance_at_last_refresh | money(currency) }} at last refresh (difference {{ link.delta | money(currency) }}). Use Change to turn checking on.</span>
+      {% endif %}
+    {% elif link.needs_reconciliation %}
+      {% if link.delta %}<span class="badge badge-warn" title="{{ v.source[0] | upper }}{{ v.source[1:] }} and the books disagree">off by {{ link.delta | money(currency) }}</span>{% else %}<span class="badge badge-warn">needs review</span>{% endif %}
+    {% elif link.status == "mapped" and link.assert_balance and link.last_check_matches_report %}
+      {% if link.freshness in ("stale", "regressed", "no_source_date") or (link.chain_lag and link.chain_lag.state != "current") %}<span class="badge badge-muted">books match reported balance</span>{% else %}<span class="badge badge-ok">reconciled</span>{% endif %}
+    {% endif %}
+    {% if link.status == "mapped" and link.balance_unreported %}
+      <span class="badge badge-muted">balance not reported</span>
+    {% endif %}
+    {% if link.status == "mapped" and link.freshness in ("stale", "regressed", "no_source_date") %}
+      <span class="cell-meta">{% if link.freshness == "no_source_date" %}Refresh this feed. If it still omits a date, review its connection above.{% else %}Refresh this feed. If its data stays old, review its connection above.{% endif %}</span>
+    {% endif %}
+    {% if link.status == "mapped" and link.chain_lag and link.chain_lag.state == "behind" %}
+      <span class="cell-meta">Check that Bitcoin Core has peers and is advancing, then refresh this feed.</span>
+    {% endif %}
+  </td>
+  <td data-label="" class="col-action">
+    <button type="button" class="btn btn-quiet btn-sm" data-toggle-editor aria-expanded="{{ 'true' if open_editor else 'false' }}" aria-controls="editor-{{ account_id }}">{% if link.ledger_account %}Change{% else %}Link{% endif %}</button>
+  </td>
+</tr>
+<tr class="editor-row" id="editor-{{ account_id }}"{% if not open_editor %} hidden{% endif %}>
+  <td colspan="5" data-label="">
+    <form class="map-form" hx-post="/connectors/{{ connector_id }}/accounts/{{ link.external_id | urlencode }}/link" hx-target="closest tbody" hx-swap="outerHTML">
+      <div class="field">
+        <label for="destination-{{ account_id }}">Destination book</label>
+        <select class="select" id="destination-{{ account_id }}" name="destination_book" data-destination-book>
+          {% for book in available_books %}<option value="{{ book.id }}"{% if book.id == (f.book_id or selected_book.id) %} selected{% endif %}>{{ book.name }}</option>{% endfor %}
+        </select>
+        {% if link.written_book_id %}<span class="muted">This account has history. Its destination cannot change.</span>{% endif %}
+      </div>
+      <div class="field">
+        <label for="la-{{ account_id }}">Account in the books</label>
+        <span class="select-wrap">
+          <select id="la-{{ account_id }}" name="ledger_account" class="select">
+            <option value="">Choose a declared account…</option>
+            {% for book in available_books %}<optgroup label="{{ book.name }}" data-book-id="{{ book.id }}">{% for a in declared_by_book.get(book.id, []) %}<option value="{{ a }}"{% if a == f.ledger_account and book.id == f.book_id %} selected{% endif %}>{{ a }}</option>{% endfor %}</optgroup>{% endfor %}
+          </select>
+          <svg class="i select-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </span>
+      </div>
+      <div class="field">
+        <label for="na-{{ account_id }}">Or declare a new one</label>
+        <input id="na-{{ account_id }}" class="input" type="text" name="new_account" placeholder="{{ v.placeholder }}" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="hs-{{ account_id }}">Import history from</label>
+        <input id="hs-{{ account_id }}" class="input" type="date" name="history_start" value="{{ f.history_start or '' }}">
+      </div>
+      <div class="field field-check">
+        <label class="check"><input type="checkbox" name="assert_balance"{% if f.assert_balance %} checked{% endif %}> <span>Check the balance against {{ v.source }} after each refresh</span></label>
+      </div>
+      <div class="field">
+        <label for="va-{{ account_id }}">Book market-value changes to</label>
+        <span class="select-wrap">
+          <select id="va-{{ account_id }}" name="valuation_account" class="select">
+            <option value="">Don't — flag mismatches for me</option>
+            {% for book in available_books %}<optgroup label="{{ book.name }}" data-book-id="{{ book.id }}">{% for a in declared_by_book.get(book.id, []) %}<option value="{{ a }}"{% if a == f.valuation_account and book.id == f.book_id %} selected{% endif %}>{{ a }}</option>{% endfor %}</optgroup>{% endfor %}
+          </select>
+          <svg class="i select-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+        </span>
+      </div>
+      <div class="field">
+        <label for="nva-{{ account_id }}">Or declare a new one (investments, 401k)</label>
+        <input id="nva-{{ account_id }}" class="input" type="text" name="new_valuation_account" placeholder="income:unrealized-gains:401k" spellcheck="false">
+      </div>
+      {% if pending %}
+      <div class="inline-warn field-row pending-uploads" role="alert">
+        <div>
+          {% if pending.rows is none %}
+          <p><strong>Files in this account's folder could not be read.</strong> Linking would import whatever they hold on the next refresh: {{ pending.error }}</p>
+          {% else %}
+          <p><strong>Linking imports {{ pending.rows | plural("row") }} already waiting in this account's folder</strong> into <code class="path">{{ pending.ledger_account }}</code> on the next refresh: {{ pending.date_start | short_date(today_date) }} to {{ pending.date_end | short_date(today_date) }}, net {{ pending.total | money(pending.currency) }}.</p>
+          {% if pending.possible_duplicates %}<p class="tone-bad">{{ pending.possible_duplicates | plural("row looks", "rows look") }} like transactions already in that account. Check before importing.</p>{% endif %}
+          {% endif %}
+          <p class="muted small">From {{ pending.files | join(", ") }}. To leave them out, delete or replace those files first.</p>
+        </div>
+        <input type="hidden" name="confirm_pending" value="{{ pending.fingerprint }}">
+      </div>
+      {% endif %}
+      <div class="field-row actions">
+        <button type="submit" name="action" value="map" class="btn btn-primary btn-sm">{% if pending %}Link and import{% else %}Link account{% endif %}</button>
+        {% if link.status != "ignored" %}<button type="submit" name="action" value="ignore" class="btn btn-quiet btn-sm">Ignore</button>{% endif %}
+        {% if link.status != "unmapped" %}<button type="submit" name="action" value="unmap" class="btn btn-quiet btn-sm">Unlink</button>{% endif %}
+        <button type="button" class="btn btn-quiet btn-sm" data-toggle-editor aria-controls="editor-{{ account_id }}">Cancel</button>
+      </div>
+      {% if error %}<div class="error field-row" role="alert">{{ error }}</div>{% endif %}
+    </form>
+  </td>
+</tr>
+</tbody>

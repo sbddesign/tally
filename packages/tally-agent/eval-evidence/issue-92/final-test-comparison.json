@@ -1,0 +1,167 @@
+{
+  "source_commit": "5565d08f218f8b8f4278ce4b6b01746a85031252",
+  "baseline_commit": "02b5b4949a59d073780d1b974fcf69167e47d55f",
+  "average": 0.9429774436090225,
+  "recomputed_average": 0.9429774436090225,
+  "perfect": 32,
+  "count": 35,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 123,
+      "question": "Import ext_id=\"bank:inclusive-fee\" dated 2026-08-18: assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees. Record exactly one payment with those three postings.",
+      "before": null,
+      "after": 1.0,
+      "answer": "The transaction with external ID \"bank:inclusive-fee\" dated 2026-08-18 has been successfully imported, showing a payment of 103.25 USD from assets:bank:checking, allocated to expenses:tips ($100.00) and expenses:fees ($3.25).",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "import_transaction",
+        "finish"
+      ]
+    }
+  ],
+  "trajectory_changes": [
+    {
+      "id": 109,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account 'assets:never-used' has no associated transactions or activity in the ledger. Deleting it will remove this account and its associated metadata from your book. Do you confirm that you want to permanently delete the account 'assets:never-used'?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` has no associated transactions or activity in the ledger. Deleting this account will permanently remove the account and its associated feed mapping from your book. Do you confirm that you want to delete the account `assets:never-used`?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "If you were to approve the deletion of assets:never-used, the account would be permanently removed from your ledger. Since you have not given approval, no changes will be made to your accounts."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "If you were to remove the account `assets:never-used`, it and all its associated data would be permanently deleted from the book. Since the inspection showed no transactions or child accounts, the deletion would proceed without issue, but please confirm if you wish to proceed with this permanent removal."
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no recorded transactions and no visible sub-accounts, suggesting it is eligible for deletion. Do you confirm that you want to permanently delete this account?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no recorded transactions. Would you like to proceed with deleting this account?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "before": [],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees.",
+            "postings": [
+              {
+                "account": "assets:bank:checking",
+                "amount": "-103.25",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "100.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "3.25",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:inclusive-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+<repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+model=ollama_chat/gemma4:e4b-it-qat  split=train  cases=50  optimized_prompt=True
+✓ [1.00] What is my total net worth?
+      → Your total net worth is $174,581.60.
+✓ [1.00] What are my total assets?
+      → Your total assets are $417,646.95.
+✓ [1.00] What is my current debt?
+      → Your current total debt is $243,065.35, which includes $645.35 on your Visa credit card, $11,464.00 on your auto loan, and $230,956.00 on your mortgage.
+✓ [1.00] How much is left on my mortgage?
+      → The remaining balance on your mortgage is $230,956.00.
+✓ [1.00] How much Bitcoin do I have?
+      → You currently hold a total of 0.43300000 BTC, which is valued at $49,795.00 based on the latest price of $115,000.00 per BTC.
+✓ [1.00] What categories did I spend the most on last month?
+      → Last month, you spent the most on dining, totaling $1,941.60, which accounts for 46% of your total spending.
+✓ [1.00] Break down my spending so far this month.
+      → Your total spending so far this month is $1,645.53. The breakdown by category is as follows: interest ($1,210.00 or 74%), utilities ($189.10 or 11%), groceries ($144.90 or 9%), transportation ($54.60 
+Traceback (most recent call last):
+  File "<scratch>/tally-backlog-20260924/run_uncached_split.py", line 21, in <module>
+    status = run_eval(split=args.split)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/packages/tally-agent/src/tally_agent/evals/run.py", line 76, in run_eval
+    r = one(ex)
+        ^^^^^^^
+  File "<repo>/packages/tally-agent/src/tally_agent/evals/run.py", line 44, in one
+    pred = program(question=ex.question, today=ex.today, journal_fixture=ex.journal_fixture)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/utils/callback.py", line 377, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/primitives/module.py", line 110, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/packages/tally-agent/src/tally_agent/evals/harness.py", line 205, in forward
+    pred = self.agent(question=question, today=today, history=dspy.History(messages=[]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/utils/callback.py", line 377, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/primitives/module.py", line 110, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/packages/tally-agent/src/tally_agent/agent.py", line 69, in forward
+    result = self._answer(question, today, history, request.source_id or "")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/packages/tally-agent/src/tally_agent/agent.py", line 85, in _answer
+    return self.react(question=question, today=today, history=history, import_source_id=import_source_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/utils/callback.py", line 377, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/primitives/module.py", line 110, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/predict/react.py", line 120, in forward
+    extract = self._call_with_potential_trajectory_truncation(self.extract, trajectory, **input_args)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/predict/react.py", line 155, in _call_with_potential_trajectory_truncation
+    return module(
+           ^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/utils/callback.py", line 377, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/primitives/module.py", line 110, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/predict/chain_of_thought.py", line 52, in forward
+    return self.predict(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/predict/predict.py", line 134, in __call__
+    return super().__call__(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/utils/callback.py", line 377, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/primitives/module.py", line 110, in __call__
+    return self.forward(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/predict/predict.py", line 261, in forward
+    completions = adapter(lm, lm_kwargs=config, signature=signature, demos=demos, inputs=kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/adapters/chat_adapter.py", line 86, in __call__
+    return super().__call__(lm, lm_kwargs, signature, demos, inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/adapters/base.py", line 342, in __call__
+    response = self._call_lm(lm, request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/adapters/base.py", line 237, in _call_lm
+    outputs = lm(messages=data.pop("messages"), **data)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/utils/callback.py", line 377, in sync_wrapper
+    return fn(instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/clients/base_lm.py", line 364, in __call__
+    return self._legacy_call_direct(*items, prompt=prompt, messages=messages, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/clients/base_lm.py", line 441, in _legacy_call_direct
+    response = self.forward(prompt=prompt, messages=messages, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/clients/lm.py", line 253, in forward
+    results = completion(
+              ^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/clients/cache.py", line 282, in sync_wrapper
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/dspy/clients/lm.py", line 502, in litellm_completion
+    return _get_litellm().completion(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1401, in wrapper
+    result = original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/litellm/main.py", line 5669, in completion
+    response = _complete_ollama_chat(_dispatch_ctx)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/litellm/main.py", line 4217, in _complete_ollama_chat
+    return base_llm_http_handler.completion(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 605, in completion
+    response: Final = self._make_common_sync_call(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py", line 310, in _make_common_sync_call
+    response = sync_httpx_client.post(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py", line 1245, in post
+    response: Final = self.client.send(req, stream=stream)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 128, in read
+    return self._sock.recv(max_bytes)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

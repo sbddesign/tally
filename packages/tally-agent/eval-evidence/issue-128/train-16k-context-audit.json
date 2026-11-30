@@ -1,0 +1,51 @@
+{
+  "window_start": "2026-09-26T17:22:31.170596+00:00",
+  "window_end": "2026-09-26T17:45:27.270596+00:00",
+  "audited_at": "2026-09-26T17:56:58.494298+00:00",
+  "log_first_timestamp": "2026-09-11T01:56:36.208000+00:00",
+  "log_last_timestamp": "2026-09-26T17:45:56.204000+00:00",
+  "truncation_count": 5,
+  "events": [
+    {
+      "timestamp": "2026-09-26T17:41:07.003000+00:00",
+      "log_line": 273625,
+      "limit": 8195,
+      "prompt": 20302,
+      "keep": 5,
+      "new": 8195
+    },
+    {
+      "timestamp": "2026-09-26T17:41:34.102000+00:00",
+      "log_line": 273705,
+      "limit": 8195,
+      "prompt": 20291,
+      "keep": 5,
+      "new": 8195
+    },
+    {
+      "timestamp": "2026-09-26T17:42:03.366000+00:00",
+      "log_line": 273786,
+      "limit": 8195,
+      "prompt": 20843,
+      "keep": 5,
+      "new": 8195
+    },
+    {
+      "timestamp": "2026-09-26T17:42:38.319000+00:00",
+      "log_line": 273870,
+      "limit": 8195,
+      "prompt": 21276,
+      "keep": 5,
+      "new": 8195
+    },
+    {
+      "timestamp": "2026-09-26T17:43:18.674000+00:00",
+      "log_line": 273958,
+      "limit": 8195,
+      "prompt": 21265,
+      "keep": 5,
+      "new": 8195
+    }
+  ],
+  "scope": "Server events in the time window; concurrent clients would require separate attribution. No prompt contents retained."
+}

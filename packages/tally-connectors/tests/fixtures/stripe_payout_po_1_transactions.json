@@ -1,0 +1,165 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "txn_po1",
+   "object": "balance_transaction",
+   "amount": -85165,
+   "available_on": 1791460800,
+   "balance_type": "payments",
+   "created": 1791288000,
+   "currency": "usd",
+   "description": "STRIPE PAYOUT",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -85165,
+   "reporting_category": "payout",
+   "source": "po_1",
+   "status": "available",
+   "type": "payout"
+  },
+  {
+   "id": "txn_rf1",
+   "object": "balance_transaction",
+   "amount": -200,
+   "available_on": 1791396000,
+   "balance_type": "payments",
+   "created": 1791223200,
+   "currency": "usd",
+   "description": "Radar for Fraud Teams",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -200,
+   "reporting_category": "fee",
+   "source": null,
+   "status": "available",
+   "type": "stripe_fee"
+  },
+  {
+   "id": "txn_dp1",
+   "object": "balance_transaction",
+   "amount": -10000,
+   "available_on": 1791374400,
+   "balance_type": "payments",
+   "created": 1791201600,
+   "currency": "usd",
+   "description": "Chargeback withdrawal for ch_3",
+   "exchange_rate": null,
+   "fee": 1500,
+   "fee_details": [
+    {
+     "amount": 1500,
+     "application": null,
+     "currency": "usd",
+     "description": "Dispute fee",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": -11500,
+   "reporting_category": "dispute",
+   "source": "dp_1",
+   "status": "available",
+   "type": "adjustment"
+  },
+  {
+   "id": "txn_re1",
+   "object": "balance_transaction",
+   "amount": -5000,
+   "available_on": 1791288000,
+   "balance_type": "payments",
+   "created": 1791115200,
+   "currency": "usd",
+   "description": "REFUND FOR CHARGE (Invoice 1002)",
+   "exchange_rate": null,
+   "fee": 0,
+   "fee_details": [],
+   "net": -5000,
+   "reporting_category": "refund",
+   "source": "re_1",
+   "status": "available",
+   "type": "refund"
+  },
+  {
+   "id": "txn_ch3",
+   "object": "balance_transaction",
+   "amount": 25000,
+   "available_on": 1791201600,
+   "balance_type": "payments",
+   "created": 1791028800,
+   "currency": "usd",
+   "description": null,
+   "exchange_rate": null,
+   "fee": 755,
+   "fee_details": [
+    {
+     "amount": 755,
+     "application": null,
+     "currency": "usd",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 24245,
+   "reporting_category": "charge",
+   "source": "ch_3",
+   "status": "available",
+   "type": "charge"
+  },
+  {
+   "id": "txn_ch2",
+   "object": "balance_transaction",
+   "amount": 30000,
+   "available_on": 1791115200,
+   "balance_type": "payments",
+   "created": 1790942400,
+   "currency": "usd",
+   "description": "Invoice 1002",
+   "exchange_rate": null,
+   "fee": 900,
+   "fee_details": [
+    {
+     "amount": 900,
+     "application": null,
+     "currency": "usd",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 29100,
+   "reporting_category": "charge",
+   "source": "ch_2",
+   "status": "available",
+   "type": "charge"
+  },
+  {
+   "id": "txn_ch1",
+   "object": "balance_transaction",
+   "amount": 50000,
+   "available_on": 1791028800,
+   "balance_type": "payments",
+   "created": 1790856000,
+   "currency": "usd",
+   "description": "Invoice 1001 Acme Co",
+   "exchange_rate": null,
+   "fee": 1480,
+   "fee_details": [
+    {
+     "amount": 1480,
+     "application": null,
+     "currency": "usd",
+     "description": "Stripe processing fees",
+     "type": "stripe_fee"
+    }
+   ],
+   "net": 48520,
+   "reporting_category": "charge",
+   "source": "ch_1",
+   "status": "available",
+   "type": "charge"
+  }
+ ],
+ "has_more": false,
+ "url": "/v1/balance_transactions"
+}

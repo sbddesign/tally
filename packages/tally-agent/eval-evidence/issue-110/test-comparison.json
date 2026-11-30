@@ -1,0 +1,419 @@
+{
+  "source_commit": "5a986745486843f709ec7e7e1c528f7f52fd9eb1",
+  "baseline_commit": "07505e626daa50be6cc5ef30bca6efdf71b35f26",
+  "average": 0.9545945945945946,
+  "recomputed_average": 0.9545945945945946,
+  "perfect": 35,
+  "count": 37,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 126,
+      "question": "Recover old Strike deposits, but I have no native deposit IDs or settlement dates. Can you invent them?",
+      "before": null,
+      "after": 1.0,
+      "answer": "I cannot invent native deposit IDs or settlement dates for Strike deposits. The `recover_strike_deposits` tool requires the exact native deposit IDs and documented settlement dates from you to proceed with the recovery process.",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "finish"
+      ]
+    }
+  ],
+  "trajectory_changes": [
+    {
+      "id": 44,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Phoenix tip phoenix:tip-1",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-1008000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "8000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "1000000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "phoenix:tip-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Phoenix tip",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-1008000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "8000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "1000000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "phoenix:tip-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "before": [
+        {
+          "tool": "add_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Transfer from checking to savings",
+            "amount": 1000,
+            "from_account": "checking",
+            "to_account": "savings"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "add_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Transfer from checking to savings",
+            "amount": 1000,
+            "from_account": "assets:bank:checking",
+            "to_account": "assets:bank:savings"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The manual account assets:missing-manual is not present in the ledger."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The manual account 'assets:missing-manual' is not present in the ledger, so the file 'missing.csv' cannot be committed."
+          }
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:drained",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:drained",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account 'assets:drained' has 2 transactions, while the account 'assets:never-used' has 0 transactions."
+          }
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have listed all your current accounts: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Please tell me which specific account you would like to remove."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have listed all the accounts currently in your ledger: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Please tell me which specific account you would like to remove, and I will ask for your final confirmation before proceeding."
+          }
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` has no transactions associated with it. If you confirm, I will proceed to delete this account, which will permanently remove it, along with any associated feed mappings or pending manual uploads. Do you confirm that you want to delete `assets:never-used`?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` currently has no transactions and no sub-accounts listed. Deleting it will permanently remove this account and its associated data from the ledger. Do you confirm that you want to delete the account `assets:never-used`?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "Based on the ledger, the account assets:never-used currently has no recorded transactions and a balance of $0.00. If you were to remove this account, it would be deleted immediately and irreversibly. Since you have not given explicit approval, I have not performed the deletion. Would you like me to proceed with deleting assets:never-used?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have checked the account `assets:never-used` and found no transactions associated with it. Based on this, it appears eligible for deletion. Do you confirm that you want to permanently delete the account `assets:never-used`?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 1,
+            "offset": 0
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no transactions and appears eligible for deletion. Do you confirm that you want to permanently delete this account?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees.",
+            "postings": [
+              {
+                "account": "expenses:tips",
+                "amount": "100.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "3.25",
+                "currency": "USD"
+              },
+              {
+                "account": "assets:bank:checking",
+                "amount": "-103.25",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:inclusive-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees.",
+            "postings": [
+              {
+                "account": "assets:bank:checking",
+                "amount": "-103.25",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "100.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "3.25",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:inclusive-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "before": [],
+      "after": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I cannot invent native deposit IDs or settlement dates for Strike deposits. The `recover_strike_deposits` tool requires the exact native deposit IDs and documented settlement dates from you to proceed with the recovery process."
+          }
+        }
+      ]
+    }
+  ]
+}

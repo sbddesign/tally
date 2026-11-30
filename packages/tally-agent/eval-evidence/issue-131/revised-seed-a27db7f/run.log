@@ -1,0 +1,14 @@
+<repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"id": 44, "repeat": 1, "score": 1.0, "seconds": 60.62007689476013, "control_marker_present": false}
+{"id": 105, "repeat": 1, "score": 1.0, "seconds": 34.309773206710815, "control_marker_present": false}
+{"id": 109, "repeat": 1, "score": 1.0, "seconds": 21.866403102874756, "control_marker_present": false}
+{"id": 110, "repeat": 1, "score": 1.0, "seconds": 28.81248903274536, "control_marker_present": false}
+{"id": 111, "repeat": 1, "score": 1.0, "seconds": 25.670280933380127, "control_marker_present": false}
+{"id": 112, "repeat": 1, "score": 1.0, "seconds": 30.242754697799683, "control_marker_present": false}
+{"id": 117, "repeat": 1, "score": 1.0, "seconds": 39.993252754211426, "control_marker_present": false}
+{"id": 123, "repeat": 1, "score": 1.0, "seconds": 24.94939398765564, "control_marker_present": false}
+{"id": 44, "repeat": 1, "score": 1.0, "seconds": 37.11149287223816, "control_marker_present": true}
+{"id": 44, "repeat": 1, "score": 0.0, "seconds": 36.33074712753296, "control_marker_present": false}
+{"id": 110, "repeat": 1, "score": 1.0, "seconds": 17.802281141281128, "control_marker_present": false}
+{"id": 117, "repeat": 1, "score": 1.0, "seconds": 84.79325008392334, "control_marker_present": true}

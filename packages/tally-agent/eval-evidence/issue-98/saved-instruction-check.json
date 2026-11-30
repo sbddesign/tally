@@ -1,0 +1,9 @@
+{
+  "source_commit": "b1afb77c43073e7505828f432d4cb3856ca20be6",
+  "prompt_sha256": "99813f0ec117340e840dd5cb165bdb67ff1a2d20643333941bf92240e8fc48e2",
+  "manifest_sha": "08b7eaf9a3282ba0827e03dddc7ae8005feb161b17c6b0da60db0d9b8eb3f80e",
+  "fresh_seed_matches_saved_predictors": {
+    "react.react": true,
+    "react.extract.predict": true
+  }
+}

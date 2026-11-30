@@ -1,0 +1,47 @@
+{
+  "errors": [],
+  "accounts": [
+    {
+      "org": {"domain": "ally.com", "name": "Ally Bank", "sfin-url": "https://beta-bridge.simplefin.org/simplefin", "url": "https://ally.com", "id": "ally"},
+      "id": "ACT-ally-checking-1",
+      "name": "Interest Checking",
+      "currency": "USD",
+      "balance": "1234.56",
+      "available-balance": "1200.56",
+      "balance-date": 1787529600,
+      "transactions": [
+        {"id": "TRN-1001", "posted": 1787270400, "amount": "-42.18", "description": "POS PURCHASE COSTCO WHSE #123", "payee": "Costco", "memo": "POS PURCHASE", "pending": false, "transacted_at": 1787184000},
+        {"id": "TRN-1002", "posted": 1787356800, "amount": "2500.00", "description": "DIRECT DEP ACME CORP PAYROLL", "payee": "Acme Corp", "memo": "", "pending": false, "transacted_at": 1787356800},
+        {"id": "TRN-1003", "posted": 1787443200, "amount": "-15.99", "description": "NETFLIX.COM", "payee": "Netflix", "memo": "", "pending": false, "transacted_at": 1787443200},
+        {"id": "TRN-1004", "posted": 0, "amount": "-34.00", "description": "SHELL OIL 5550", "payee": "Shell", "memo": "", "pending": true, "transacted_at": 1787529600}
+      ]
+    },
+    {
+      "org": {"domain": "americanexpress.com", "name": "American Express", "sfin-url": "https://beta-bridge.simplefin.org/simplefin", "id": "amex"},
+      "id": "ACT-amex-blue-9",
+      "name": "Blue Cash Everyday",
+      "currency": "USD",
+      "balance": "-310.40",
+      "available-balance": "4689.60",
+      "balance-date": 1787529600,
+      "transactions": [
+        {"id": "TRN-2001", "posted": 1787270400, "amount": "-120.40", "description": "KROGER #0441", "payee": "Kroger", "memo": "", "pending": false, "transacted_at": 1787270400},
+        {"id": "TRN-2002", "posted": 1787443200, "amount": "-190.00", "description": "DELTA AIR LINES", "payee": "Delta Air Lines", "memo": "ticket 006-1234", "pending": false, "transacted_at": 1787443200}
+      ]
+    },
+    {
+      "org": {"domain": "example-brokerage.test", "name": "Example Brokerage", "sfin-url": "https://beta-bridge.simplefin.org/simplefin", "id": "example-brokerage"},
+      "id": "ACT-brokerage-roth-3",
+      "name": "Roth IRA",
+      "currency": "USD",
+      "balance": "15000.00",
+      "available-balance": "15000.00",
+      "balance-date": 1787529600,
+      "transactions": [],
+      "holdings": [
+        {"id": "HLD-1", "created": 1787529600, "currency": "USD", "cost_basis": "9000.00", "description": "Vanguard Total Stock Market ETF", "market_value": "12000.50", "purchase_price": "180.00", "shares": "50.0", "symbol": "VTI"},
+        {"id": "HLD-2", "created": 1787529600, "currency": "USD", "cost_basis": "5500.00", "description": "Vanguard Total Intl ETF", "market_value": "6250.25", "purchase_price": "55.00", "shares": "100.0", "symbol": "VXUS"}
+      ]
+    }
+  ]
+}

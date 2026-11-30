@@ -1,0 +1,9 @@
+{
+  "source_commit": "02b5b4949a59d073780d1b974fcf69167e47d55f",
+  "split": "train",
+  "disk_cache": false,
+  "memory_cache": false,
+  "completed": true,
+  "report": "<scratch>/tally-backlog-20260924/pr122-02b5b49-train/ollama__gemma4-e4b-it-qat-train-current.json",
+  "cases": 50
+}

@@ -1,0 +1,22 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% block title %}People{% endblock %}
+{% block content %}
+<div class="page page-wide">
+  <header class="page-head">
+    <h1 class="page-title">People</h1>
+  </header>
+  <p class="lede">Everyone here sees the same books. Invite someone by name: the link you get works once, for seven days, and becomes a passkey on their device. Send it over a private channel.</p>
+  {% if not passkeys %}
+  <div class="warning">Passkeys are off on this server{% if passkey_warning %}: {{ passkey_warning }}.{% else %}. Set <code>TALLY_PUBLIC_URL</code> to the https address people open (for example behind <code>tailscale serve</code>) before inviting anyone; until then invite links are relative.{% endif %} Invites can't be accepted until this is fixed.</div>
+  {% endif %}
+  <section class="facts" aria-labelledby="inv-title">
+    <h2 class="section-title" id="inv-title">Invite someone</h2>
+    <form class="field-row actions" hx-post="/users/invites" hx-target="#people" hx-swap="innerHTML">
+      <label class="visually-hidden" for="invite-name">Their name</label>
+      <input id="invite-name" class="input" name="name" placeholder="Their name" maxlength="64" required autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm">Make an invite link</button>
+    </form>
+  </section>
+  <div id="people">{% include "partials/people.html" %}</div>
+</div>
+{% endblock %}

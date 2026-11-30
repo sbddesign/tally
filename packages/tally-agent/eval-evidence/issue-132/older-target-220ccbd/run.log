@@ -1,0 +1,3 @@
+<repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"source_commit": "220ccbd4329fa11c234585d16cf081c6f4de09c8", "score": 0.0, "exact_surviving_deposit": false, "passed": false}

@@ -1,0 +1,55 @@
+{
+ "source_commit": "292d4ae56e79527a4476b53955fb770e89e2199a",
+ "case_id": 119,
+ "answer": "[agent error: PromptOverflowError: Ollama prompt needs about 12697 tokens but only 11872 of 16384 are available before the response allowance]",
+ "score": 0.0,
+ "feedback": "No tool was called. Every finance question must be answered by calling a tool; never guess. Account expenses:new-bulk must be declared 1 time(s), found 0. The existing 'Synthetic bulk 0' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 1' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 2' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 3' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 4' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 5' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 6' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 7' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 8' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 9' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 10' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 11' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 12' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 13' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 14' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 15' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 16' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 17' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 18' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 19' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 20' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 21' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 22' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 23' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 24' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 25' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 26' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 27' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 28' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 29' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 30' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 31' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 32' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 33' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 34' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 35' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 36' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 37' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 38' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 39' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 40' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 41' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 42' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 43' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 44' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 45' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 46' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 47' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 48' transaction must contain postings to ['assets:drained', 'expenses:new-bulk']. The existing 'Synthetic bulk 49' transaction must contain postings to ['assets:drained', 'expenses:new-bulk'].",
+ "journal_unchanged": true,
+ "categorized": 0,
+ "prompt_tokens": [
+  8683,
+  10620
+ ],
+ "completion_tokens": [
+  489,
+  1311
+ ],
+ "steps_at_each_call": [
+  [],
+  [
+   {
+    "tool": "inspect_transactions",
+    "args_chars": 39,
+    "obs_chars": 3474,
+    "view_obs_chars": 3474,
+    "view_args_chars": 39,
+    "thought_chars": 1830,
+    "args_preview": "{\"query\": \"fixture:bulk/\", \"limit\": 50}",
+    "obs_preview": "{\"revision\":\"12a785e6aede1cf57e7a38e6ba322901e6dd0419ccfab5ec36f8c6e15d239628\",\"total\":50,\"returned\":50,\"offset\":0,\"has_more\":false,\"next_offset\":null,\"common_date\":\"2026-08-18\",\"posting_accounts\":[\"assets:drained\",\"equity:unclassified\"],\"columns\":[\"ext_id\",\"description\",\"posting_amounts\"],\"transactions\":[[\"fixture:bulk/49\",\"Synthetic bulk 49\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/48\",\"Synthetic bulk 48\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/47\",\"Synthetic bulk 47\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/46\",\"Synthetic bulk 46\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/45\",\"Synthetic bulk 45\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/44\",\"Synthetic bulk 44\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/43\",\"Synthet"
+   }
+  ],
+  [
+   {
+    "tool": "inspect_transactions",
+    "args_chars": 39,
+    "obs_chars": 3474,
+    "view_obs_chars": 3474,
+    "view_args_chars": 39,
+    "thought_chars": 1830,
+    "args_preview": "{\"query\": \"fixture:bulk/\", \"limit\": 50}",
+    "obs_preview": "{\"revision\":\"12a785e6aede1cf57e7a38e6ba322901e6dd0419ccfab5ec36f8c6e15d239628\",\"total\":50,\"returned\":50,\"offset\":0,\"has_more\":false,\"next_offset\":null,\"common_date\":\"2026-08-18\",\"posting_accounts\":[\"assets:drained\",\"equity:unclassified\"],\"columns\":[\"ext_id\",\"description\",\"posting_amounts\"],\"transactions\":[[\"fixture:bulk/49\",\"Synthetic bulk 49\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/48\",\"Synthetic bulk 48\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/47\",\"Synthetic bulk 47\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/46\",\"Synthetic bulk 46\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/45\",\"Synthetic bulk 45\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/44\",\"Synthetic bulk 44\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/43\",\"Synthet"
+   },
+   {
+    "tool": "categorize_many",
+    "args_chars": 1660,
+    "obs_chars": 7028,
+    "view_obs_chars": 7028,
+    "view_args_chars": 1660,
+    "thought_chars": 1515,
+    "args_preview": "{\"items\": [{\"ext_id\": \"fixture:bulk/49\"}, {\"ext_id\": \"fixture:bulk/48\"}, {\"ext_id\": \"fixture:bulk/47\"}, {\"ext_id\": \"fixture:bulk/46\"}, {\"ext_id\": \"fixture:bulk/",
+    "obs_preview": "{\"revision\": \"12a785e6aede1cf57e7a38e6ba322901e6dd0419ccfab5ec36f8c6e15d239628\", \"results\": [{\"ext_id\": \"fixture:bulk/49\", \"status\": \"rejected\", \"reason\": \"account must start with assets, liabilities, income, expenses, or equity\"}, {\"ext_id\": \"fixture:bulk/48\", \"status\": \"rejected\", \"reason\": \"account must start with assets, liabilities, income, expenses, or equity\"}, {\"ext_id\": \"fixture:bulk/47\", \"status\": \"rejected\", \"reason\": \"account must start with assets, liabilities, income, expenses, or equity\"}, {\"ext_id\": \"fixture:bulk/46\", \"status\": \"rejected\", \"reason\": \"account must start with assets, liabilities, income, expenses, or equity\"}, {\"ext_id\": \"fixture:bulk/45\", \"status\": \"rejected\","
+   }
+  ]
+ ],
+ "seconds": 143.9
+}

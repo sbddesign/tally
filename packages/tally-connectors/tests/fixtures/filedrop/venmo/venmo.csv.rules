@@ -1,0 +1,4 @@
+skip 1
+fields date, description, amount, fee
+date-format %m/%d/%Y
+account1 assets:filedrop

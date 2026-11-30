@@ -1,0 +1,107 @@
+{
+  "window_start": "2026-09-26T19:20:47.058204+00:00",
+  "window_end": "2026-09-26T19:21:52.692836+00:00",
+  "audited_at": "2026-09-26T19:21:54.470627+00:00",
+  "log_timezone": "America/New_York",
+  "log_first_timestamp": "2026-09-11T01:56:36.208000+00:00",
+  "log_last_timestamp": "2026-09-26T19:21:53+00:00",
+  "coverage_complete": true,
+  "truncation_count": 0,
+  "events": [],
+  "chat_request_count": 8,
+  "context_tokens": [
+    32768
+  ],
+  "max_slot_prompt_tokens": 9287,
+  "requests": [
+    {
+      "completed_at": "2026-09-26T19:20:54+00:00",
+      "log_line": 292107,
+      "slots": [
+        {
+          "log_line": 292089,
+          "context_tokens": 32768,
+          "prompt_tokens": 8475
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:01+00:00",
+      "log_line": 292140,
+      "slots": [
+        {
+          "log_line": 292125,
+          "context_tokens": 32768,
+          "prompt_tokens": 9036
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:10+00:00",
+      "log_line": 292170,
+      "slots": [
+        {
+          "log_line": 292153,
+          "context_tokens": 32768,
+          "prompt_tokens": 9287
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:25+00:00",
+      "log_line": 292204,
+      "slots": [
+        {
+          "log_line": 292183,
+          "context_tokens": 32768,
+          "prompt_tokens": 8538
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:33+00:00",
+      "log_line": 292237,
+      "slots": [
+        {
+          "log_line": 292217,
+          "context_tokens": 32768,
+          "prompt_tokens": 9091
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:39+00:00",
+      "log_line": 292269,
+      "slots": [
+        {
+          "log_line": 292250,
+          "context_tokens": 32768,
+          "prompt_tokens": 8499
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:45+00:00",
+      "log_line": 292297,
+      "slots": [
+        {
+          "log_line": 292282,
+          "context_tokens": 32768,
+          "prompt_tokens": 8755
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T19:21:51+00:00",
+      "log_line": 292329,
+      "slots": [
+        {
+          "log_line": 292310,
+          "context_tokens": 32768,
+          "prompt_tokens": 8964
+        }
+      ]
+    }
+  ],
+  "scope": "Server events in this window. Untimed slot metadata is associated with the next chat completion; concurrent clients require separate attribution. No prompt contents retained."
+}

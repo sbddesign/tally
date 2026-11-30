@@ -1,0 +1,81 @@
+{
+  "source_commit": "07505e626daa50be6cc5ef30bca6efdf71b35f26",
+  "jobs": [
+    {
+      "label": "test",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-test.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-test/ollama__gemma4-e4b-it-qat-test-current.json",
+      "cases": 36,
+      "perfect": 34,
+      "average": 0.9533333333333334
+    },
+    {
+      "label": "train",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-train.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-train/ollama__gemma4-e4b-it-qat-train-current.json",
+      "cases": 50,
+      "perfect": 42,
+      "average": 0.9104000000000001
+    },
+    {
+      "label": "reporting",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-reporting.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-reporting.json",
+      "cases": 5,
+      "perfect": 5,
+      "average": 1.0
+    },
+    {
+      "label": "imports",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-imports.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-imports.json",
+      "cases": 4,
+      "perfect": 4,
+      "average": 1.0
+    },
+    {
+      "label": "bulk",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-bulk.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-bulk.json",
+      "passed": true,
+      "score": 1.0
+    },
+    {
+      "label": "bulk-repeat",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-bulk-repeat.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-bulk-repeat.json",
+      "passed": true,
+      "score": 1.0
+    },
+    {
+      "label": "phoenix",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-phoenix.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-phoenix.json",
+      "passed": true,
+      "score": 1.0
+    },
+    {
+      "label": "lightning",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-lightning.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-lightning.json",
+      "passed": true,
+      "score": 1.0
+    },
+    {
+      "label": "sat",
+      "exit_code": 0,
+      "log": "<scratch>/tally-backlog-20260924/pr125-07505e6-sat.log",
+      "report": "<scratch>/tally-backlog-20260924/pr125-07505e6-sat.json",
+      "passed": true,
+      "score": 1.0
+    }
+  ]
+}

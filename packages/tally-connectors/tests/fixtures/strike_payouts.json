@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "po-1",
+      "state": "COMPLETED",
+      "created": "2026-07-10T00:00:00+00:00",
+      "initiated": "2026-07-10T01:00:00+00:00",
+      "completed": "2026-07-12T15:30:00+00:00",
+      "amount": { "amount": "200.00", "currency": "USD" },
+      "fee": { "amount": "1.50", "currency": "USD", "feePolicy": "EXCLUSIVE" },
+      "reference": "RENT",
+      "paymentMethodId": "pm-1",
+      "transactionId": "ach-778"
+    }
+  ],
+  "count": 1
+}

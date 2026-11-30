@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+tui/target/
+*.db
+*.db-journal
+.env
+/data/
+*-gepa-logs/
+*-gepa-logs-archived-*/
+.DS_Store
+eval-reports/
+.envrc
+
+# impeccable working files (review screenshots, live-mode session journals)
+.impeccable/review/
+.impeccable/live/sessions/
+.impeccable/live/roots.json
+.impeccable/live/inject-journal.json

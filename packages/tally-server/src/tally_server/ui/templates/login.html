@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Log in{% endblock %}
+{% block scripts %}{% if passkeys %}<script src="/static/passkeys.js?v={{ asset_version }}" defer></script>{% endif %}{% endblock %}
+{% block public %}
+<div class="login">
+  <div class="login-brand">tally</div>
+  <h1 class="login-title">Open the books</h1>
+  {% if hint %}<p class="warning" role="status">{{ hint }}</p>{% endif %}
+  {% if passkeys %}
+  <p class="login-text">Sign in with the passkey you made when you were invited.</p>
+  <button type="button" class="btn btn-primary btn-wide" data-passkey="login">{{ icon("key") }}Use a passkey</button>
+  <p class="login-status" data-passkey-status aria-live="polite"></p>
+  <p class="login-text tone-bad" data-passkey-unsupported hidden>This browser can't use passkeys at this address. Passkeys need a secure (https) page; the API key below works anywhere.</p>
+  <details class="disclosure login-alt"{% if error %} open{% endif %}>
+    <summary>{{ icon("chevron", "i disc-chev") }}Use the API key instead</summary>
+    <div class="disc-body">
+      <form method="post" action="/login" class="login-form">
+        <p class="login-text">The shared key runs the server: it can invite people and see everything. It stays in this browser for a year.</p>
+        {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+        <div class="field">
+          <label for="token">API token</label>
+          <input id="token" class="input" type="password" name="token" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-quiet btn-wide">Log in with the key</button>
+      </form>
+    </div>
+  </details>
+  {% else %}
+  <form method="post" action="/login" class="login-form">
+    <p class="login-text">Paste the server's API token. It's the same token the agent uses, and it stays in this browser for a year.</p>
+    {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    <div class="field">
+      <label for="token">API token</label>
+      <input id="token" class="input" type="password" name="token" autocomplete="current-password" autofocus required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-wide">Log in</button>
+  </form>
+  <p class="muted login-note">{{ off_note }}</p>
+  {% endif %}
+  <p class="login-note" data-install-link><a class="textlink" href="/install">Keep tally on your home screen{{ icon("chevron") }}</a></p>
+</div>
+{% endblock %}

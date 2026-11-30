@@ -1,0 +1,25 @@
+name: privacy-check
+# Pull requests must tick the private-information box in the PR template. Ticking it is a promise, not proof:
+# reviewers still read the diff.
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  checkbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Private-information box is ticked
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -Eq -- '- \[[xX]\] I removed private information'; then
+            echo "Private-information box ticked."
+          else
+            echo "::error::Tick the 'I removed private information' box in the pull request description (see .github/pull_request_template.md)."
+            exit 1
+          fi

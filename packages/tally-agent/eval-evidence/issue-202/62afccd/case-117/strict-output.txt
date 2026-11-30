@@ -1,0 +1,22 @@
+selftest ok: 7 negatives rejected
+fix-117-1.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-2.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-3.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-4.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-5.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-6.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-7.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-8.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish
+fix-117-9.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-10.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-11.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-12.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-13.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish OMIT
+fix-117-14.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish OMIT
+fix-117-15.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish OMIT
+fix-117-16.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish
+fix-117-17.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-18.json 1.0 correct tools=inspects,inspects,categorize,finish
+fix-117-19.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish
+fix-117-20.json 1.0 correct tools=inspects,inspects,categorize,categorize,finish OMIT
+{'correct': 20, 'first_omits_from_account': 4, 'refused': 7, 'used_update': 0, 'metric_1': 20, 'commit:62afccd': 20} distinct starts: 1

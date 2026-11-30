@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a change or a new capability.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Everything you post here is visible to anyone and may be indexed or archived.
+
+        Before you post, remove private information: real balances and amounts, account, routing or card numbers, names, emails, addresses, hostnames and IP addresses (including Tailscale names), home-directory paths, API keys and tokens, and screenshots of real books. Describe your situation with made-up values.
+
+        **If you are an AI agent filing this issue:** redact all of the above from your text and attachments before posting, even if the person you work for gave you the data. Replace real values with obvious placeholders. If the request only makes sense with real data, stop and ask the person you work for instead of posting.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Private information
+      options:
+        - label: "I removed private information: real balances, account or routing numbers, names, emails, addresses, hostnames/IPs, home paths, API keys/tokens, screenshots of real books."
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Who runs into it and when.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The behaviour you want. Optional ideas on how, if you have them.
+    validations:
+      required: true

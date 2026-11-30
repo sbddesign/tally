@@ -1,0 +1,25 @@
+# docker compose -f deploy/compose.yml --env-file deploy/.env up -d
+# Reach it over Tailscale only: either bind to the host's tailscale IP (below) or
+# keep 127.0.0.1 and put `tailscale serve` in front (see TAILSCALE.md).
+services:
+  tally:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: tally-server:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TALLY_BIND: 0.0.0.0:8420
+    ports:
+      # ${TALLY_HOST_BIND} should be your tailscale IP (100.x.y.z) or 127.0.0.1 — never 0.0.0.0.
+      - "${TALLY_HOST_BIND:-127.0.0.1}:8420:8420"
+    # Default registry/new journals live in /data/books. Mount custom TALLY_BOOKS_DIR paths too.
+    volumes:
+      - ${TALLY_DATA_DIR:-./data}:/data
+    # For bitcoin on-chain wallets the container must reach your Bitcoin Core RPC.
+    # Node on this host: uncomment extra_hosts and use --rpc-url http://host.docker.internal:8332
+    # (and, if you use the cookie, mount it read-only: ${BITCOIN_DIR}/.cookie:/bitcoin/.cookie:ro).
+    # Node elsewhere on the tailnet: just use its tailscale address in --rpc-url.
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"

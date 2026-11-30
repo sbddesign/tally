@@ -1,0 +1,49 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Agent connections{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/settings">Settings</a></nav>
+  <header class="page-head"><h1 class="page-title">Agent connections</h1></header>
+  <p class="lede">Give each agent its own connection to all your books or only selected books. It can categorize and edit transactions, manage accounts, and link or refresh existing feeds inside its scope. It cannot manage credentials, people or other agents. Connecting and removing feeds stays with the operator. Revoke a connection here to stop its next request.</p>
+  <p class="muted section-note">Choose an agent you trust with your financial data. If it uses a cloud model, that provider may receive the data it reads.</p>
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  {% if new_agent %}
+  <section class="reveal" aria-labelledby="agent-ready">
+    <h2 class="reveal-title" id="agent-ready">{{ new_agent.name }} is ready to connect</h2>
+    <p>Copy this setup now. Its credential is shown only once; your shared API key stays private.</p>
+    <p class="muted">On your agent’s machine, connected to this server’s private network, install or update the adapter. This requires a client release published by the operator. It runs without a model and does not open a network port.</p>
+    <p class="muted">If installation reports HTTP 409 or a missing MCP command, ask the operator to republish the current client release, then run this command again. Server upgrades alone do not update the client download.</p>
+    <pre class="reveal-code" id="agent-install">{{ install_command }}</pre>
+    <button type="button" class="btn btn-quiet btn-sm" data-copy="#agent-install">Copy install command</button>
+    <p>Add this to your agent app’s MCP configuration:</p>
+    <pre class="reveal-code" id="agent-config">{{ mcp_config }}</pre>
+    <button type="button" class="btn btn-quiet btn-sm" data-copy="#agent-config">Copy MCP configuration</button>
+    <details class="disclosure">
+      <summary>Connect using the HTTP API instead</summary>
+      <p>Send this credential as an Authorization Bearer token. Discover tools at <code>/v1/books/{{ agent_book_id }}/tools</code> and call a tool with a JSON POST to its name below that path.</p>
+      <div class="copy-row"><code class="reveal-code" id="agent-token">{{ agent_token }}</code><button type="button" class="btn btn-quiet btn-sm" data-copy="#agent-token">Copy credential</button></div>
+    </details>
+  </section>
+  {% endif %}
+  <section class="facts" aria-labelledby="agent-list-title">
+    <h2 class="section-title" id="agent-list-title">{% if is_operator %}All connections{% else %}Your connections{% endif %}</h2>
+    <ul class="items">
+    {% for agent in agents %}
+      <li class="item">
+        <span class="item-main"><span class="cell-title">{{ agent.name }}</span>{% if is_operator %}<span class="muted small">Created by {{ agent.owner_name }}</span>{% endif %}<span class="muted small">Access: {{ agent.book_scope_label }}</span></span>
+        <span class="item-meta">{% if agent.last_used_at %}Last used {{ agent.last_used_at | rel }}{% else %}Not used yet{% endif %}</span>
+        <form class="item-action" method="post" action="/settings/agents/{{ agent.id }}/revoke"><button type="submit" class="btn btn-quiet btn-sm">Revoke<span class="visually-hidden"> {{ agent.name }}</span></button></form>
+      </li>
+    {% else %}<li class="item item-empty muted">No agent connections yet. Create one for the agent you want to use.</li>{% endfor %}
+    </ul>
+    <form class="field-row actions add-row" method="post" action="/settings/agents">
+      <label for="agent-name">Agent name</label>
+      <input id="agent-name" class="input" name="name" maxlength="64" required autocomplete="off" placeholder="Your agent’s name">
+      <label><input type="radio" name="scope" value="all" checked> All books, including books created later</label>
+      <fieldset class="field-row"><legend>Or selected books only</legend><label><input type="radio" name="scope" value="selected"> Restrict to selected books</label>{% for book in books %}<label><input type="checkbox" name="book_ids" value="{{ book.id }}"> {{ book.name }} <code>{{ book.id }}</code></label>{% endfor %}</fieldset>
+      <button class="btn btn-primary btn-sm" type="submit">Create connection</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

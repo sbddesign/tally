@@ -1,0 +1,2 @@
+{'compared': 202, 'with combined_query': 77, 'no JSON observation': 1, 'skipped: book changed earlier in the run': 1}
+distinct queries 17 with dot or slash ['fixture:bulk/']

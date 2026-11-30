@@ -1,0 +1,12 @@
+# Synthetic Phoenix-shaped export. hledger infers the principal after all fee legs.
+skip 1
+fields date, description, net_msat, service_fee_msat, mining_fee_sat, id
+decimal-mark .
+account1 assets:filedrop
+amount1 %net_msat msat
+account2 equity:unclassified
+account3 expenses:fees:lightning
+amount3 %service_fee_msat msat
+account4 expenses:fees:mining
+amount4 %mining_fee_sat sat
+code %id

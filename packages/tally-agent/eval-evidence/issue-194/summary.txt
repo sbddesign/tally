@@ -1,0 +1,27 @@
+suite 292d4ae56e79527a4476b53955fb770e89e2199a start 2026-10-29T03:21:33
+suite exit 0 1032 passed, 7 warnings in 354.68s (0:05:54)
+branch probe 1 exit 0 03:29:56
+branch probe 2 exit 0 03:33:21
+branch probe 3 exit 0 03:37:55
+branch probe 4 exit 0 03:41:21
+branch probe 5 exit 0 03:47:45
+main probe 1 exit 0 03:52:25
+main probe 2 exit 0 03:56:52
+main probe 3 exit 0 04:00:12
+== branch test 292d4ae start 2026-10-29T04:00:12
+exit 0 end 2026-10-29T05:14:14
+SCORE 92.1%   perfect 36/40   4438s
+report: <evidence-dir>/branch-test/ollama__gemma4-e4b-it-qat-test-current.json
+== branch train 292d4ae start 2026-10-29T05:14:14
+exit 0 end 2026-10-29T06:31:23
+SCORE 96.4%   perfect 46/50   4624s
+report: <evidence-dir>/branch-train/ollama__gemma4-e4b-it-qat-train-current.json
+== base test 728b8fc start 2026-10-29T06:31:23
+exit 0 end 2026-10-29T06:51:34
+SCORE 91.4%   perfect 35/40   1205s
+report: <evidence-dir>/base-test/ollama__gemma4-e4b-it-qat-test-current.json
+== base train 728b8fc start 2026-10-29T06:51:34
+exit 0 end 2026-10-29T07:20:39
+SCORE 96.4%   perfect 46/50   1738s
+report: <evidence-dir>/base-train/ollama__gemma4-e4b-it-qat-train-current.json
+ALLDONE

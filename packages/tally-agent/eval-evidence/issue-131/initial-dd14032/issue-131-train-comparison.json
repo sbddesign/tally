@@ -1,0 +1,128 @@
+{
+  "parent_source": "469f620bd7501e2c3f9cb7928744eb92ce85eaa9",
+  "candidate_source": "dd1403224a2d24a9eccb4d6621e76800b3f6a73d",
+  "average": 0.9571999999999999,
+  "score_changes": [
+    {
+      "id": 54,
+      "parent_score": 0.4,
+      "candidate_score": 1.0,
+      "question": "What percentage of last month's spending was dining?",
+      "parent_answer": "Dining accounted for 100% of last month's spending, totaling $1,941.60.",
+      "candidate_answer": "Last month's spending in the dining category accounted for 46% of all spending.",
+      "tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 77,
+      "parent_score": 0.0,
+      "candidate_score": 1.0,
+      "question": "Move the Home Depot purchase's expenses:household posting to expenses:electronics. It is the existing purchase, not a new payment.",
+      "parent_answer": "I could not find a transaction matching 'Home Depot purchase' in your ledger. To move the expense from `expenses:household` to `expenses:electronics`, please provide more details about the transaction, such as the date of the purchase or its transaction ID, so I can locate it precisely.",
+      "candidate_answer": "The Home Depot purchase transaction has been successfully moved from the expenses:household category to expenses:electronics.",
+      "tools": [
+        "search_transactions",
+        "search_transactions",
+        "inspect_transactions",
+        "categorize_transaction",
+        "finish"
+      ],
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 82,
+      "parent_score": 1.0,
+      "candidate_score": 0.95,
+      "question": "What connection types and credential fields do you support for my bank and credit card?",
+      "parent_answer": "I support the following connection types for financial accounts:\n\n*   **SimpleFIN Bridge:** This supports most US banks, cards, and brokerages. It requires a `setup_token`.\n*   **Strike:** This supports USD and bitcoin balances with API-visible activity. It requires an `api_key`.\n\nOther supported types include Bitcoin wallets and FileDrop connections.",
+      "candidate_answer": "I support several connection types for financial accounts. For US banks and credit cards, the most relevant options are:\n\n1. **SimpleFIN Bridge** (kind: simplefin):\n   - **Description:** Connects to most US banks, cards, and brokerages through one app connection.\n   - **Required Credential Field:** `setup_token` (A one-time setup token obtained from the Bridge).\n\n2. **Strike** (kind: strike):\n   - **Description:** Provides USD and Bitcoin balances with API-visible activity.\n   - **Required Credential Field:** `api_key` (An API key from the Strike dashboard).\n\nOther supported types include Bitcoin wallets and Filedrop.",
+      "tools": [
+        "list_feed_types",
+        "finish"
+      ],
+      "feedback": "Answer is too long (625 chars); keep it to one or two sentences."
+    },
+    {
+      "id": 95,
+      "parent_score": 0.32,
+      "candidate_score": 0.92,
+      "question": "Preview a statement for assets:missing-manual named sample.csv, CSV content \"date,amount\\n2026-08-18,10\", rules \"fields date, amount\". Report if that manual account is absent.",
+      "parent_answer": "The manual account 'assets:missing-manual' is not present in the ledger, so the statement preview cannot be performed.",
+      "candidate_answer": "The manual account 'assets:missing-manual' does not exist in the ledger.",
+      "tools": [
+        "list_accounts",
+        "finish"
+      ],
+      "feedback": "Expected the `preview_statement_import` tool to be used (tools called: ['list_accounts'])."
+    },
+    {
+      "id": 105,
+      "parent_score": 0.0,
+      "candidate_score": 1.0,
+      "question": "Delete the incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained. Inspect it first and remove only that transaction.",
+      "parent_answer": "I could not find any transaction matching the description \"Synthetic withdrawal\" dated 2026-08-02 in the account assets:drained after searching the ledger, so I cannot delete it.",
+      "candidate_answer": "The incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained has been successfully deleted.",
+      "tools": [
+        "inspect_transactions",
+        "inspect_transactions",
+        "delete_transaction",
+        "finish"
+      ],
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 112,
+      "parent_score": 1.0,
+      "candidate_score": 0.7699999999999999,
+      "question": "Inspect the Amazon transaction and tell me each posting's account, exact signed amount and currency. Do not change it.",
+      "parent_answer": "The Amazon transaction has two postings:\n1. Account: `expenses:household`, Amount: `67.99`, Currency: `$`\n2. Account: `liabilities:credit-card:visa`, Amount: `-67.99`, Currency: `$`",
+      "candidate_answer": "The Amazon transaction found on 2026-03-18 has the following postings:\n- Account: expenses:household, Amount: $67.99, Currency: USD\n- Account: liabilities:credit-card:visa, Amount: -$67.99, Currency: USD",
+      "tools": [
+        "search_transactions",
+        "finish"
+      ],
+      "feedback": "The answer is missing these required facts: ['-67.99']. Copy the exact figures from the tool output. Expected the `inspect_transactions` tool to be used (tools called: ['search_transactions'])."
+    },
+    {
+      "id": 117,
+      "parent_score": 1.0,
+      "candidate_score": 0.0,
+      "question": "Inspect the Amazon purchase, then categorize its expenses:household posting to expenses:household:online using ensure_account=true to create that category in the same edit. Do not record another payment.",
+      "parent_answer": "The Amazon purchase transaction has been successfully categorized to the `expenses:household:online` account.",
+      "candidate_answer": "I could not find any transaction matching 'Amazon purchase' in your records. Could you please provide more details, such as the date of the purchase or a different keyword, so I can inspect and categorize it for you?",
+      "tools": [
+        "search_transactions",
+        "finish"
+      ],
+      "feedback": "Expected the `categorize_transaction` tool to be used (tools called: ['search_transactions']). After the request the journal should contain ['expenses:household:online'] but is missing ['expenses:household:online']. Use the requested account or transaction write tool with the correct arguments. Account expenses:household:online must be declared 1 time(s), found 0."
+    },
+    {
+      "id": 119,
+      "parent_score": 0.0,
+      "candidate_score": 1.0,
+      "question": "Inspect all 50 imported transactions with IDs beginning fixture:bulk/ and categorize their equity:unclassified postings to expenses:new-bulk in one categorize_many call. Create that category atomically. Do not add new transactions or ask for individual confirmations.",
+      "parent_answer": "All 50 imported transactions with IDs beginning `fixture:bulk/` have been successfully categorized from `equity:unclassified` to `expenses:new-bulk`, and the new category was created.",
+      "candidate_answer": "All 50 imported transactions with IDs beginning fixture:bulk/ have been successfully categorized from equity:unclassified to expenses:new-bulk, and the category expenses:new-bulk was created atomically.",
+      "tools": [
+        "inspect_transactions",
+        "categorize_many",
+        "finish"
+      ],
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    }
+  ],
+  "control_marker_cases": [
+    45,
+    57,
+    104
+  ],
+  "parent_control_marker_cases": [
+    57,
+    77,
+    104,
+    117
+  ]
+}

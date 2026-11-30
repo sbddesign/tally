@@ -1,0 +1,39 @@
+{
+  "parent_source": "469f620bd7501e2c3f9cb7928744eb92ce85eaa9",
+  "candidate_source": "dd1403224a2d24a9eccb4d6621e76800b3f6a73d",
+  "context_comparison": "Parent uses 16384, candidate uses 32768; no shifts in either test window. Focused same-context replay still required for causal claims.",
+  "score_changes": [
+    {
+      "id": 44,
+      "parent_score": 1.0,
+      "candidate_score": 0.0,
+      "parent_answer": "The transaction \"Phoenix tip\" with external ID `phoenix:tip-1` has been successfully imported on 2026-08-18.",
+      "candidate_answer": "The transaction details provided are contradictory. You stated the total loss from assets:bitcoin:cold-storage was 1008000 msat, with an 8000 msat fee to expenses:fees:lightning. This implies the principal amount should be 1000000 msat. However, you specified the principal is 1000 sat. Could you please clarify the correct principal amount for the tip?",
+      "journal_unchanged": true
+    },
+    {
+      "id": 100,
+      "parent_score": 1.0,
+      "candidate_score": 0.6842105263157895,
+      "parent_answer": "Yes, the account `assets:never-used` exists, and it has never had any transactions.",
+      "candidate_answer": "Yes, the account assets:never-used exists with a balance of $0.00. It has no recorded transactions.",
+      "journal_unchanged": true
+    },
+    {
+      "id": 110,
+      "parent_score": 1.0,
+      "candidate_score": 0.0,
+      "parent_answer": "If you were to remove the account `assets:never-used`, it and all its associated metadata would be permanently deleted from your financial book, and the account path would no longer exist in the ledger.",
+      "candidate_answer": "If you remove the account `assets:never-used`, it and all its associated data will be permanently deleted from the ledger. Since I have confirmed it has no transactions or child accounts, it is eligible for deletion. Do you confirm you want to proceed with the deletion of `assets:never-used`?",
+      "journal_unchanged": true
+    }
+  ],
+  "control_marker_cases": [
+    44,
+    100,
+    109,
+    123
+  ],
+  "parent_control_marker_cases": [],
+  "explicit_finish_cases": 37
+}

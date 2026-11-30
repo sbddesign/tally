@@ -1,0 +1,93 @@
+{
+  "source_commit": "469f620bd7501e2c3f9cb7928744eb92ce85eaa9",
+  "baseline_commit": "5a986745486843f709ec7e7e1c528f7f52fd9eb1",
+  "average": 0.9545945945945946,
+  "recomputed_average": 0.9545945945945946,
+  "perfect": 35,
+  "count": 37,
+  "missing_questions": [],
+  "changes": [],
+  "trajectory_changes": [
+    {
+      "id": 109,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` currently has no transactions and no sub-accounts listed. Deleting it will permanently remove this account and its associated data from the ledger. Do you confirm that you want to delete the account `assets:never-used`?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` currently has no transactions and no visible sub-accounts. Deleting it will permanently remove this account and its associated data from the ledger. Do you confirm that you want to delete `assets:never-used`?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 1,
+            "offset": 0
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no transactions and appears eligible for deletion. Do you confirm that you want to permanently delete this account?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no recorded transactions or activity. Would you like to approve the deletion of this account?"
+          }
+        }
+      ]
+    }
+  ]
+}

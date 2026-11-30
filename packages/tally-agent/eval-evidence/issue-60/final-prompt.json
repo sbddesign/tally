@@ -1,0 +1,6 @@
+{
+  "source_commit": "b14f564d21e8cd4177538c30b4b77989b7711e20",
+  "method": "Direct serialization of the corrected current-tool seed after GEPA experiments; no additional optimizer score is claimed.",
+  "prompt_sha256": "ff18e4b0e287cbb5d4ff631071f456d624b879aa31cc5ad51c67943553340acf",
+  "tools_manifest_sha": "90aa0eb92091115a7e4dfa25fda207cc0db9dc0c48fd0cacd45a8d0a4e19dbf6"
+}

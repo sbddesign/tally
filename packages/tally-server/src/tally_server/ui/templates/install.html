@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Add tally{% endblock %}
+{% macro guide() %}
+<div class="page install-page">
+  <a class="backlink" href="/">{{ icon("back") }}{% if authed %}Back to the books{% else %}Back to sign in{% endif %}</a>
+  <header class="install-heading">
+    <img src="/static/apple-touch-icon.png?v={{ asset_version }}" width="80" height="80" alt="tally app icon" class="install-icon">
+    <h1 class="page-title">Your books, one tap away</h1>
+    <p class="lede">Add tally to your home screen and open it in its own window, ready for your next check-in.</p>
+  </header>
+
+  <p class="lede" data-install-installed role="status" hidden>You’re already using tally as an app on this device.</p>
+  <div data-install-options>
+    {% if not authed %}<p class="install-note">Sign in before adding tally to help it remember you. You can also sign in from the app later.</p>{% endif %}
+    <button class="btn btn-primary" type="button" data-install-button hidden>Add tally to this device</button>
+    <p class="install-status muted" data-install-status role="status" aria-live="polite"></p>
+    <p class="warning" data-install-insecure hidden>For the full app experience, open tally at its secure HTTPS address. If you don’t have that address, ask the person who runs your server. You can keep using this browser in the meantime.</p>
+
+    <div class="install-methods">
+      <details class="disclosure" data-install-method="ios">
+        <summary>{{ icon("chevron", "i disc-chev") }}iPhone or iPad</summary>
+        <div class="disc-body">
+          <ol class="install-steps">
+            <li>Open this address in <strong>Safari</strong>.</li>
+            <li>Open the browser’s <strong>Share</strong> menu. You may need to tap <strong>More</strong> first.</li>
+            <li>Choose <strong>Add to Home Screen</strong>. If it’s missing, look under <strong>Edit Actions</strong>.</li>
+            <li>Leave <strong>Open as Web App</strong> on if shown, then tap <strong>Add</strong>.</li>
+          </ol>
+        </div>
+      </details>
+      <details class="disclosure" data-install-method="android">
+        <summary>{{ icon("chevron", "i disc-chev") }}Android</summary>
+        <div class="disc-body">
+          <ol class="install-steps">
+            <li>Open this address in <strong>Chrome</strong>.</li>
+            <li>Open the browser’s menu and choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+            <li>Choose <strong>Install</strong> if offered, then follow the browser’s confirmation.</li>
+          </ol>
+        </div>
+      </details>
+      <details class="disclosure" data-install-method="desktop">
+        <summary>{{ icon("chevron", "i disc-chev") }}Mac or PC</summary>
+        <div class="disc-body">
+          <p>In Chrome or Edge, look for the install icon in the address bar or the browser menu’s app installation option.</p>
+          <p>In Safari on a Mac, choose <strong>File → Add to Dock</strong> if available.</p>
+          <p class="muted">If your browser doesn’t offer installation, bookmark tally or try one of these browsers.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+  <section class="install-after" aria-labelledby="install-after-title">
+    <h2 class="section-title" id="install-after-title">Open it like any other app</h2>
+    <p>Look for the green tally icon. Your books stay on your server, so keep your internet and private-network connection available.</p>
+    <p class="muted">If tally asks you to sign in again, use your usual passkey or server key. Installation doesn’t change who can access the books.</p>
+  </section>
+</div>
+{% endmacro %}
+{% block content %}{{ guide() }}{% endblock %}
+{% block public %}{{ guide() }}{% endblock %}

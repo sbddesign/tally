@@ -1,0 +1,16 @@
+# Example: a platform export with separate money-in / money-out columns and US dates.
+# Copy this next to the CSV as <file>.csv.rules (or as csv.rules for the whole folder) and adjust.
+# Any hledger CSV rules file works: https://hledger.org/hledger.html#csv
+#
+#   Datetime,Note,Amount (total),Amount (fee),...
+#   03/14/2026,Dinner split,+ $25.00,,
+#   03/15/2026,Rent,- $1,200.00,,
+#
+# account1 is remapped to the linked wallet; explicit account2/accountN postings are preserved.
+# Without account2, the default counter becomes equity:unclassified. Declare explicit accounts first.
+# Do NOT add `currency $` when the amounts already carry a `$`.
+skip 1
+fields date, description, amount, fee
+date-format %m/%d/%Y
+account1 assets:filedrop
+decimal-mark .

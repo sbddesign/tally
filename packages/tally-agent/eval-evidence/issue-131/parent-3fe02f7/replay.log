@@ -1,0 +1,6 @@
+<repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+{"id": 44, "repeat": 1, "score": 1.0, "seconds": 39.149330854415894, "control_marker_present": false}
+{"id": 110, "repeat": 1, "score": 1.0, "seconds": 27.713948965072632, "control_marker_present": false}
+{"id": 112, "repeat": 1, "score": 1.0, "seconds": 40.9187970161438, "control_marker_present": false}
+{"id": 117, "repeat": 1, "score": 1.0, "seconds": 59.07330393791199, "control_marker_present": true}

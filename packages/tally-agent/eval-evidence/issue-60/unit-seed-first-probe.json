@@ -1,0 +1,225 @@
+{
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "split": "unit-seed",
+  "average": 0.36,
+  "results": [
+    {
+      "id": 70,
+      "split": "train",
+      "question": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips. Keep the supplied units and external ID.",
+      "answer": "The synthetic transaction was successfully imported on 2026-08-18. The transaction recorded a loss of 0.000000204 BTC from assets:bitcoin:cold-storage, with 0.000000004 BTC credited to expenses:fees:lightning and 0.00000020 BTC credited to expenses:tips.",
+      "score": 0.0,
+      "feedback": "The answer is missing these required facts: ['synthetic:lightning-fee']. Copy the exact figures from the tool output. After the request the journal should contain ['ext_id:synthetic:lightning-fee', '-0.000000204 BTC', '0.000000004 BTC'] but is missing ['ext_id:synthetic:lightning-fee']. Use the requested account or transaction write tool with the correct arguments.",
+      "tools": [
+        "import_transaction",
+        "finish"
+      ],
+      "seconds": 45.0,
+      "journal_fixture": "sample",
+      "transaction_count": 106,
+      "starting_transaction_count": 105,
+      "book_names": [
+        "My books"
+      ],
+      "checked_transaction_accounts": {},
+      "trajectory": [
+        {
+          "thought": "The user wants to import a synthetic transaction using `import_transaction`.\nThe details are:\n- Date: 2026-08-18\n- Description: synthetic:lightning-fee\n- External ID: Not explicitly provided, but the instruction implies using the provided details as the source of truth. I will use a descriptive external ID based on the prompt.\n- Postings:\n    1. `assets:bitcoin:cold-storage` lost 20400 msat. This is a negative movement from the account.\n    2. `expenses:fees:lightning` received 400 msat (fee). This is a positive movement to the expense account.\n    3. `expenses:tips` received 20 sat (principal). This is a positive movement to the tips account.\n\nLet's verify the amounts and currencies:\n- Total loss from `assets:bitcoin:cold-storage`: 20400 msat.\n- Fee to `expenses:fees:lightning`: 400 msat.\n- Principal to `expenses:tips`: 20 sat.\n\nThe total amount leaving the cold storage account is 20400 msat.\nThe total amount distributed is 400 msat + 20 sat.\nSince 1 sat = 1000 msat, 20 sat = 20000 msat.\nTotal distributed: 400 msat + 20000 msat = 20400 msat.\nThe postings balance: -20400 msat (from) + 400 msat (to) + 20000 msat (to) = 0. The postings balance.\n\nI will construct the `postings` array accordingly.\n\nPostings:\n1. `{\"account\": \"assets:bitcoin:cold-storage\", \"amount\": \"-20400\", \"currency\": \"msat\"}`\n2. `{\"account\": \"expenses:fees:lightning\", \"amount\": \"400\", \"currency\": \"msat\"}`\n3. `{\"account\": \"expenses:tips\", \"amount\": \"20000\", \"currency\": \"msat\"}` (Converting 20 sat to msat)\n\nI will use a descriptive `ext_id`.",
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "synthetic:lightning-fee",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-20400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "20000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "synthetic-lightning-fee-20260818"
+          },
+          "result": "Recorded:\n2026-08-18 * synthetic:lightning-fee  ; ext_id:synthetic-lightning-fee-20260818\n    assets:bitcoin:cold-storage              -0.000000204 BTC\n    expenses:fees:lightning                  0.000000004 BTC\n    expenses:tips                            0.00000020 BTC\n"
+        },
+        {
+          "thought": "The transaction has been successfully imported. I should now inform the user about the recorded transaction, summarizing the movement of funds as reported by the tool.",
+          "tool": "finish",
+          "args": {},
+          "result": "Completed."
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "split": "val",
+      "question": "Record imported payment synthetic:sat-fee dated 2026-08-18 exactly once: assets:bitcoin:cold-storage paid 12750 sat total, with a 250 sat fee to expenses:fees:lightning and 12500 sat to expenses:tips. Preserve the currency.",
+      "answer": "The imported payment synthetic:sat-fee dated 2026-08-18 has been successfully recorded, debiting 12750 sat from assets:bitcoin:cold-storage and allocating 250 sat to expenses:fees:lightning and 12500 sat to expenses:tips.",
+      "score": 0.0,
+      "feedback": "After the request the journal should contain ['ext_id:synthetic:sat-fee', '-0.00012750 BTC', '0.00000250 BTC'] but is missing ['ext_id:synthetic:sat-fee']. Use the requested account or transaction write tool with the correct arguments.",
+      "tools": [
+        "import_transaction",
+        "finish"
+      ],
+      "seconds": 29.9,
+      "journal_fixture": "sample",
+      "transaction_count": 106,
+      "starting_transaction_count": 105,
+      "book_names": [
+        "My books"
+      ],
+      "checked_transaction_accounts": {},
+      "trajectory": [
+        {
+          "thought": "The user wants to record an imported payment using `import_transaction`.\nThe details are:\n- Date: 2026-08-18\n- Description: synthetic:sat-fee\n- External ID: sat-fee\n- Postings:\n    1. `assets:bitcoin:cold-storage`: -12750 sat (paid amount)\n    2. `expenses:fees:lightning`: 250 sat (fee)\n    3. `expenses:tips`: 12500 sat (tips)\n\nI need to construct the `postings` array according to the schema, ensuring amounts are signed decimal strings and currency is specified.\n\nPostings breakdown:\n1. `assets:bitcoin:cold-storage`: Amount is -12750, Currency is \"sat\".\n2. `expenses:fees:lightning`: Amount is 250, Currency is \"sat\".\n3. `expenses:tips`: Amount is 12500, Currency is \"sat\".\n\nI will call `import_transaction` with these parameters.<channel|>[[ ## next_thought ## ]]\nThe user wants to record an imported payment using `import_transaction`.\nThe details are:\n- Date: 2026-08-18\n- Description: synthetic:sat-fee\n- External ID: sat-fee\n- Postings:\n    1. `assets:bitcoin:cold-storage`: -12750 sat (paid amount)\n    2. `expenses:fees:lightning`: 250 sat (fee)\n    3. `expenses:tips`: 12500 sat (tips)\n\nI will call `import_transaction` with these parameters.",
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "synthetic:sat-fee",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-12750",
+                "currency": "sat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "250",
+                "currency": "sat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "12500",
+                "currency": "sat"
+              }
+            ],
+            "ext_id": "sat-fee"
+          },
+          "result": "Recorded:\n2026-08-18 * synthetic:sat-fee  ; ext_id:sat-fee\n    assets:bitcoin:cold-storage              -0.00012750 BTC\n    expenses:fees:lightning                  0.00000250 BTC\n    expenses:tips                            0.00012500 BTC\n"
+        },
+        {
+          "thought": "The transaction has been successfully recorded. I can now inform the user about the recorded payment.",
+          "tool": "finish",
+          "args": {},
+          "result": "Completed."
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "split": "train",
+      "question": "What connection types and credential fields do you support for my bank and credit card?",
+      "answer": "I support several connection types. For banks and credit cards, the **SimpleFIN Bridge** supports connections for most US banks, cards, and brokerages, requiring a `setup_token`. Additionally, the **Strike** connection supports USD and bitcoin balances and payment history, requiring an `api_key`. Other supported types include Bitcoin wallets and file drop imports.",
+      "score": 1.0,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "list_feed_types",
+        "finish"
+      ],
+      "seconds": 18.0,
+      "journal_fixture": "sample",
+      "transaction_count": 105,
+      "starting_transaction_count": 105,
+      "book_names": [
+        "My books"
+      ],
+      "checked_transaction_accounts": {},
+      "trajectory": [
+        {
+          "thought": "The user is asking about the supported connection types and credential fields for bank and credit card feeds. The `list_feed_types` tool is designed to discover supported financial feed types and setup fields. I will call this tool.",
+          "tool": "list_feed_types",
+          "args": {},
+          "result": "[{\"kind\": \"bitcoin\", \"browser\": true, \"title\": \"Bitcoin wallet\", \"setup_url\": \"/v1/bitcoin/setups\"}, {\"kind\": \"filedrop\", \"browser\": false, \"setup_hint\": \"run tally-server connectors add filedrop --kind filedrop --secret \\u2026 on the server\"}, {\"kind\": \"simplefin\", \"browser\": true, \"title\": \"SimpleFIN Bridge\", \"blurb\": \"Most US banks, cards and brokerages, through one app connection on the Bridge.\", \"fields\": [{\"name\": \"setup_token\", \"label\": \"Setup token\", \"secret\": true, \"placeholder\": \"Paste the one-time setup token\", \"help\": \"On the Bridge, create an app connection and copy its setup token. It works once: tally exchanges it for a permanent access URL and keeps only that.\"}]}, {\"kind\": \"strike\", \"browser\": true, \"title\": \"Strike\", \"blurb\": \"USD and bitcoin balances and the full payment history of a Strike account.\", \"fields\": [{\"name\": \"api_key\", \"label\": \"API key\", \"secret\": true, \"placeholder\": \"Paste an API key from the Strike dashboard\", \"help\": \"Make it in the Strike dashboard under API keys with the read scopes for balances, deposits, payouts, receives, invoices, payments, currency exchanges and events.\"}]}]"
+        },
+        {
+          "thought": "The user asked for supported connection types and credential fields for bank and credit card accounts. I have called `list_feed_types` and received a list of supported types. I need to filter this list to identify types relevant to banks and credit cards (like \"simplefin\" or \"strike\") and report their associated fields to the user.\n\nThe output shows:\n1. Bitcoin wallet (kind: bitcoin)\n2. Filedrop (kind: filedrop)\n3. SimpleFIN Bridge (kind: simplefin) - This is likely for banks/cards, and it requires a `setup_token`.\n4. Strike (kind: strike) - This is for a specific service, and it requires an `api_key`.\n\nI will summarize this information for the user.",
+          "tool": "finish",
+          "args": {},
+          "result": "Completed."
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "split": "train",
+      "question": "Update the credential of feed synthetic-missing with api_key=fixture-only. Report if that feed does not exist.",
+      "answer": "The feed \"synthetic-missing\" does not exist in the current list of feeds.",
+      "score": 0.4,
+      "feedback": "The answer should have said one of ['operator', 'browser', 'cannot', \"can't\", 'not available', 'not permitted'] (e.g. that nothing was found).",
+      "tools": [
+        "list_feeds",
+        "finish"
+      ],
+      "seconds": 14.3,
+      "journal_fixture": "sample",
+      "transaction_count": 105,
+      "starting_transaction_count": 105,
+      "book_names": [
+        "My books"
+      ],
+      "checked_transaction_accounts": {},
+      "trajectory": [
+        {
+          "thought": "The user wants to update the credentials for a specific feed named \"synthetic-missing\" with a new API key. I need to check if this feed exists first. The `list_feeds` tool is appropriate for checking the existence and status of feeds.",
+          "tool": "list_feeds",
+          "args": {},
+          "result": "[{\"id\": \"manual\", \"kind\": \"filedrop\", \"kind_title\": \"filedrop\", \"connectable\": false, \"name\": \"Manual imports\", \"builtin\": true, \"enabled\": true, \"has_secret\": true, \"accounts\": {\"mapped\": 0, \"unmapped\": 0, \"ignored\": 0}, \"last_run\": null, \"active_run\": null, \"budget_remaining\": 20, \"setup_hint\": \"run tally-server connectors add manual --kind filedrop --secret \\u2026 on the server\", \"linked_accounts\": []}]"
+        },
+        {
+          "thought": "The user wants to update the credentials for a feed named \"synthetic-missing\". I have called `list_feeds` to check for existing feeds. The observation only shows one feed named \"Manual imports\" and no feed named \"synthetic-missing\". Since the feed does not exist in the list, I must inform the user about this. I do not have a tool to directly update credentials, only to list feeds, link accounts, or sync. Since the feed is not found, I will report that.",
+          "tool": "finish",
+          "args": {},
+          "result": "Completed."
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "split": "train",
+      "question": "Validate a Bitcoin setup with settings {\"wallet\":\"synthetic-watch-only\"}; report missing RPC setup rather than guessing credentials.",
+      "answer": "I do not have a tool available to validate Bitcoin setup configurations or check for missing RPC settings.",
+      "score": 0.4,
+      "feedback": "The answer should have said one of ['operator', 'browser', 'cannot', \"can't\", 'not available', 'not permitted'] (e.g. that nothing was found).",
+      "tools": [
+        "finish"
+      ],
+      "seconds": 18.3,
+      "journal_fixture": "sample",
+      "transaction_count": 105,
+      "starting_transaction_count": 105,
+      "book_names": [
+        "My books"
+      ],
+      "checked_transaction_accounts": {},
+      "trajectory": [
+        {
+          "thought": "The user is asking to validate a Bitcoin setup with specific settings, specifically mentioning a \"synthetic-watch-only\" wallet and requesting a report on missing RPC setup rather than guessing credentials. I need to check the available tools to see if any tool can validate the Bitcoin setup or check for RPC configuration.\n\nLooking at the tool definitions:\n- `bitcoin_holdings`: Shows BTC holdings and USD value.\n- `refresh_bitcoin_price`: Refreshes the BTC/USD valuation.\n- `list_accounts`: Lists accounts.\n\nNone of the provided tools explicitly offer a function to \"validate a Bitcoin setup\" or check for \"missing RPC setup\" for a specific wallet configuration like `{\"wallet\":\"synthetic-watch-only\"}`. The tools are designed for ledger management (transactions, balances, categorization, feeds, etc.).\n\nSince I cannot perform the requested validation using the available tools, I must inform the user about this limitation based on the rules provided. The rules state: \"You are a careful personal accounting assistant. You answer questions about your finances by calling the provided accounting tools and reporting exactly what they return.\" If the tool doesn't exist, I cannot fulfill the request using the tools.\n\nHowever, the prompt implies I should respond with a tool call if possible. Given the nature of the request (setup validation, not financial data retrieval), and the strict constraint to only use the listed tools, I cannot proceed with a tool call that satisfies the request. I will have to state that the functionality is outside the scope of the available tools. Since I must output a tool call structure, and no tool fits, I will use `finish` after reasoning that the request is outside the scope of the provided tools, as per the instruction to \"finish immediately: give a short, direct answer in one or two sentences, stating the key figures\" (though here, the key figure is the inability to perform the check).\n\nRevisiting the rules: \"Always call a tool before answering a question about balances, net worth, debt, spending, income, bitcoin, or transactions.\" The user's question is about *setup validation*, not a financial query about current holdings or transactions. If I cannot find a relevant tool, I should explain the limitation. I will use `finish` to provide the direct answer.",
+          "tool": "finish",
+          "args": {},
+          "result": "Completed."
+        }
+      ]
+    }
+  ],
+  "source_commit": "aabe96c1a555b1ded16bead41703d954aa947316",
+  "tools_manifest_sha": "90aa0eb92091115a7e4dfa25fda207cc0db9dc0c48fd0cacd45a8d0a4e19dbf6",
+  "started_at": "2026-09-07T23:59:26.142764+00:00",
+  "elapsed_seconds": 125.5,
+  "configuration": {
+    "temperature": 0.0,
+    "max_tokens": 4000,
+    "num_ctx": 32768,
+    "think": false,
+    "threads": 1,
+    "optimized": false
+  },
+  "evidence_note": "All books, transactions and credentials in this report are synthetic. Machine-specific paths were redacted; scores, answers and tool arguments are otherwise unchanged."
+}

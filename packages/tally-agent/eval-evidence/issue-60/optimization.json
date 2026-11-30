@@ -1,0 +1,29 @@
+{
+  "source_commit": "194f831314397b330371ef8d033badb70f77cedf",
+  "requested_metric_budget": 96,
+  "actual_metric_calls": 99,
+  "selected_candidate": 1,
+  "validation_scores": [
+    0.9173333333333333,
+    0.9173333333333333
+  ],
+  "parents": [
+    [
+      null
+    ],
+    [
+      0
+    ]
+  ],
+  "metric_calls_at_discovery": [
+    0,
+    69
+  ],
+  "train_cases": 41,
+  "val_cases": 30,
+  "test_cases": 29,
+  "started_at": "2026-09-07T23:32:30Z",
+  "finished_at": "2026-09-07T23:48:54Z",
+  "prompt_sha256": "897675e121531f073aae7f9daf7f00f7bf78c5b272b93987c63ea6d5cf162d6f",
+  "tools_manifest_sha": "90aa0eb92091115a7e4dfa25fda207cc0db9dc0c48fd0cacd45a8d0a4e19dbf6"
+}

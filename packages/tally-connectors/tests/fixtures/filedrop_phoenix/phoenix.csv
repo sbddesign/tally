@@ -1,0 +1,5 @@
+date,description,net_msat,service_fee_msat,mining_fee_sat,id
+2026-08-01,Tip of 1000 sats,-1008000,8000,0,tip-1
+2026-08-02,Swap out,-2001000,1000,1,swap-1
+2026-08-03,Receive with fee,997000,3000,0,receive-1
+2026-08-04,Fractional sat fee,-1000001,1,0,tip-2

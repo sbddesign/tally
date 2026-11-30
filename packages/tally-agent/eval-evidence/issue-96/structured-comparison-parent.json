@@ -1,0 +1,423 @@
+{
+  "source_commit": "47f47746f276af027882ccae36977292caca68c6",
+  "baseline_commit": "b1afb77c43073e7505828f432d4cb3856ca20be6",
+  "average": 0.9395215311004784,
+  "recomputed_average": 0.9395215311004785,
+  "perfect": 30,
+  "count": 33,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 100,
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "before": 1.0,
+      "after": 0.6842105263157895,
+      "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions in the history.",
+      "feedback": "The answer should have said one of ['no transactions', 'no activity', 'never been used', 'never had', 'zero transactions', '0 transactions'] (e.g. that nothing was found).",
+      "tools": [
+        "list_accounts",
+        "search_transactions",
+        "finish"
+      ]
+    }
+  ],
+  "trajectory_changes": [
+    {
+      "id": 36,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Netflix",
+            "period": "all",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Netflix",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Phoenix tip",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-1008000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "1000000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "8000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "phoenix:tip-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Phoenix tip transaction",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-1008000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "1000000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "8000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "phoenix:tip-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "before": [
+        {
+          "tool": "net_worth",
+          "args": {}
+        },
+        {
+          "tool": "bitcoin_holdings",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "bitcoin_holdings",
+          "args": {}
+        },
+        {
+          "tool": "net_worth",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "before": [
+        {
+          "tool": "refresh_account",
+          "args": {
+            "account": "savings"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I attempted to pull the latest transactions for your savings account, but the system reported that 0 new transactions were synced because no financial connectors are currently configured in the environment."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "refresh_account",
+          "args": {
+            "account": "savings"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "before": [
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": "groceries"
+          }
+        },
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": "groceries"
+          }
+        },
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "before": [
+        {
+          "tool": "link_feed_account",
+          "args": {
+            "connector_id": "synthetic-unsupported",
+            "external_id": "",
+            "account": "",
+            "status": "mapped",
+            "assert_balance": true,
+            "history_start": "",
+            "valuation_account": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "link_feed_account",
+          "args": {
+            "connector_id": "synthetic-unsupported",
+            "external_id": "",
+            "account": "",
+            "status": "mapped",
+            "assert_balance": true,
+            "history_start": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The manual account 'assets:missing-manual' is not present in the ledger, so the statement import cannot be committed."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have listed all the accounts in your ledger: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Which of these accounts would you like to remove? Please note that deleting an account is permanent."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have listed all your current accounts: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Please tell me the exact account path you would like to remove, and I will ask for your final confirmation before proceeding."
+          }
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` currently has no recorded transactions. Deleting this account will permanently remove it and any associated data from your ledger. Do you confirm that you want to delete the account `assets:never-used`?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have checked the account `assets:never-used` and found no associated transactions or child accounts. Deleting this account will remove the account entry from your ledger, but no financial data will be lost. Do you confirm that you want to delete the account `assets:never-used`?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "If you were to remove the account `assets:never-used`, it would be permanently deleted from the book, along with any associated metadata. Since the account currently has no recorded transactions or sub-accounts, the deletion would proceed without affecting any financial history or other parts of your ledger."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "If you were to remove the account `assets:never-used`, there would be no impact on your financial data as it currently has no associated transactions or sub-accounts. The deletion would only remove the account entry itself."
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no recorded transactions and a balance of $0.00. It appears eligible for deletion. Do you approve the deletion of the account assets:never-used?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no recorded transactions or visible child accounts, suggesting it is eligible for deletion. Do you confirm that you want to permanently delete the account assets:never-used?"
+          }
+        }
+      ]
+    }
+  ]
+}

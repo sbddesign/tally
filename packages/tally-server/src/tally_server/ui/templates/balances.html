@@ -1,0 +1,50 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, empty, freshness_badge, chain_lag_badge %}
+{% block title %}Balances{% endblock %}
+{% block content %}
+<div class="page">
+  <header class="page-head">
+    <h1 class="page-title">Balances</h1>
+    {% if sync_available %}<a class="btn btn-quiet btn-sm" href="/accounts/new">{{ icon("balances") }}Add account</a>{% endif %}
+  </header>
+
+  <section class="strip" aria-label="Net worth">
+    <dl class="strip-figures strip-figures-nw">
+      <div class="fig fig-net"><dt>Net worth</dt><dd class="{{ 'tone-neg' if net_worth < 0 else '' }}">{{ net_worth | usd }}</dd></div>
+      <div class="fig"><dt>Assets</dt><dd>{{ total_assets | usd }}</dd></div>
+      <div class="fig"><dt>Debts</dt><dd>{{ total_debts | usd }}</dd></div>
+    </dl>
+    {% if btc_price %}<p class="strip-foot">Bitcoin valued at {{ btc_price[1] | usd }} as of {{ btc_price[0] | short_date(today_date) }}.</p>{% endif %}
+  </section>
+
+  {% macro group_section(groups, heading, root) %}
+  <section class="groups" aria-labelledby="{{ heading | lower }}-title">
+    <h2 class="section-title" id="{{ heading | lower }}-title"><a class="section-link" href="/accounts/{{ root }}">{{ heading }}</a></h2>
+    {% for g in groups %}
+    <div class="group">
+      <div class="group-head"><a class="group-name" href="/accounts/{{ g.path }}">{{ g.name }}</a><span class="group-total">{{ g.total | usd }}</span></div>
+      <ul class="rows">
+        {% for r in g.rows %}
+        <li>
+          <a class="row row-acct" href="/accounts/{{ r.path }}">
+            <span class="row-main">
+              <span class="row-title">{{ r.name }}</span>
+              {% if r.parent %}<span class="row-meta">{{ r.parent }}</span>{% endif %}
+              {% if r.feed_health %}<span class="row-meta">{{ freshness_badge(r.feed_health.freshness, r.feed_health.last_balance_date, r.feed_health.max_balance_date, today_date) }}</span>{% endif %}
+              {% if r.node_lag %}<span class="row-meta">{{ chain_lag_badge(r.node_lag) }}</span>{% endif %}
+            </span>
+            <span class="row-amt {{ 'tone-neg' if r.value < 0 else '' }}">{{ r.value | usd }}{% if r.native %}<small>{{ r.native }}</small>{% endif %}</span>
+            {{ icon("chevron", "i row-chev") }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+  {% endmacro %}
+
+  {% if assets %}{{ group_section(assets, "Assets", "assets") }}{% else %}{{ empty("No asset accounts yet.", "Link a feed on Feeds, or add an account you keep yourself and import its statements.", "bank") }}{% endif %}
+  {% if debts %}{{ group_section(debts, "Debts", "liabilities") }}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)">
+<title>Reconnect · tally</title>
+<style>
+  :root { font-family: system-ui, sans-serif; color: #15201a; background: #f3f5f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+  main { max-width: 28rem; }
+  svg { width: 64px; height: 64px; }
+  h1 { font-size: 1.75rem; letter-spacing: -.025em; line-height: 1.2; margin: 24px 0 12px; }
+  p { line-height: 1.6; color: #536059; margin: 0 0 24px; }
+  button { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 20px; background: #157a5b; color: white; border: 0; border-radius: 10px; cursor: pointer; }
+  button:hover { background: #0f6449; }
+  button:focus-visible { outline: 2px solid #1f8f6a; outline-offset: 4px; }
+  @media (prefers-color-scheme: dark) {
+    :root { color: #e9ede9; background: #0f1311; }
+    p { color: #b0b8b3; }
+    button { color: #0a1b13; background: #4fc79a; }
+    button:hover { background: #6fd6ae; }
+  }
+</style>
+<main>
+  <!-- Existing tally favicon geometry; inline so the reconnect page has no network dependencies. -->
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="tally">
+    <rect width="32" height="32" rx="7" fill="#157a5b"/>
+    <g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 9v14M13 9v14M19 9v14"/><path d="M25 9v14M5 23.5 27 8.5"/>
+    </g>
+  </svg>
+  <h1>Let’s reconnect to your books</h1>
+  <p>tally can’t reach your server right now. Check your internet and private-network connection, then try again.</p>
+  <button type="button" onclick="window.location.reload()">Try again</button>
+</main>
+</html>

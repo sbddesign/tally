@@ -1,0 +1,70 @@
+{% from "macros.html" import icon, badge, reauth_link %}
+  {% set conn = card.conn %}
+  <section class="feed-block" id="connector-{{ conn.id }}" aria-labelledby="conn-{{ conn.id }}">
+    <header class="feed-head">
+      <div class="feed-id">
+        <h2 class="feed-name" id="conn-{{ conn.id }}">{{ conn.name }}</h2>
+        <p class="feed-meta">
+          {% if conn.last_run %}
+            {{ badge(conn.last_run.status) }}{% if conn.last_run.warnings %} {{ badge("warn", conn.last_run.warnings | length | plural("warning")) }}{% endif %}
+            <span>Last refresh {{ (conn.last_run.finished_at or conn.last_run.started_at) | rel }}{% if conn.last_run.txns_new %} · {{ conn.last_run.txns_new | plural("new transaction") }}{% endif %}</span>
+          {% else %}
+            <span class="muted">Never refreshed</span>
+          {% endif %}
+          {% if not conn.enabled %}{{ badge("muted", "disabled") }}{% endif %}
+        </p>
+        <p class="feed-facts">
+          {% if conn.builtin %}Accounts you keep yourself · {{ conn.accounts.mapped | plural("account") }}{% if conn.accounts.unmapped %} · {{ conn.accounts.unmapped }} not linked{% endif %}{% else %}{{ conn.accounts.mapped }} linked · {{ conn.accounts.unmapped }} not linked · {{ conn.accounts.ignored }} ignored{% endif %}
+          {% if card.mismatches %} · <span class="tone-bad">{{ card.mismatches | plural("mismatch", "mismatches") }}</span>{% endif %}
+          · {{ conn.budget_remaining | plural("refresh", "refreshes") }} left today
+        </p>
+        {% if not conn.has_secret %}<p class="inline-warn">{{ icon("key") }}<span>No stored credential. {% if is_operator and conn.connectable %}<a href="/connectors/{{ conn.id }}/credential">Add it here</a>.{% elif is_operator %}{{ conn.setup_hint[0] | upper }}{{ conn.setup_hint[1:] }}.{% else %}Whoever runs the server can add it on this page.{% endif %}</span></p>{% endif %}
+        {% with run=conn.last_run, connector_id=conn.id %}{% include "partials/reauth_notice.html" %}{% endwith %}
+      </div>
+      <div class="feed-action">
+        <form hx-post="/connectors/{{ conn.id }}/sync" hx-target="#run-{{ conn.id }}" hx-swap="innerHTML">
+          <button type="submit" class="btn btn-primary"{% if not conn.has_secret or conn.active_run or conn.budget_remaining == 0 %} disabled{% endif %} title="{% if conn.budget_remaining == 0 %}Today's refresh budget is used up{% elif conn.active_run %}A refresh is already running{% elif not conn.has_secret %}Add the credential first{% else %}Fetch balances and new transactions{% endif %}">{{ icon("refresh") }}Refresh</button>
+        </form>
+        {% if is_operator and not conn.builtin %}
+        <div class="feed-tools">
+          {% if conn.connectable %}<a class="btn btn-quiet btn-sm" href="/connectors/{{ conn.id }}/credential">{{ icon("key") }}Update credential</a>{% endif %}
+          <a class="btn btn-quiet btn-sm" href="/connectors/{{ conn.id }}/disconnect">Disconnect feed</a>
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <div id="run-{{ conn.id }}" class="run-slot">
+      {% if card.active %}{% with run=card.active, connector_id=conn.id %}{% include "partials/run_status.html" %}{% endwith %}{% endif %}
+    </div>
+    {% if is_operator and card.setup_job %}{% with job=card.setup_job %}{% include "partials/bitcoin_setup.html" %}{% endwith %}{% endif %}
+
+    {% with links=card.links, connector_id=conn.id %}{% include "partials/accounts_table.html" %}{% endwith %}
+
+    {% if card.files is not none %}
+      {% with files=card.files, connector_id=conn.id, builtin=conn.builtin %}{% include "partials/inbox.html" %}{% endwith %}
+    {% endif %}
+
+    {% if card.runs %}
+    <details class="disclosure">
+      <summary>{{ icon("chevron", "i disc-chev") }}Recent runs</summary>
+      <div class="disc-body">
+        <ul class="runs-mini">
+          {% for r in card.runs %}
+          <li>
+            {{ badge(r.status) }}
+            <span class="runs-mini-main">
+              <span>#{{ r.id }} · {{ r.started_at | rel }}{% if r.dry_run %} · dry run{% endif %}</span>
+              <span class="muted">{{ r.txns_new }} new · {{ r.txns_skipped }} skipped · {{ r.requests_used | plural("request") }}{% if r.git_sha %} · <code>{{ r.git_sha | shortsha }}</code>{% endif %}</span>
+              {% if r.error %}<span class="tone-bad">{{ r.error | truncate(120) }}</span>{% endif %}
+              {% with run=r %}{% include "partials/warning_groups.html" %}{% endwith %}
+              {% if r.reauth %}{{ reauth_link(r) }}{% endif %}
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        <a class="textlink" href="/sync">All runs{{ icon("chevron") }}</a>
+      </div>
+    </details>
+    {% endif %}
+  </section>

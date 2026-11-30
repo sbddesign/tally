@@ -1,0 +1,14 @@
+{
+  "source_commit": "0cbee43a93b9bad9dd327ab106d1b5cdc72d561c",
+  "prompt_sha256": "bbd083b5bd5da9ce2c04f0bcd681550f18ab9cab04f3566cc4d0fdff3b72a7b3",
+  "tools_manifest_sha": "b9befacc08c027e40cf6ddc7b42b14203db6dfe6c4be3847c044da146d343b24",
+  "saved_tools_manifest_sha": "b9befacc08c027e40cf6ddc7b42b14203db6dfe6c4be3847c044da146d343b24",
+  "fresh_equals_saved": {
+    "react.react": true,
+    "react.extract.predict": true
+  },
+  "fields_equal": {
+    "react.react": true,
+    "react.extract.predict": true
+  }
+}

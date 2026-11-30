@@ -1,0 +1,26 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% block title %}Delete account{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/accounts/{{ name }}">Back to account</a></nav>
+  <header class="page-head"><h1 class="page-title">Delete account?</h1></header>
+  <p class="lede">Are you sure you want to delete {{ name | name }}?</p>
+  <p class="muted">Account: <code class="path">{{ name }}</code></p>
+  <div class="error">
+    This removes the unused account, its feed mapping and any pending manual uploads. There is no undo button.
+    Accounts with transactions, balance checks or child accounts cannot be deleted, even when the balance is zero.
+  </div>
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <form class="map-form form-page" method="post" action="/accounts/{{ name }}/delete">
+    <div class="field field-wide">
+      <label for="delete-confirm">Type the full account path to confirm</label>
+      <input id="delete-confirm" class="input" name="confirm_account" required autocomplete="off" spellcheck="false" aria-describedby="delete-hint">
+      <span class="hint" id="delete-hint">Copy the account path above. Cancel to keep this account.</span>
+    </div>
+    <div class="field-row actions">
+      <a class="btn btn-quiet" href="/accounts/{{ name }}">Cancel</a>
+      <button class="btn btn-delete" type="submit">Delete account</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "source_commit": "0a7840d667c8368d95c6d925ac65f10ab9bbc668",
+    "window_start": "2026-10-17T15:21:58.990439-04:00",
+    "window_end": "2026-10-17T15:28:28.490439-04:00",
+    "truncation_count": 7,
+    "events": [
+      "time=2026-10-17T15:22:50.367-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=20869 keep=5 new=8195",
+      "time=2026-10-17T15:23:17.544-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=20858 keep=5 new=8195",
+      "time=2026-10-17T15:23:46.264-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=21406 keep=5 new=8195",
+      "time=2026-10-17T15:24:16.610-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=22081 keep=5 new=8195",
+      "time=2026-10-17T15:24:45.076-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=22235 keep=5 new=8195",
+      "time=2026-10-17T15:25:12.825-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=22350 keep=5 new=8195",
+      "time=2026-10-17T15:25:42.797-04:00 level=WARN source=llama_server.go:320 msg=\"truncating input prompt\" limit=8195 prompt=22339 keep=5 new=8195"
+    ],
+    "provider_prompt_tokens": [
+      8683,
+      8195,
+      8195,
+      8195,
+      8195,
+      8195,
+      8195,
+      8195,
+      16212,
+      16207
+    ],
+    "categorized_count": 0,
+    "journal_unchanged": true,
+    "score": 0.0
+  },
+  "fixed": {
+    "source_commit": "9f0265d991a4347408fe5b58516002f583a15015",
+    "window_start": "2026-10-17T16:08:15.508467-04:00",
+    "window_end": "2026-10-17T16:10:51.108467-04:00",
+    "truncation_count": 0,
+    "events": [],
+    "provider_prompt_tokens": [
+      8683,
+      11309,
+      9740
+    ],
+    "categorized_count": 50,
+    "journal_unchanged": false,
+    "score": 1.0
+  },
+  "scope": "Ollama server*.log events in each local run window. Concurrent clients could contribute; the per-run token counts come from that run\u2019s DSPy LM history.",
+  "repeat": {
+    "source_commit": "9f0265d991a4347408fe5b58516002f583a15015",
+    "window_start": "2026-10-17T16:11:34.671836-04:00",
+    "window_end": "2026-10-17T16:13:04.671836-04:00",
+    "truncation_count": 0,
+    "events": [],
+    "provider_prompt_tokens": [
+      8683,
+      11308,
+      9838
+    ],
+    "categorized_count": 50,
+    "journal_unchanged": false,
+    "score": 1.0
+  },
+  "current": {
+    "source_commit": "8c8285650e2a28ab3b80395391e106a971946b56",
+    "window_start": "2026-10-17T18:37:19-04:00",
+    "window_end": "2026-10-17T18:40:02-04:00",
+    "truncation_count": 0,
+    "events": [],
+    "provider_prompt_tokens": [8683, 10621, 11481],
+    "categorized_count": 50,
+    "journal_unchanged": false,
+    "score": 1.0
+  }
+}

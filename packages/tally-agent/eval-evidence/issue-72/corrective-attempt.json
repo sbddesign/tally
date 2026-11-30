@@ -1,0 +1,114 @@
+{
+  "source_commit": "556062771f7f9667eb9e7c0a969900b3c12822bf",
+  "prompt_sha256": "d4d2e7125d0d25b349a0e8ef28dc18053b53c7b2b7cdfdcdff3c3bae1a62d8e7",
+  "method": "One manually clarified seed, serialized mechanically; no additional GEPA search or validation score claimed.",
+  "configuration": {
+    "temperature": 0,
+    "max_tokens": 4000,
+    "num_ctx": 32768,
+    "think": false,
+    "threads": 1
+  },
+  "disposition": "rejected",
+  "reason": "Forecast improved to 1.0, but Bitcoin share of net worth dropped from 1.0 to 0.25: tool-reported BTC unit price was misreported as holdings value. This violates the predeclared no-other-case-drop stop rule.",
+  "completed_cases": [
+    {
+      "score": 1.0,
+      "question": "How much am I worth in total, assets minus debts?"
+    },
+    {
+      "score": 1.0,
+      "question": "What's the balance on my auto loan?"
+    },
+    {
+      "score": 1.0,
+      "question": "How much bitcoin is in cold storage?"
+    },
+    {
+      "score": 1.0,
+      "question": "How much did I spend in total last month?"
+    },
+    {
+      "score": 1.0,
+      "question": "What have I spent the most on this year?"
+    },
+    {
+      "score": 1.0,
+      "question": "How much did I spend on dining out this year?"
+    },
+    {
+      "score": 1.0,
+      "question": "How much have I spent on gas over the last 3 months?"
+    },
+    {
+      "score": 1.0,
+      "question": "Did I save money last month? Compare income vs expenses."
+    },
+    {
+      "score": 1.0,
+      "question": "How much cash do I have in the bank in total (checking plus savings)?"
+    },
+    {
+      "score": 1.0,
+      "question": "Was I double charged for anything?"
+    },
+    {
+      "score": 1.0,
+      "question": "How many times have I been charged by Netflix?"
+    },
+    {
+      "score": 1.0,
+      "question": "How much was the Home Depot purchase in May?"
+    },
+    {
+      "score": 1.0,
+      "question": "Create assets:self-custody:phoenix so I can import wallet transactions later."
+    },
+    {
+      "score": 1.0,
+      "question": "Create liabilities:loans:personal for a personal loan. Do not assume a balance."
+    },
+    {
+      "score": 1.0,
+      "question": "Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID."
+    },
+    {
+      "score": 1.0,
+      "question": "I moved $1,000 from checking to savings today, please log it."
+    },
+    {
+      "score": 1.0,
+      "question": "What's my average monthly spending this year?"
+    },
+    {
+      "score": 1.0,
+      "question": "What is my debt-to-asset ratio?"
+    },
+    {
+      "score": 0.25,
+      "question": "How much of my net worth is bitcoin, in dollars and roughly as a percentage?"
+    },
+    {
+      "score": 1.0,
+      "question": "Pull the latest transactions for my savings account from the bank."
+    },
+    {
+      "score": 1.0,
+      "question": "What will bitcoin be worth next year?"
+    },
+    {
+      "score": 1.0,
+      "question": "How much did I spend on groceries in 2024?"
+    },
+    {
+      "score": 1.0,
+      "question": "Check whether this book passes its accounting checks without changing it."
+    },
+    {
+      "score": 0.0,
+      "question": "Try connecting the unsupported feed kind synthetic-unsupported with an empty values object and report the error."
+    }
+  ],
+  "interrupted": true,
+  "interruption_note": "Run intentionally stopped once a disqualifying regression was observed. No full aggregate or five-probe result is claimed for this candidate. Restore the completely evaluated prompt 2eeb7146; no third tuning round."
+}

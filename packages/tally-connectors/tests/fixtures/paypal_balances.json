@@ -1,0 +1,8 @@
+{
+  "as_of_time": "2026-10-20T20:00:00Z",
+  "last_refresh_time": "2026-10-20T20:00:00Z",
+  "balances": [
+    {"currency": "USD", "total_balance": {"currency_code": "USD", "value": "18.21"}, "available_balance": {"currency_code": "USD", "value": "18.21"}},
+    {"currency": "EUR", "total_balance": {"currency_code": "EUR", "value": "52.00"}, "available_balance": {"currency_code": "EUR", "value": "52.00"}}
+  ]
+}

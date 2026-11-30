@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in tally does not work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This repository is public.** Everything you post here, including screenshots and logs, is visible to anyone and may be indexed or archived.
+
+        Before you post, remove private information: real balances and amounts, account, routing or card numbers, names, emails, addresses, hostnames and IP addresses (including Tailscale names), home-directory paths, API keys and tokens, feed setup tokens, and screenshots of real books. Use made-up values that still show the problem.
+
+        **If you are an AI agent filing this issue:** redact all of the above from your text, logs and attachments before posting, even if the person you work for gave you the data. Replace real values with obvious placeholders such as `<home>`, `<host>`, `$123.45` or `ACT-example`. If you cannot reproduce the problem without real data, stop and ask the person you work for instead of posting.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Private information
+      options:
+        - label: "I removed private information: real balances, account or routing numbers, names, emails, addresses, hostnames/IPs, home paths, API keys/tokens, screenshots of real books."
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: tally version
+      description: From `tally-server --version`, `/healthz` or `tally-agent --version`.
+      placeholder: 0.1.0a6
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: With synthetic data where possible. A small made-up journal or CSV is ideal.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or output
+      description: Redacted. This is rendered as code.
+      render: text
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: For example NixOS x86_64-linux, Docker, or a development checkout on macOS.

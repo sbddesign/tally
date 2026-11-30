@@ -1,0 +1,35 @@
+{
+  "source_commit": "fc24217c0d0cc5373e09031019a5a77648ded789",
+  "average": 0.9092185007974481,
+  "recomputed_average": 0.9092185007974483,
+  "perfect": 29,
+  "count": 33,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 44,
+      "question": "Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID.",
+      "before": 1.0,
+      "after": 0.0,
+      "answer": "The transaction with external ID `phoenix:tip-1` has been successfully imported, recording a total loss of 9000 msat from `assets:bitcoin:cold-storage` split between `expenses:fees:lightning` (8000 msat) and `expenses:tips` (1000 msat).",
+      "feedback": "After the request the journal should contain ['ext_id:phoenix:tip-1', 'expenses:fees:lightning', '-0.00001008 BTC', '0.00000008 BTC'] but is missing ['-0.00001008 BTC']. Use the requested account or transaction write tool with the correct arguments.",
+      "tools": [
+        "import_transaction",
+        "finish"
+      ]
+    },
+    {
+      "id": 100,
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "before": 1.0,
+      "after": 0.6842105263157895,
+      "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions.",
+      "feedback": "The answer should have said one of ['no transactions', 'no activity', 'never been used', 'never had', 'zero transactions', '0 transactions'] (e.g. that nothing was found).",
+      "tools": [
+        "list_accounts",
+        "search_transactions",
+        "finish"
+      ]
+    }
+  ]
+}

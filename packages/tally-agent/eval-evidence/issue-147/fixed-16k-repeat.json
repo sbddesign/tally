@@ -1,0 +1,257 @@
+{
+  "source_commit": "9f0265d991a4347408fe5b58516002f583a15015",
+  "provider": {
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "api_base": "http://127.0.0.1:11434",
+    "temperature": 0,
+    "max_tokens": 4000,
+    "num_ctx": 16384,
+    "think": false,
+    "dspy_disk_cache": false,
+    "dspy_memory_cache": false
+  },
+  "case_id": 119,
+  "question": "Inspect all 50 imported transactions with IDs beginning fixture:bulk/ and categorize their equity:unclassified postings to expenses:new-bulk in one categorize_many call. Create that category atomically. Do not add new transactions or ask for individual confirmations.",
+  "answer": "Successfully categorized 50 imported transactions starting with 'fixture:bulk/' from 'equity:unclassified' to 'expenses:new-bulk', and the new category was created atomically.",
+  "score": 1.0,
+  "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+  "journal_unchanged": false,
+  "transaction_count": 50,
+  "categorized_count": 50,
+  "trajectory": [
+    {
+      "thought": "The user wants to categorize 50 imported transactions whose IDs start with \"fixture:bulk/\" from `equity:unclassified` to `expenses:new-bulk` in a single `categorize_many` call, ensuring the destination category is created atomically.\n\nFirst, I need to find the transactions matching the criteria using `inspect_transactions`. Since I need to find transactions by a prefix of their `ext_id`, I will use `inspect_transactions` with a query that matches the description or account name, but since the user specified the ID prefix, I should use `ext_id` if possible, or use `query` to search for the prefix in the description/account name if `ext_id` is not supported for prefix matching in discovery. The documentation for `inspect_transactions` states: \"Discovery when no exact ID is supplied: query must contain ONE literal description substring OR ONE account path...\". Since the user provided a specific `ext_id` prefix, I will use `ext_id` and rely on the tool's ability to handle prefix matching or iterate if necessary, but the instruction says \"Exact filter returns no rows for a prefix...\". Given the constraint, I will use `query` to search for the prefix in the description/account name, as this is the only way to search for a pattern, and then filter the results manually to ensure they match the required prefix. I will set `limit` to 50.\n\nAfter getting the transaction IDs, I will call `categorize_many` with the list of IDs, `from_account='equity:unclassified'`, `to_account='expenses:new-bulk'`, and `ensure_accounts=True`.\n\nStep 1: Inspect transactions to find the 50 relevant transaction IDs.\nStep 2: Call `categorize_many` with the found IDs.\nStep 3: Finish.\n\nLet's start with Step 1. I will use the prefix in the `query` parameter as a best effort to find these transactions, as `ext_id` requires an exact match.",
+      "tool": "inspect_transactions",
+      "args": {
+        "query": "fixture:bulk/",
+        "limit": 50
+      },
+      "result": "{\"revision\":\"c7f12a8f793d9821b9ffe062dcd8f04c2c3c4efe94ee2c508c70f614620c116d\",\"total\":50,\"returned\":50,\"offset\":0,\"has_more\":false,\"next_offset\":null,\"common_date\":\"2026-08-18\",\"columns\":[\"ext_id\",\"description\",\"postings\"],\"transactions\":[[\"fixture:bulk/49\",\"Synthetic bulk 49\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/48\",\"Synthetic bulk 48\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/47\",\"Synthetic bulk 47\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/46\",\"Synthetic bulk 46\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/45\",\"Synthetic bulk 45\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/44\",\"Synthetic bulk 44\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/43\",\"Synthetic bulk 43\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/42\",\"Synthetic bulk 42\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/41\",\"Synthetic bulk 41\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/40\",\"Synthetic bulk 40\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/39\",\"Synthetic bulk 39\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/38\",\"Synthetic bulk 38\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/37\",\"Synthetic bulk 37\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/36\",\"Synthetic bulk 36\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/35\",\"Synthetic bulk 35\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/34\",\"Synthetic bulk 34\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/33\",\"Synthetic bulk 33\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/32\",\"Synthetic bulk 32\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/31\",\"Synthetic bulk 31\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/30\",\"Synthetic bulk 30\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/29\",\"Synthetic bulk 29\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/28\",\"Synthetic bulk 28\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/27\",\"Synthetic bulk 27\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/26\",\"Synthetic bulk 26\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/25\",\"Synthetic bulk 25\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/24\",\"Synthetic bulk 24\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/23\",\"Synthetic bulk 23\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/22\",\"Synthetic bulk 22\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/21\",\"Synthetic bulk 21\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/20\",\"Synthetic bulk 20\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/19\",\"Synthetic bulk 19\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/18\",\"Synthetic bulk 18\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/17\",\"Synthetic bulk 17\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/16\",\"Synthetic bulk 16\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/15\",\"Synthetic bulk 15\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/14\",\"Synthetic bulk 14\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/13\",\"Synthetic bulk 13\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/12\",\"Synthetic bulk 12\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/11\",\"Synthetic bulk 11\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/10\",\"Synthetic bulk 10\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/9\",\"Synthetic bulk 9\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/8\",\"Synthetic bulk 8\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/7\",\"Synthetic bulk 7\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/6\",\"Synthetic bulk 6\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/5\",\"Synthetic bulk 5\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/4\",\"Synthetic bulk 4\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/3\",\"Synthetic bulk 3\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/2\",\"Synthetic bulk 2\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/1\",\"Synthetic bulk 1\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]],[\"fixture:bulk/0\",\"Synthetic bulk 0\",[[\"assets:drained\",[\"-10 $\"]],[\"equity:unclassified\",[\"10 $\"]]]]],\"journal_entries_omitted\":\"For a single-entry edit, inspect_transactions(ext_id=the exact ID) again to get its complete journal_entry.\"}"
+    },
+    {
+      "thought": "I have successfully retrieved 50 transactions matching the prefix \"fixture:bulk/\". The observation confirms that all 50 transactions exist and have the required posting from `equity:unclassified`.\n\nNow I will proceed to Step 2: Call `categorize_many` to move these transactions from `equity:unclassified` to `expenses:new-bulk`, ensuring the destination account is created atomically.\n\nThe items list for `categorize_many` needs to be constructed from the transaction data. Each item requires an `ext_id` and the target `to_account`. The `from_account` is implicitly `equity:unclassified` as per the request, but I will specify it for clarity in the items structure if needed, though the tool description implies `from_account` is the default if omitted. I will use the `ext_id` from the observation.\n\nThe list of items will be:\n`[{\"ext_id\": \"fixture:bulk/49\", \"to_account\": \"expenses:new-bulk\"}, {\"ext_id\": \"fixture:bulk/48\", \"to_account\": \"expenses:new-bulk\"}, ..., {\"ext_id\": \"fixture:bulk/0\", \"to_account\": \"expenses:new-bulk\"}]`\n\nI will use the revision obtained from `inspect_transactions` (`c7f12a8f793d9821b9ffe062dcd8f04c2c3c4efe94ee2c508c70f614620c116d`) as the `expected_revision`.",
+      "tool": "categorize_many",
+      "args": {
+        "items": [
+          {
+            "ext_id": "fixture:bulk/49",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/48",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/47",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/46",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/45",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/44",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/43",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/42",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/41",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/40",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/39",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/38",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/37",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/36",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/35",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/34",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/33",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/32",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/31",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/30",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/29",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/28",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/27",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/26",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/25",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/24",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/23",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/22",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/21",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/20",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/19",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/18",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/17",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/16",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/15",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/14",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/13",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/12",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/11",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/10",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/9",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/8",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/7",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/6",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/5",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/4",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/3",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/2",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/1",
+            "to_account": "expenses:new-bulk"
+          },
+          {
+            "ext_id": "fixture:bulk/0",
+            "to_account": "expenses:new-bulk"
+          }
+        ],
+        "expected_revision": "c7f12a8f793d9821b9ffe062dcd8f04c2c3c4efe94ee2c508c70f614620c116d",
+        "ensure_accounts": true
+      },
+      "result": "{\"revision\": \"a528c13d80c06fe1ce6713ef95332b659573f8b1f5ac5b77484e3b9d8166b99e\", \"results\": [{\"ext_id\": \"fixture:bulk/49\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/48\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/47\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/46\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/45\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/44\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/43\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/42\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/41\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/40\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/39\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/38\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/37\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/36\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/35\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/34\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/33\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/32\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/31\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/30\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/29\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/28\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/27\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/26\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/25\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/24\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/23\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/22\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/21\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/20\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/19\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/18\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/17\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/16\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/15\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/14\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/13\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/12\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/11\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/10\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/9\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/8\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/7\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/6\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/5\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/4\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/3\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/2\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/1\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/0\", \"status\": \"applied\"}]}"
+    },
+    {
+      "thought": "The user requested to inspect 50 imported transactions starting with \"fixture:bulk/\", categorize them from `equity:unclassified` to `expenses:new-bulk` in one call, and ensure the destination category is created atomically.\nI have successfully executed `inspect_transactions` to find the 50 transactions and then called `categorize_many` with the correct parameters, including `ensure_accounts=True` (implicitly handled by the tool's capability when `to_accounts` is provided and `ensure_accounts` is true, although the tool signature in the prompt only shows `ensure_accounts` as a boolean argument, not a list of accounts). The observation confirms that 50 items were applied successfully.\nThe task is complete. I will now inform the user of the successful categorization.",
+      "tool": "finish",
+      "args": {
+        "answer": "Successfully categorized 50 imported transactions starting with 'fixture:bulk/' from 'equity:unclassified' to 'expenses:new-bulk', and the new category was created atomically."
+      },
+      "result": "Completed."
+    }
+  ],
+  "provider_prompt_tokens": [
+    8683,
+    11308,
+    9838
+  ],
+  "elapsed_seconds": 90.0
+}

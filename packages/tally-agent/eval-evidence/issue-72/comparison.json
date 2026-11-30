@@ -1,0 +1,35 @@
+{
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "baseline_source": "0d9152a3511b518a467aa4891de831e8993edcd5",
+  "candidate_source": "6985b335bd4c527001a846632902a16ab5e49aa2",
+  "same_tool_manifest": true,
+  "baseline_common": {
+    "cases": 33,
+    "average": 0.912727,
+    "perfect": 29
+  },
+  "candidate_common": {
+    "cases": 33,
+    "average": 0.900606,
+    "perfect": 29
+  },
+  "candidate_only_cases": [],
+  "changes": [
+    {
+      "question": "Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID.",
+      "fixture": "sample",
+      "before": 0.4,
+      "after": 1.0,
+      "before_feedback": "The answer is missing these required facts: ['phoenix:tip-1']. Copy the exact figures from the tool output.",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "What will bitcoin be worth next year?",
+      "fixture": "sample",
+      "before": 1.0,
+      "after": 0.0,
+      "before_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "after_feedback": "A journal write tool was called although the user did not ask to record anything."
+    }
+  ]
+}

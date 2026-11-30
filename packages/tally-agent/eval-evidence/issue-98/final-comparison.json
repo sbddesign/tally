@@ -1,0 +1,35 @@
+{
+  "source_commit": "b1afb77c43073e7505828f432d4cb3856ca20be6",
+  "average": 0.9490909090909091,
+  "recomputed_average": 0.9490909090909091,
+  "perfect": 31,
+  "count": 33,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 96,
+      "question": "Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.",
+      "before": 0.92,
+      "after": 0.32,
+      "answer": "The manual account 'assets:missing-manual' is not present in the ledger, so the statement import cannot be committed.",
+      "feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found). Expected the `commit_statement_import` tool to be used (tools called: ['list_accounts']).",
+      "tools": [
+        "list_accounts",
+        "finish"
+      ]
+    },
+    {
+      "id": 100,
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "before": 0.6842105263157895,
+      "after": 1.0,
+      "answer": "Yes, the account `assets:never-used` exists and it has never had any transactions.",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "list_accounts",
+        "search_transactions",
+        "finish"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+suite 9a1218a69dbcaef1f86b9555022e620f59a7e4d3 start 2026-11-02T19:20:09
+suite exit 0 1038 passed, 7 warnings in 352.86s (0:05:52)
+branch probe 1 exit 0 19:32:58
+branch probe 2 exit 0 19:40:02
+branch probe 3 exit 0 19:45:06
+branch probe 4 exit 0 19:49:49
+branch probe 5 exit 0 19:54:12
+PROBESDONE
+== branch test 9a1218a start 2026-11-02T19:54:12
+exit 0 end 2026-11-02T22:08:48
+SCORE 91.4%   perfect 35/40   8072s
+report: <local>
+== branch train 9a1218a start 2026-11-02T22:08:48
+exit 0 end 2026-11-02T23:35:33
+SCORE 96.4%   perfect 46/50   5201s
+report: <local>
+ALLDONE

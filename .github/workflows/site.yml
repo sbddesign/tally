@@ -1,0 +1,36 @@
+name: site
+# The marketing site in site/. Runs only when site/ (or this file) changes; Tally's own CI ignores site/.
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/site.yml']
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['site/**', '.github/workflows/site.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run build
+      - name: Built page carries no repository link while the flag is off
+        run: |
+          if [ "$(node -p 'require("./site.config.json").public')" = false ]; then
+            ! grep -RniE 'github\.com|accounting-engine|open[ -]source' dist --include='*.html'
+          fi

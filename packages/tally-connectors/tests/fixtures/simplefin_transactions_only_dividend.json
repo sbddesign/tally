@@ -1,0 +1,23 @@
+{
+  "errors": [],
+  "accounts": [
+    {
+      "org": {"domain": "example.test", "name": "Example Investments"},
+      "id": "ACT-retirement-transactions-only",
+      "name": "Roth IRA",
+      "currency": "USD",
+      "balance": "2000.00",
+      "balance-date": 1787529600,
+      "transactions": [
+        {
+          "id": "DIV-2026-08-24",
+          "posted": 1787529600,
+          "amount": "3.50",
+          "description": "Dividend",
+          "payee": "Fund dividend",
+          "pending": false
+        }
+      ]
+    }
+  ]
+}

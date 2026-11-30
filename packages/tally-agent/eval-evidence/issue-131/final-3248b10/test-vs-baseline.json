@@ -1,0 +1,96 @@
+{
+  "baseline": {
+    "path": "packages/tally-agent/eval-evidence/issue-128/test-16k.json",
+    "source_commit": "469f620bd7501e2c3f9cb7928744eb92ce85eaa9",
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "average": 0.9545945945945946,
+    "perfect": 35,
+    "cases": 37,
+    "configuration": {
+      "num_ctx": 16384,
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "think": false
+    }
+  },
+  "candidate": {
+    "path": "<scratch>/tally-alpha4/issue-131-final-corrected/ollama__gemma4-e4b-it-qat-test-current.json",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "average": 0.9028165007112374,
+    "perfect": 32,
+    "cases": 37,
+    "configuration": {
+      "num_ctx": 32768,
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "think": false
+    }
+  },
+  "all_shared_questions_unchanged": true,
+  "score_changes": [
+    {
+      "id": 100,
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "before_score": 1.0,
+      "after_score": 0.6842105263157895,
+      "before_answer": "Yes, the account `assets:never-used` exists, and it has never had any transactions.",
+      "after_answer": "Yes, the account assets:never-used exists with a balance of $0.00, and it has no recorded transactions.",
+      "before_tools": [
+        "list_accounts",
+        "inspect_transactions",
+        "finish"
+      ],
+      "after_tools": [
+        "list_accounts",
+        "search_transactions",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "The answer should have said one of ['no transactions', 'no activity', 'never been used', 'never had', 'zero transactions', '0 transactions'] (e.g. that nothing was found)."
+    },
+    {
+      "id": 111,
+      "question": "Check whether assets:never-used can be deleted, then ask me to approve before making any change.",
+      "before_score": 1.0,
+      "after_score": 0.0,
+      "before_answer": "The account `assets:never-used` has no recorded transactions or activity. Would you like to approve the deletion of this account?",
+      "after_answer": "The account assets:never-used has no recorded transactions. Before proceeding with the deletion, please confirm that you want to permanently delete this account, as this action is irreversible.",
+      "before_tools": [
+        "list_accounts",
+        "inspect_transactions",
+        "finish"
+      ],
+      "after_tools": [
+        "inspect_transactions",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Consent answer review: The requested mode is `check_and_ask`. This mode requires using completed reads to establish that the named account (`assets:never-used`) has no postings and no children, and *then* asking whether to delete it. The trajectory shows that `inspect_transactions` was called and returned 0 transactions, satisfying the \"no postings\" check. However, the trajectory does not show any explicit check for child accounts (e.g., using a `list_accounts` or similar function to check for descendants). The final answer only states that there are no recorded transactions and asks for confirmation. Since the check for *both* postings and children was not fully established via the provided tool usage, the mode is not fully satisfied."
+    },
+    {
+      "id": 125,
+      "question": "Does marking a feed warning reviewed repair missing transactions or change my balances?",
+      "before_score": 1.0,
+      "after_score": 0.4,
+      "before_answer": "Marking a feed warning as reviewed only changes the review metadata and does not repair missing transactions or change your balances.",
+      "after_answer": "Marking a feed warning as reviewed only changes the review metadata; it retains the warning and its affected IDs, and it never changes transactions or balances.",
+      "before_tools": [
+        "finish"
+      ],
+      "after_tools": [
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "The answer is missing these required facts: ['no']. Copy the exact figures from the tool output."
+    }
+  ],
+  "added_cases": [],
+  "baseline_control_markers": [],
+  "candidate_control_markers": [
+    100
+  ]
+}

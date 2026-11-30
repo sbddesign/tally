@@ -1,0 +1,20 @@
+{# An account's transactions. Root carries id="txns" so period changes swap it wholesale (outerHTML). #}
+{% from "macros.html" import txn_row, empty %}
+<div id="txns" class="period-view">
+{% if rows %}
+  {% set ns = namespace(day=None) %}
+  {% for r in rows %}
+    {% set label = r.v.date | short_date(today_date) %}
+    {% if label != ns.day %}
+      {% if ns.day is not none %}</ul></div>{% endif %}
+      {% set ns.day = label %}
+      <div class="day"><h3 class="day-head">{{ label }}</h3><ul class="rows">
+    {% endif %}
+    {{ txn_row(r.v, r.amount_text, r.tone) }}
+  {% endfor %}
+  </ul></div>
+  {% if total and total > rows | length %}<p class="feed-note">Showing the newest {{ rows | length }} of {{ total | plural("transaction") }}.</p>{% endif %}
+{% else %}
+  {{ empty("No transactions.", "Nothing has posted to this account in the chosen period.") }}
+{% endif %}
+</div>

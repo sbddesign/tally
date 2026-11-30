@@ -1,0 +1,40 @@
+{% if run.warning_groups %}
+{% for group in run.warning_groups %}
+<details class="run-warnings warning-group">
+  <summary class="{{ 'tone-warn' if group.unreviewed_count else 'muted' }}">
+    {{ icon("chevron", "i disc-chev") }}
+    {{ group.title }} · {{ group.count | plural("affected item") }}{% if group.external_account_id %} · {{ group.external_account_id }}{% endif %}
+    {% if group.reviewed %} · reviewed{% elif not group.count %} · no longer reported{% endif %}
+    {% if group.new_count %} · {{ group.new_count }} new{% endif %}
+    {% if group.resolved_count %} · {{ group.resolved_count }} no longer reported{% endif %}
+  </summary>
+  <p>{{ group.message }}{% if group.docs_url %} <a class="textlink" href="{{ group.docs_url }}" target="_blank" rel="noopener noreferrer">Strike API documentation{{ icon("arrow-out") }}</a>{% endif %}</p>
+  <p class="muted small">
+    {% if group.date_start %}{{ group.date_start }}{% if group.date_end != group.date_start %}–{{ group.date_end }}{% endif %}.{% endif %}
+    {% if group.undated_count %}Dates unavailable for {{ group.undated_count | plural("item") }}.{% endif %}
+    Reviewed means the caveat has been seen. It does not repair missing history or change balances.
+  </p>
+  {% if group["items"] %}<details><summary>Show affected IDs</summary><ul class="warning-list">
+    {% for item in group["items"] %}<li><code>{{ item.id }}</code>{% if item.date %} · {{ item.date }}{% endif %}</li>{% endfor %}
+  </ul></details>{% endif %}
+  {% if group.reviewable and group.unreviewed_count %}
+  <form method="post" action="/sync/runs/{{ run.id }}/warnings/review">
+    <input type="hidden" name="group_key" value="{{ group.group_key }}">
+    <input type="hidden" name="expected_fingerprint" value="{{ group.fingerprint }}">
+    <button type="submit" class="btn btn-quiet">Mark reviewed</button>
+  </form>
+  {% endif %}
+</details>
+{% endfor %}
+{% endif %}
+{% if run.legacy_warnings %}
+{% if warning_expanded %}
+<div class="warning">
+  <p class="warning-title">{{ icon("alert", "i") }}{% if run.status == "done" %}Done with {% endif %}{{ run.legacy_warnings | length | plural("warning") }}</p>
+{% else %}
+<details class="run-warnings"><summary class="tone-warn">{{ icon("chevron", "i disc-chev") }}{{ run.legacy_warnings | length | plural("warning") }}</summary>
+{% endif %}
+  <ul class="warning-list">{% for w in run.legacy_warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  {% if warning_expanded and run.reauth %}<p class="reauth">{{ reauth_link(run) }}</p>{% endif %}
+{% if warning_expanded %}</div>{% else %}</details>{% endif %}
+{% endif %}

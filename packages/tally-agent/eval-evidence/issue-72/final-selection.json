@@ -1,0 +1,9 @@
+{
+  "selected_prompt_sha256": "2eeb71461e18b6835275cf140ddf5617eff5568e4fc4034332ca1313467e2abf",
+  "tested_source_commit": "6985b335bd4c527001a846632902a16ab5e49aa2",
+  "runtime_source_restored_to_tested_version": true,
+  "regression_report": "first-regression.json",
+  "probe_report": "first-probes.json",
+  "corrective_attempt": "corrective-attempt.json",
+  "decision": "Restore the fully evaluated current-tool seed after the one corrective experiment traded a forecast miss for a Bitcoin valuation error. No third tuning round. Source identity probes pass 5/5; broader model limitations remain in issues #92 and #100."
+}

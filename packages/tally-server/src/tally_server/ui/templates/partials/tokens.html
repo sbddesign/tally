@@ -1,0 +1,27 @@
+{# A person's personal API tokens. A freshly minted token is shown exactly once, at the top. #}
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+{% if new_token %}
+<div class="reveal" role="status">
+  <p class="reveal-title">Your new token. Copy it now: it won't be shown again.</p>
+  <div class="copy-row"><code class="reveal-code" id="new-token">{{ new_token }}</code><button type="button" class="btn btn-quiet btn-sm" data-copy="#new-token">Copy</button></div>
+  <p class="muted">On your machine, run the installer from <code>{{ public_url or "http://<server>:8420" }}/install.sh</code> and paste this when it asks for the token, or set it as <code>TALLY_API_TOKEN</code> in <code>~/.config/tally/env</code>.</p>
+</div>
+{% endif %}
+<ul class="items">
+{% for t in tokens %}
+  <li class="item">
+    <span class="item-main"><span class="cell-title">{{ t.name }}</span></span>
+    <span class="item-meta">Created {{ t.created_at[:10] | short_date(today_date) }} · {% if t.last_used_at %}last used {{ t.last_used_at | rel }}{% else %}not used yet{% endif %}</span>
+    <form class="item-action" hx-post="/settings/tokens/{{ t.id }}/revoke" hx-target="#tokens" hx-swap="innerHTML" hx-confirm="Revoke “{{ t.name }}”? Anything using it stops working.">
+      <button type="submit" class="btn btn-quiet btn-sm">Revoke</button>
+    </form>
+  </li>
+{% else %}
+  <li class="item item-empty muted">No tokens yet.</li>
+{% endfor %}
+</ul>
+<form class="field-row actions add-row" hx-post="/settings/tokens" hx-target="#tokens" hx-swap="innerHTML">
+  <label class="visually-hidden" for="token-name">Token name</label>
+  <input id="token-name" class="input" name="name" placeholder="What is it for? e.g. laptop" maxlength="64" required autocomplete="off">
+  <button type="submit" class="btn btn-primary btn-sm">Create a token</button>
+</form>

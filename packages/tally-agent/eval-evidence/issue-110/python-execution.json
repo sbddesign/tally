@@ -1,0 +1,11 @@
+{
+  "source_commit": "5a986745486843f709ec7e7e1c528f7f52fd9eb1",
+  "head_before": "5a986745486843f709ec7e7e1c528f7f52fd9eb1",
+  "head_after": "5a986745486843f709ec7e7e1c528f7f52fd9eb1",
+  "exit_code": 0,
+  "command": "uv run --no-sync pytest -q",
+  "passed": 831,
+  "seconds": 284.91,
+  "raw_log": "python.log",
+  "attribution": "HEAD values and exit status recorded from the same shell execution in PTY session 52842; pytest stdout/stderr were redirected separately to the unchanged raw log."
+}

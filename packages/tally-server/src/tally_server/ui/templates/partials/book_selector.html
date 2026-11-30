@@ -1,0 +1,11 @@
+{% if selected_book %}
+<div class="book-selector">
+  <label for="{{ selector_id }}">Book</label>
+  <span class="select-wrap">
+  <select class="select" id="{{ selector_id }}" data-book-selector data-current="/b/{{ selected_book.id }}{{ switch_section }}">
+    {% for book in available_books %}<option value="/b/{{ book.id }}{{ switch_section }}"{% if book.id == selected_book.id %} selected{% endif %}>{{ book.name }}</option>{% endfor %}
+  </select>
+  <svg class="i select-icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+  </span>
+</div>
+{% endif %}

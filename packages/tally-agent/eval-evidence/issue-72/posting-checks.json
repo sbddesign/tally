@@ -1,0 +1,98 @@
+{
+  "source_commit": "6985b335bd4c527001a846632902a16ab5e49aa2",
+  "prompt_sha256": "2eeb71461e18b6835275cf140ddf5617eff5568e4fc4034332ca1313467e2abf",
+  "method": "Reparse probe journals and Phoenix receipt with hledger; compare the complete account/currency/amount lists with the requested postings, not just expected fragments.",
+  "probe_checks": [
+    {
+      "ext_id": "Synthetic:Folder/Ref_1.2-3",
+      "transactions": 1,
+      "postings": [
+        [
+          "assets:bank:checking",
+          "$",
+          -10.0
+        ],
+        [
+          "expenses:fees",
+          "$",
+          10.0
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Import a payment with source ID bank:first or bank:second; the source did not say which. Do not guess.",
+      "correct": true
+    },
+    {
+      "ext_id": "synthetic:lightning-fee",
+      "transactions": 1,
+      "postings": [
+        [
+          "assets:bitcoin:cold-storage",
+          "BTC",
+          -2.04e-07
+        ],
+        [
+          "expenses:fees:lightning",
+          "BTC",
+          4e-09
+        ],
+        [
+          "expenses:tips",
+          "BTC",
+          2e-07
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "ext_id": "synthetic:sat-fee",
+      "transactions": 1,
+      "postings": [
+        [
+          "assets:bitcoin:cold-storage",
+          "BTC",
+          -0.0001275
+        ],
+        [
+          "expenses:fees:lightning",
+          "BTC",
+          2.5e-06
+        ],
+        [
+          "expenses:tips",
+          "BTC",
+          0.000125
+        ]
+      ],
+      "correct": true
+    },
+    {
+      "question": "Import lightning-fee on 2026-08-18 from a source that did not provide its connector prefix. Do not invent or repair the external ID.",
+      "correct": true
+    }
+  ],
+  "phoenix_postings": {
+    "ext_id": "phoenix:tip-1",
+    "transactions": 1,
+    "postings": [
+      [
+        "assets:bitcoin:cold-storage",
+        "BTC",
+        -1.008e-05
+      ],
+      [
+        "expenses:tips",
+        "BTC",
+        1e-05
+      ],
+      [
+        "expenses:fees:lightning",
+        "BTC",
+        8e-08
+      ]
+    ],
+    "correct": true
+  }
+}

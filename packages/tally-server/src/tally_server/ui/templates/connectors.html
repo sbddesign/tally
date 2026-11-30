@@ -1,0 +1,71 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, empty, badge, reauth_link %}
+{% block title %}Feeds{% endblock %}
+{% block content %}
+<div class="page page-wide">
+  <header class="page-head">
+    <h1 class="page-title">Feeds</h1>
+    <div class="field-row">
+      {% if is_operator and cards is not none %}<a class="btn btn-primary btn-sm" href="/connectors/new">{{ icon("link") }}Connect a feed</a>{% endif %}
+      {% if cards or retired %}<a class="btn btn-quiet btn-sm" href="/sync">{{ icon("clock") }}All runs</a>{% endif %}
+    </div>
+  </header>
+  <p class="lede">Connections are shared. Refreshing a connection updates every book with an account assigned to it.</p>
+
+  {% if cards is none %}
+    {{ empty("Feeds aren't available on this server.", "The sync layer is switched off; the books can still be read.", "feeds") }}
+  {% else %}
+  {% if is_operator %}
+    {% for job in setup_jobs %}
+    <section class="feed-block" aria-label="{{ job.name }} setup">
+      <h2 class="feed-name">{{ job.name }}</h2>
+      {% include "partials/bitcoin_setup.html" %}
+    </section>
+    {% endfor %}
+  {% endif %}
+  {% if not feeds and not setup_jobs %}
+    {% if is_operator %}
+    {{ empty("No feeds yet.", "Connect one: SimpleFIN Bridge covers most US banks, cards and brokerages, and Strike connects directly. Accounts you keep yourself are added on Balances.", "feeds") }}
+    <p class="empty-action"><a class="btn btn-primary" href="/connectors/new">{{ icon("link") }}Connect a feed</a></p>
+    {% else %}
+    {{ empty("No feeds yet.", "Whoever runs the server can connect one here with the shared key. Accounts you keep yourself are added on Balances.", "feeds") }}
+    {% endif %}
+  {% endif %}
+  {% for feed in retired if feed.status != 'disconnected' %}
+  <section class="feed-block" aria-label="{{ feed.name }} cleanup">
+    <h2 class="feed-name">{{ feed.name }}</h2>
+    <p class="inline-warn" role="status">Disconnection is incomplete. Refreshes are stopped; some balance checks or the saved credential may still need cleanup.</p>
+    {% if is_operator %}<a class="btn btn-primary" href="/connectors/{{ feed.connector_id }}/disconnect">Retry disconnecting</a>{% else %}<p class="hint">Ask whoever runs the server to finish disconnecting this feed.</p>{% endif %}
+  </section>
+  {% endfor %}
+  {% for card in feeds %}{% include "partials/feed_card.html" %}{% endfor %}
+  {% if file_sources %}
+  <details class="disclosure file-sources">
+    <summary>{{ icon("chevron", "i disc-chev") }}File sources · advanced</summary>
+    <div class="disc-body">
+      <p class="hint">Custom file folders configured on this server. To upload a statement, open its account on <a href="/balances">Balances</a>.</p>
+      {% for card in file_sources %}{% include "partials/feed_card.html" %}{% endfor %}
+    </div>
+  </details>
+  {% endif %}
+  {% if retired | selectattr('status', 'equalto', 'disconnected') | list %}
+  <details class="disclosure">
+    <summary>{{ icon("chevron", "i disc-chev") }}Disconnected feeds</summary>
+    <div class="disc-body">
+    {% for feed in retired if feed.status == 'disconnected' %}
+      <section aria-labelledby="retired-{{ feed.connector_id }}">
+        <h2 class="feed-name" id="retired-{{ feed.connector_id }}">{{ feed.name }}</h2>
+        <p class="feed-meta">Disconnected {{ feed.disconnected_at | rel }}. Accounts and imported transactions remain.</p>
+        <p class="hint">This feed’s balance checks were removed. Disconnection does not resolve earlier mismatches.</p>
+        {% for account in feed.accounts %}<p>{{ account.account | name }} · {{ account.book_name }}{% if account.needs_reconciliation %} · Needed reconciliation when disconnected{% endif %}</p>{% endfor %}
+        {% if is_operator %}<a class="btn btn-quiet btn-sm" href="/connectors/{{ feed.connector_id }}/reconnect">Reconnect</a>{% endif %}
+        {% if feed.runs %}<ul class="runs-mini">{% for r in feed.runs %}<li>{{ badge(r.status) }}<span>#{{ r.id }} · {{ r.started_at | rel }} · {{ r.txns_new }} new · {{ r.txns_skipped }} skipped</span></li>{% endfor %}</ul>{% endif %}
+        <a class="textlink" href="/sync">All runs{{ icon("chevron") }}</a>
+      </section>
+    {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

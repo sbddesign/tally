@@ -1,0 +1,22 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, import_badge %}
+{% block title %}Statement import{% endblock %}
+{% block content %}
+<div class="page">
+  <a class="backlink" href="/accounts/{{ name }}#account-imports">{{ icon("back") }}{{ name | name }}</a>
+  <header class="page-head"><h1 class="page-title">Statement import</h1></header>
+  <h2 class="section-title statement-filename">{{ entry.file_name }}</h2>
+  <p>{{ import_badge(entry.status) }}</p>
+  <p class="hint">Submitted {{ entry.submitted_at | dt }} · {{ "Source retained" if entry.source_available else "Source not in account folder" }}</p>
+  {% if entry.message %}<p>{{ entry.message }}</p>{% endif %}
+  {% if entry.status in ('pending', 'failed') %}<form method="post" action="/accounts/{{ name }}/imports/{{ entry.id }}/retry"><button type="submit" class="btn btn-primary">Retry import</button></form>{% endif %}
+  {% if run %}
+  <section class="group">
+    <h2 class="section-title">Shared refresh #{{ run.id }}</h2>
+    <p class="hint">This refresh processes retained statements across accounts and books. Its counts and warnings may include other files.</p>
+    {% if run.status in ('queued', 'running') %}<p role="status">Processing retained statements. Return to the account for live progress.</p>
+    {% else %}{% with connector_id='manual', back='', oob=false %}{% include "partials/run_status.html" %}{% endwith %}{% endif %}
+  </section>
+  {% else %}<p class="muted">No processing run has covered this upload yet. An accepted upload is not a completed import.</p>{% endif %}
+</div>
+{% endblock %}

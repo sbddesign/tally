@@ -1,0 +1,52 @@
+{
+  "window_start": "2026-09-26T21:00:46.333860+00:00",
+  "window_end": "2026-09-26T21:01:15.516357+00:00",
+  "audited_at": "2026-09-26T21:01:17.165116+00:00",
+  "log_timezone": "America/New_York",
+  "log_first_timestamp": "2026-09-11T01:56:36.208000+00:00",
+  "log_last_timestamp": "2026-09-26T21:01:16+00:00",
+  "coverage_complete": true,
+  "truncation_count": 0,
+  "events": [],
+  "chat_request_count": 3,
+  "context_tokens": [
+    32768
+  ],
+  "max_slot_prompt_tokens": 9355,
+  "requests": [
+    {
+      "completed_at": "2026-09-26T21:00:55+00:00",
+      "log_line": 310826,
+      "slots": [
+        {
+          "log_line": 310806,
+          "context_tokens": 32768,
+          "prompt_tokens": 8664
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T21:01:01+00:00",
+      "log_line": 310860,
+      "slots": [
+        {
+          "log_line": 310844,
+          "context_tokens": 32768,
+          "prompt_tokens": 8922
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T21:01:14+00:00",
+      "log_line": 310894,
+      "slots": [
+        {
+          "log_line": 310873,
+          "context_tokens": 32768,
+          "prompt_tokens": 9355
+        }
+      ]
+    }
+  ],
+  "scope": "Server events in this window. Untimed slot metadata is associated with the next chat completion; concurrent clients require separate attribution. No prompt contents retained."
+}

@@ -1,0 +1,8 @@
+{
+  "source_commit": "812a4defafbe3381ad23562d3acd8e3e30c17351",
+  "search_source_sha256": "2333abf097ded216c80d500723683486834cda0943399a5772b7b476b1ee9e09",
+  "results": {
+    "Home Depot": "1 transaction(s) found (showing 1):\n2026-01-01 Opening balances: assets:bank:checking $6,200.00 | assets:bank:savings $15,000.00 | assets:bitcoin:cold-storage 0.42000000 BTC | liabilities:credit-card:visa -$1,150.00 | liabilities:loans:auto -$14,800.00 | liabilities:loans:mortgage -$236,000.00 | assets:real-estate:home $310,000.00 | equity:opening-balances -$79,250.00, -0.42000000 BTC",
+    "Home": "1 transaction(s) found (showing 1):\n2026-05-14 Home Depot: expenses:household $212.45 | liabilities:credit-card:visa -$212.45\nTOTAL spent across all 1 matching transaction(s): $212.45"
+  }
+}

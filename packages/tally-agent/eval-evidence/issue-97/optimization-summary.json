@@ -1,0 +1,18 @@
+{
+  "optimization_source": "5fcec9311fb67374b5755d4dc1d5b810eb0cb37c",
+  "final_regression_source": "48a9f66397b3e3fd57f5d85cab351ad55bed2355",
+  "requested_metric_budget": 40,
+  "training_cases": 46,
+  "validation_cases": 35,
+  "selected_candidate": 0,
+  "validation_score": 0.9097142857142857,
+  "prompt_unchanged": true,
+  "prompt_sha256": "2eeb71461e18b6835275cf140ddf5617eff5568e4fc4034332ca1313467e2abf",
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "model_id": "ee6656371218",
+  "temperature": 0,
+  "max_tokens": 4000,
+  "num_ctx": 32768,
+  "think": false,
+  "threads": 1
+}

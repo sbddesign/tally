@@ -1,0 +1,27 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, period_control %}
+{% block title %}Activity{% endblock %}
+{% block content %}
+<div class="page">
+  <header class="page-head">
+    <h1 class="page-title">Activity</h1>
+    {{ period_control("/activity", "#period-view", period, periods) }}
+  </header>
+
+  <aside class="install-invitation" data-install-invitation aria-label="Add tally to your device" hidden>
+    <img src="/static/apple-touch-icon.png?v={{ asset_version }}" width="48" height="48" alt="" class="install-icon">
+    <div class="install-invitation-copy">
+      <p class="section-title">Your books, one tap away</p>
+      <p class="muted small">Keep tally on your home screen.</p>
+      <div class="install-actions">
+        <a class="textlink" href="/install">Add tally{{ icon("chevron") }}</a>
+        <button type="button" class="btn btn-quiet btn-sm" data-install-dismiss>Not now</button>
+      </div>
+    </div>
+  </aside>
+
+  {% if period_error %}<div class="error" role="alert">{{ period_error }} Showing this month instead.</div>{% endif %}
+
+  {% include "partials/period_view.html" %}
+</div>
+{% endblock %}

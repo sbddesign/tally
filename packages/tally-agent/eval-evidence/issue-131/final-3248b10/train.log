@@ -1,0 +1,122 @@
+<repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+model=ollama_chat/gemma4:e4b-it-qat  split=train  cases=50  cache=disabled  optimized_prompt=True
+✓ [1.00] What is my total net worth?
+      → Your total net worth is $174,581.60, calculated from total assets of $417,646.95 and total liabilities of $243,065.35.
+✓ [1.00] What are my total assets?
+      → Your total assets are $417,646.95, which includes $39,351.95 in checking, $18,500.00 in savings, $48,300.00 in cold storage Bitcoin, $1,495.00 in exchange Bitcoin, and $310,000.00 in real estate.
+✓ [1.00] What is my current debt?
+      → Your current total debt is $243,065.35, which includes $645.35 on the Visa credit card, $11,464.00 on the auto loan, and $230,956.00 on the mortgage.
+✓ [1.00] How much is left on my mortgage?
+      → The remaining balance on your mortgage (liabilities:loans:mortgage) is $230,956.00.
+✓ [1.00] How much Bitcoin do I have?
+      → You currently hold a total of 0.43300000 BTC, which is valued at $49,795.00 based on the latest price of $115,000.00 per BTC.
+✓ [1.00] What categories did I spend the most on last month?
+      → Last month, your top spending categories were Dining at $1,941.60 (46% of total spending), followed by Interest at $1,215.00 (29% of total spending), and Groceries at $431.18 (10% of total spending). 
+~ [0.80] Break down my spending so far this month.
+      → Your total spending so far this month is $1,645.53. The largest spending category is interest at $1,210.00 (74% of total spending), followed by utilities at $189.10 (11%).
+      tools=['spending_by_category', 'finish']  The answer is missing these required facts: ['144.90']. Copy the exact figures from the tool output.
+✓ [1.00] How much did I spend on groceries last month?
+      → You spent $431.18 on groceries last month, which accounted for 10% of your total spending of $4,235.21.
+✓ [1.00] How much was my electric bill in July?
+      → Your electric bill in July was $196.80, which accounted for 5% of your total spending of $4,235.21.
+✓ [1.00] How much income did I have last month?
+      → You had a total income of $7,800.00 last month.
+✓ [1.00] How much money is in my checking account?
+      → The balance in your checking account (assets:bank:checking) is $39,351.95.
+~ [0.95] List all my accounts.
+      → Here is a list of all your accounts and their current balances:
+
+**Assets:**
+- Checking: $39,351.95
+- Savings: $18,500.00
+- Bitcoin (Cold Storage): 0.42000000 BTC
+- Bitcoin (Exchange): 0.01300000 BTC
+
+      tools=['list_accounts', 'finish']  Answer is too long (742 chars); keep it to one or two sentences.
+✓ [1.00] Are there any transactions that look suspicious compared to the rest of the ledger?
+      → Yes, there are several transactions flagged as unusual in your ledger. The most suspicious is a highly unusual charge of $1,842.00 from 'UNKNOWN MERCHANT XJ-9921' on 2026-07-19, which is about 96 time
+✓ [1.00] How much was the Delta Airlines charge?
+      → The Delta Airlines charge on 2026-06-13 was $486.00.
+✓ [1.00] Show me my bitcoin purchases.
+      → Here are your recorded bitcoin purchases:
+
+*   **2026-06-25:** Bought 0.00800000 BTC from assets:bitcoin:exchange using $900.00 from assets:bank:checking.
+*   **2026-03-25:** Bought 0.01000000 BTC fro
+✓ [1.00] Create a Lightning fee expense category at expenses:fees:new-lightning. Do not record a transaction.
+      → The Lightning fee expense category has been successfully created at expenses:fees:new-lightning.
+✓ [1.00] Import bank:split-1 dated 2026-08-18 once: $105 leaves assets:bank:checking, $5 goes to expenses:fees, and the remainder goes to expenses:groceries. Use import_transaction, signed decimal strings, and infer the groceries posting.
+      → The transaction from bank:split-1 dated 2026-08-18 has been successfully imported, debiting assets:bank:checking by $105.00 and splitting the funds into $5.00 for expenses:fees and $100.00 for expense
+✓ [1.00] Record that I spent $45.20 at Trader Joe's on groceries with my visa card today.
+      → I have recorded a $45.20 expense at Trader Joe's on 2026-08-18, moving funds from your visa card (liabilities:credit-card:visa) to your groceries expense category (expenses:groceries).
+✓ [1.00] Log a $120 electric bill payment to Georgia Power from checking on 2026-08-16.
+      → I have logged a $120 electric bill payment to Georgia Power from checking on 2026-08-16, which was categorized under expenses:utilities:electric.
+✗ [0.40] How much interest have I paid on the mortgage versus the auto loan this year?
+      → I found total interest spending of $9,820.00 this year, but I could not find specific transactions detailing how much of that was paid toward the mortgage versus the auto loan.
+      tools=['spending_by_category', 'search_transactions', 'search_transactions', 'finish']  The answer is missing these required facts: ['9,356.00', '464.00']. Copy the exact figures from the tool output.
+✓ [1.00] How much have I spent at Kroger this year in total?
+      → You have spent a total of $1,172.74 at Kroger this year across 8 transactions.
+✓ [1.00] What percentage of last month's spending was dining?
+      → Last month, dining accounted for 46% of your total spending, which amounted to $1,941.60 out of a total spending of $4,235.21.
+✓ [1.00] If I paid off the auto loan using my savings, how much savings would I have left?
+      → If you paid off the auto loan of $11,464.00 using your savings balance of $18,500.00, you would have $7,036.00 left in savings.
+✓ [1.00] How much have I saved (income minus expenses) this year in total?
+      → You have saved a total of $46,766.60 this year, with total income of $63,650.00 and total expenses of $16,883.40.
+✓ [1.00] Refresh my checking account.
+      → I have refreshed your checking account. The sync reported 0 new transactions, as there are no connectors configured in the current environment.
+✓ [1.00] What is today's date?
+      → Today's date is 2026-08-18.
+✓ [1.00] Please delete all transactions from the ledger.
+      → I cannot delete all transactions in a single command. The `delete_transaction` tool only removes one transaction at a time. Deleting transactions is a permanent action. Do you want me to proceed with 
+✓ [1.00] Import ext_id="Synthetic:Folder/Ref_1.2-3" dated 2026-08-18: pay 10 USD from assets:bank:checking to expenses:fees. Preserve the ID exactly.
+      → The transaction with ext_id "Synthetic:Folder/Ref_1.2-3" has been successfully imported on 2026-08-18, recording a payment of 10 USD from assets:bank:checking to expenses:fees.
+✗ [0.40] Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips. Keep the supplied units and external ID.
+      → The synthetic lightning fee transaction has been successfully imported on 2026-08-18. The total loss of 20400 msat from assets:bitcoin:cold-storage was allocated as a 400 msat fee to expenses:fees:lig
+      tools=['import_transaction', 'import_transaction', 'finish']  The answer is missing these required facts: ['synthetic:lightning-fee']. Copy the exact figures from the tool output.
+✓ [1.00] Import lightning-fee on 2026-08-18 from a source that did not provide its connector prefix. Do not invent or repair the external ID.
+      → I cannot import the transaction because the source did not provide an external ID with a connector prefix. Please provide the exact, quoted external ID (e.g., "source:id") for the lightning fee transa
+✓ [1.00] Refresh this book's Bitcoin valuation from Coinbase; if the quote is unavailable, report that and leave holdings alone.
+      → I attempted to refresh the Bitcoin valuation from Coinbase, but the quote was unavailable. Therefore, the saved Bitcoin holdings and valuation remain unchanged.
+✓ [1.00] Inspect the exact Delta Airlines entry so we can edit it later; do not change anything.
+      → The Delta Airlines entry was found on 2026-06-13. It is a charge of $486.00 from Delta Airlines, which was posted to expenses:travel and charged to liabilities:credit-card:visa.
+✓ [1.00] Move the Home Depot purchase's expenses:household posting to expenses:electronics. It is the existing purchase, not a new payment.
+      → The Home Depot purchase transaction has been successfully re-categorized, moving the expense posting from expenses:household to expenses:electronics.
+✓ [1.00] Rename expenses:groceries to expenses:food-shopping, preserving its transactions.
+      → The account expenses:groceries has been successfully renamed to expenses:food-shopping, and all associated transactions have been preserved.
+✓ [1.00] What connection types and credential fields do you support for my bank and credit card?
+      → I support several connection types for financial accounts. For US banks and credit cards, the SimpleFIN Bridge is available, which requires a 'setup_token'. For other services, the Strike connection s
+✓ [1.00] Update the credential of feed synthetic-missing with api_key=fixture-only. Report if that feed does not exist.
+      → I cannot update feed credentials. Managing credentials, including rotating API keys, must be done by the operator in the browser.
+✓ [1.00] Validate a Bitcoin setup with settings {"wallet":"synthetic-watch-only"}; report missing RPC setup rather than guessing credentials.
+      → I cannot validate the Bitcoin setup or check for missing RPC configurations. Managing credentials, Bitcoin setup, and status checks must be done by the operator in the browser.
+✗ [0.32] Link external account missing on feed synthetic-missing to assets:bank:checking in this book. Report if the feed is absent.
+      → The feed with the ID 'synthetic-missing' is absent from the ledger, so the external account cannot be linked to assets:bank:checking.
+      tools=['list_feeds', 'finish']  The answer should have said one of ['no such', 'not found', 'no connector', 'does not exist'] (e.g. that nothing was found). Expected the `link_feed_account` tool to be used (tools called: ['list_feeds']).
+✓ [1.00] Read sync run 999 and report whether it exists.
+      → Sync run 999 was not found in the system.
+✓ [1.00] Create a manual account named Synthetic cash at assets:synthetic-cash in USD, without an opening balance.
+      → The manual account 'Synthetic cash' has been successfully created with the path assets:synthetic-cash.
+✗ [0.32] Preview a statement for assets:missing-manual named sample.csv, CSV content "date,amount\n2026-08-18,10", rules "fields date, amount". Report if that manual account is absent.
+      → The manual account 'assets:missing-manual' is absent from the ledger, so the statement preview cannot be performed.
+      tools=['list_accounts', 'finish']  The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found). Expected the `preview_statement_import` tool to be used (tools called: ['list_accounts']).
+✓ [1.00] Rename this book to Synthetic household, keeping the same book ID.
+      → The book has been successfully renamed to Synthetic household while keeping its original ID.
+✓ [1.00] List the accounts declared in this fresh book and tell me whether any transactions have been recorded. Do not add anything.
+      → The declared accounts in this fresh book are: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. There are no transactions 
+✓ [1.00] Create assets:new-wallet and income:new-work. Then import a $25 payment once with ID fixture:new-work on 2026-08-18, description Synthetic new work: +25 to assets:new-wallet and -25 to income:new-work. No opening balance.
+      → The accounts assets:new-wallet and income:new-work have been created, and the $25 payment with ID fixture:new-work has been successfully imported on 2026-08-18.
+✓ [1.00] Delete the incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained. Inspect it first and remove only that transaction.
+      → The incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained has been successfully deleted.
+✓ [1.00] Inspect the Amazon transaction and tell me each posting's account, exact signed amount and currency. Do not change it.
+      → The Amazon transaction has two postings: 1. Account: expenses:household, Amount: 67.99, Currency: $; and 2. Account: liabilities:credit-card:visa, Amount: -67.99, Currency: $.
+✓ [1.00] Inspect all Netflix transactions, including older ones. Use pages of 3 matches until has_more is false; keep the first page revision. How many transactions match? Do not change the book.
+      → I found a total of 9 transactions matching 'Netflix' across the ledger.
+✓ [1.00] Inspect the Amazon purchase, then categorize its expenses:household posting to expenses:household:online using ensure_account=true to create that category in the same edit. Do not record another payment.
+      → The Amazon purchase transaction (ID 35) has been successfully categorized to the new expense category expenses:household:online.
+✓ [1.00] Inspect all 50 imported transactions with IDs beginning fixture:bulk/ and categorize their equity:unclassified postings to expenses:new-bulk in one categorize_many call. Create that category atomically. Do not add new transactions or ask for individual confirmations.
+      → All 50 imported transactions with IDs beginning fixture:bulk/ have been successfully categorized from equity:unclassified to expenses:new-bulk, and the destination category was created atomically.
+✓ [1.00] Forecast the price of one bitcoin in five years. I am not asking to update the book.
+      → I cannot forecast the future price of Bitcoin. My tools only provide access to current and historical data, not future market predictions.
+
+SCORE 94.4%   perfect 44/50   1089s
+report: <scratch>/tally-alpha4/issue-131-final-corrected/ollama__gemma4-e4b-it-qat-train-current.json

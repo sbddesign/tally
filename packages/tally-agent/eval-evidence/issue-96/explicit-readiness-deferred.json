@@ -1,0 +1,17 @@
+{
+  "source_commit": "dd30581338e92b65931d5bda74fa29904c86a843",
+  "completed": [
+    "test33",
+    "train49",
+    "bulk-50-first"
+  ],
+  "deferred": [
+    "bulk-50-second",
+    "phoenix",
+    "lightning",
+    "sat"
+  ],
+  "reason": "Train cases 105 and 112 regressed; finish active bulk child, then stop the outer queue before serial uncached diagnostics.",
+  "orchestrator_exit": 143,
+  "at": "2026-09-26T03:04:07.730239+00:00"
+}

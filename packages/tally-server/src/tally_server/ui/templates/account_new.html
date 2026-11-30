@@ -1,0 +1,68 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Add an account{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/balances">Balances</a></nav>
+  <header class="page-head">
+    <h1 class="page-title">Add an account</h1>
+  </header>
+  <p class="lede">For money no feed can reach: a workplace 401(k), an HSA, a wallet app, a loan. You keep it current yourself by importing the provider's CSV export, recording a statement balance, or asking the agent to add what changed.</p>
+
+  <p class="hint">For expense or income categories, ask your connected agent to create one. This form is for assets and debts you keep current yourself.</p>
+
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <form class="map-form form-page" method="post" action="/accounts" data-account-form>
+    <div class="field">
+      <label for="acct-name">Account name</label>
+      <input id="acct-name" class="input" type="text" name="name" value="{{ form.name }}" placeholder="Workplace 401(k)" autocomplete="off" required data-slug-source>
+      <span class="hint">A short name, such as Workplace 401(k). For a full path containing colons, use Ledger path below.</span>
+    </div>
+    <div class="field">
+      <span class="field-label">What kind of account</span>
+      <div class="field-row radios">
+        <label class="check"><input type="radio" name="kind" value="asset"{% if form.kind != "debt" %} checked{% endif %} data-root="assets"> <span>Asset (something you own)</span></label>
+        <label class="check"><input type="radio" name="kind" value="debt"{% if form.kind == "debt" %} checked{% endif %} data-root="liabilities"> <span>Debt (something you owe)</span></label>
+      </div>
+    </div>
+    <div class="field">
+      <label for="acct-currency">Currency</label>
+      <span class="select-wrap">
+        <select id="acct-currency" name="currency" class="select">
+          {% for cur in ("USD", "BTC") %}<option value="{{ cur }}"{% if form.currency == cur %} selected{% endif %}>{{ cur }}</option>{% endfor %}
+        </select>
+        {{ icon("chevron-down", "i select-icon") }}
+      </span>
+    </div>
+    <div class="field">
+      <label for="acct-opening">Starting balance <span class="muted">(optional)</span></label>
+      <div class="field-row">
+        <input id="acct-opening" class="input input-amount" type="text" inputmode="decimal" name="opening" value="{{ form.opening }}" placeholder="0.00">
+        <label class="visually-hidden" for="acct-opening-date">As of</label>
+        <input id="acct-opening-date" class="input input-date" type="date" name="opening_date" value="{{ form.opening_date }}">
+      </div>
+      <span class="hint">What the statement says, as of that date. For a debt, the amount owed. Leave it blank if the file you will import covers the whole history.</span>
+    </div>
+    <div class="field field-check">
+      <label class="check"><input type="checkbox" name="assert_balance"{% if form.assert_balance %} checked{% endif %} data-assert> <span>Check the balance after each import and flag mismatches. Once a balance is recorded, entries dated on or before it are held to it.</span></label>
+    </div>
+    <div class="field field-check">
+      <label class="check"><input type="checkbox" name="market_valued"{% if form.market_valued %} checked{% endif %} data-market> <span>Market-valued (401k, brokerage): book whatever the statement balance doesn't explain as unrealized gains.</span></label>
+    </div>
+    <div class="field" data-market-only{% if not form.market_valued %} hidden{% endif %}>
+      <label for="acct-valuation">Book market-value changes to</label>
+      <input id="acct-valuation" class="input" type="text" name="valuation_account" value="{{ form.valuation_account }}" placeholder="income:unrealized-gains:{{ form.name | lower | replace(' ', '-') or 'name' }}" spellcheck="false" data-slug-into="income:unrealized-gains:">
+    </div>
+    <details class="field field-wide"{% if form.ledger_account or ':' in form.name %} open{% endif %}>
+      <summary class="field-label">Ledger path</summary>
+      <label for="acct-path">Full account path <span class="muted">(optional)</span></label>
+      <input id="acct-path" class="input" type="text" name="ledger_account" value="{{ form.ledger_account }}" placeholder="assets:name" spellcheck="false" data-slug-into>
+      <span class="hint">For example, <code>assets:collateral:lava-bitcoin</code>. Leave it blank to build a path from the account name under <code>assets:</code> or <code>liabilities:</code>.</span>
+    </details>
+    <div class="field-row actions">
+      <button type="submit" class="btn btn-primary">Create account</button>
+      <a class="btn btn-quiet" href="/balances">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

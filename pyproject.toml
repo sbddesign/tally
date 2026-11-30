@@ -1,0 +1,40 @@
+[project]
+name = "tally-workspace"
+version = "0.1.0a6"
+description = "tally — self-hosted accounting engine (hledger + connectors + local agent)"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+tally-core = { workspace = true }
+tally-connectors = { workspace = true }
+tally-server = { workspace = true }
+tally-agent = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-httpx>=0.35",
+    "ruff>=0.9",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["packages"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Body", "fastapi.Query", "fastapi.Form", "fastapi.Path", "fastapi.File"]

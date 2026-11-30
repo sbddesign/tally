@@ -1,0 +1,6 @@
+{
+  "files": ["packages/tally-server/src/tally_server/ui/templates/base.html"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

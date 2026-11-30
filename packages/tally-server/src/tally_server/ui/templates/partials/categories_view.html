@@ -1,0 +1,44 @@
+{# Spending and income by category for one period. Root id="categories-view" so the period control swaps it. #}
+{% from "macros.html" import empty %}
+<div id="categories-view" class="period-view">
+  <div class="strip-head">
+    <h2 class="strip-title">{{ period_title }}</h2>
+    {% if period_note %}<span class="strip-note">{{ period_note }}</span>{% endif %}
+  </div>
+
+  <section class="cats" aria-labelledby="spend-title">
+    <div class="cats-head"><h3 class="section-title" id="spend-title">Spending</h3><span class="cats-total">{{ spend_total | usd }}</span></div>
+    {% if spend %}
+    <ul class="cat-list">
+      {% for c in spend %}
+      <li>
+        <a class="cat c-{{ c.color }}" href="/accounts/{{ c.path }}?period={{ period | urlencode }}">
+          <span class="cat-row"><span class="dot" aria-hidden="true"></span><span class="cat-name">{{ c.name }}</span><span class="cat-pct">{{ c.amount | pct(spend_total) }}%</span><span class="cat-amt">{{ c.amount | usd }}</span></span>
+          <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:{{ c.amount | bar(spend_max) }}%"></span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {{ empty("Nothing spent in " ~ period_title ~ ".", "", "tag") }}
+    {% endif %}
+  </section>
+
+  <section class="cats" aria-labelledby="income-title">
+    <div class="cats-head"><h3 class="section-title" id="income-title">Income</h3><span class="cats-total tone-pos">{{ income_total | usd }}</span></div>
+    {% if income %}
+    <ul class="cat-list">
+      {% for c in income %}
+      <li>
+        <a class="cat c-income" href="/accounts/{{ c.path }}?period={{ period | urlencode }}">
+          <span class="cat-row"><span class="dot" aria-hidden="true"></span><span class="cat-name">{{ c.name }}</span><span class="cat-pct">{{ c.amount | pct(income_total) }}%</span><span class="cat-amt">{{ c.amount | usd }}</span></span>
+          <span class="bar" aria-hidden="true"><span class="bar-fill" style="width:{{ c.amount | bar(income_max) }}%"></span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {{ empty("No income in " ~ period_title ~ ".", "", "arrow-in") }}
+    {% endif %}
+  </section>
+</div>

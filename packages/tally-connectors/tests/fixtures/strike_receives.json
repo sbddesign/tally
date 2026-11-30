@@ -1,0 +1,37 @@
+{
+  "items": [
+    {
+      "receiveId": "rcv-1",
+      "receiveRequestId": "rr-1",
+      "type": "LIGHTNING",
+      "state": "COMPLETED",
+      "amountReceived": { "amount": "0.00021000", "currency": "BTC" },
+      "amountCredited": { "amount": "0.00021000", "currency": "BTC" },
+      "created": "2026-08-02T10:00:00+00:00",
+      "completed": "2026-08-02T10:00:05+00:00",
+      "lightning": {
+        "invoice": "lnbc210u1p...",
+        "preimage": "6e3c...",
+        "paymentHash": "9f21...",
+        "description": "zap"
+      }
+    },
+    {
+      "receiveId": "rcv-2",
+      "receiveRequestId": "rr-2",
+      "type": "ONCHAIN",
+      "state": "COMPLETED",
+      "amountReceived": { "amount": "0.01000000", "currency": "BTC" },
+      "amountCredited": { "amount": "0.01000000", "currency": "BTC" },
+      "created": "2026-08-05T00:00:00+00:00",
+      "completed": "2026-08-05T03:00:00+00:00",
+      "onchain": {
+        "address": "bc1qexample",
+        "transactionId": "f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16",
+        "blockHeight": 900001,
+        "numberOfConfirmations": 3
+      }
+    }
+  ],
+  "count": 2
+}

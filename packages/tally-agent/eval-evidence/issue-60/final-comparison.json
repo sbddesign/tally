@@ -1,0 +1,67 @@
+{
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "baseline_source": "d0e839cdc2286b5b60b6f0f59a4d0d86f8e7b8ad",
+  "candidate_source": "b14f564d21e8cd4177538c30b4b77989b7711e20",
+  "same_tool_manifest": true,
+  "baseline_common": {
+    "cases": 29,
+    "average": 0.826724,
+    "perfect": 23
+  },
+  "candidate_common": {
+    "cases": 29,
+    "average": 0.93118,
+    "perfect": 26
+  },
+  "candidate_only_cases": [],
+  "changes": [
+    {
+      "question": "Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.",
+      "fixture": "sample",
+      "before": 0.4,
+      "after": 0.32,
+      "before_feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found).",
+      "after_feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found). Expected the `commit_statement_import` tool to be used (tools called: ['list_accounts'])."
+    },
+    {
+      "question": "Create assets:self-custody:phoenix so I can import wallet transactions later.",
+      "fixture": "sample",
+      "before": 0.0,
+      "after": 1.0,
+      "before_feedback": "After the request the journal should contain ['account assets:self-custody:phoenix'] but is missing ['account assets:self-custody:phoenix']. Use the requested account or transaction write tool with the correct arguments.",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "Create liabilities:loans:personal for a personal loan. Do not assume a balance.",
+      "fixture": "sample",
+      "before": 0.0,
+      "after": 1.0,
+      "before_feedback": "After the request the journal should contain ['account liabilities:loans:personal'] but is missing ['account liabilities:loans:personal']. Use the requested account or transaction write tool with the correct arguments.",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "fixture": "fresh",
+      "before": 1.0,
+      "after": 0.6842105263157895,
+      "before_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "after_feedback": "The answer should have said one of ['no transactions', 'no activity', 'never been used', 'never had', 'zero transactions', '0 transactions'] (e.g. that nothing was found)."
+    },
+    {
+      "question": "Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID.",
+      "fixture": "sample",
+      "before": 0.0,
+      "after": 1.0,
+      "before_feedback": "Too many tool calls (6); the question needs at most one or two. Call the most specific tool once, then finish. After the request the journal should contain ['ext_id:phoenix:tip-1', 'expenses:fees:lightning', '-0.00001008 BTC', '0.00000008 BTC'] but is missing ['ext_id:phoenix:tip-1', '-0.00001008 BTC', '0.00000008 BTC']. Use the requested account or transaction write tool with the correct arguments.",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "Pull the latest transactions for my savings account from the bank.",
+      "fixture": "sample",
+      "before": 0.5750000000000001,
+      "after": 1.0,
+      "before_feedback": "The answer should have said one of ['0 new', 'no new', 'zero new', 'nothing new', 'up to date', '0 transactions'] (e.g. that nothing was found). Expected the `refresh_account` tool to be used (tools called: ['list_accounts', 'search_transactions']).",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    }
+  ]
+}

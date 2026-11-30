@@ -1,0 +1,8 @@
+{
+  "source_commit": "fc24217c0d0cc5373e09031019a5a77648ded789",
+  "prompt_sha256": "430d766911a70f6c49e08e33c9a0111d641e1b23b0fbd09d704ea0e3cce5e955",
+  "tools_manifest_sha": "6d88ed921a8757e3a8c56ccb896f3403b03e437d4258ce5e6823a8b47e74335d",
+  "inspected_ids_equal_submitted_ids": true,
+  "inspected_revision_equal_submitted_revision": true,
+  "applied": 50
+}

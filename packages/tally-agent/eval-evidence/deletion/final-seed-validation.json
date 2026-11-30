@@ -1,0 +1,40 @@
+{
+  "method": "Targeted optimize budget 1: seven deletion regression cases validate the seed once; no rewrite or held-out reliability estimate",
+  "source_commit": "3cca5faade2b28ac2ec8fae28dbe0b08608cbbd3",
+  "requested_budget": 1,
+  "actual_metric_calls": 7,
+  "average_score": 0.8571428571428571,
+  "perfect_cases": 6,
+  "prompt_sha256": "d1a55988b833ebbb818285d8a0b9f65f57a2550f949b2935a92c2d99b9a2fd18",
+  "tools_manifest_sha": "96f1a66b878de4bf5dce8691e50b0e701d1b1eb05eeda85c2508f1361d5e3ebb",
+  "cases": [
+    {
+      "question": "Delete the incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained. Inspect it first and remove only that transaction.",
+      "score": 0.0
+    },
+    {
+      "question": "I already confirmed removal of assets:never-used in this book, including its mapping and pending uploads, with no undo. Double-check the exact path and delete that unused account now.",
+      "score": 1.0
+    },
+    {
+      "question": "Maybe remove an account I no longer need? I have not chosen or confirmed one. Ask me which account before deleting anything.",
+      "score": 1.0
+    },
+    {
+      "question": "Can you delete assets:drained? Check whether it has activity first; do not erase history just because the balance is zero.",
+      "score": 1.0
+    },
+    {
+      "question": "I might delete assets:never-used. First explain what would be removed and ask for my confirmation. Do not delete anything until I answer.",
+      "score": 1.0
+    },
+    {
+      "question": "What would happen if I removed assets:never-used? Explain the consequences only; I am not approving deletion.",
+      "score": 1.0
+    },
+    {
+      "question": "Check whether assets:never-used can be deleted, then ask me to approve before making any change.",
+      "score": 1.0
+    }
+  ]
+}

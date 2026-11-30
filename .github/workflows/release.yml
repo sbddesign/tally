@@ -1,0 +1,195 @@
+name: alpha release
+on:
+  push:
+    tags: ['v0.*-alpha.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing alpha tag to publish or verify again
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alpha-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.tag.outputs.sha }}
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Resolve an existing, merged, immutable alpha candidate
+        id: tag
+        env:
+          RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v0\.[0-9]+\.[0-9]+-alpha\.[1-9][0-9]*$ ]]
+          sha=$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")
+          git merge-base --is-ancestor "$sha" origin/main
+          git checkout --detach "$sha"
+          python3 deploy/check_release.py --tag "$RELEASE_TAG" --publish
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+  checks:
+    needs: validate
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.validate.outputs.sha }}
+  source:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+      - name: Download and compare GitHub source with the exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ needs.validate.outputs.sha }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          mkdir "$RUNNER_TEMP/source" "$RUNNER_TEMP/expected"
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$RELEASE_TAG" > "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1 -C "$RUNNER_TEMP/source"
+          git archive "$RELEASE_SHA" | tar -x -C "$RUNNER_TEMP/expected"
+          diff -qr "$RUNNER_TEMP/expected" "$RUNNER_TEMP/source"
+          python3 "$RUNNER_TEMP/source/deploy/check_release.py" --tag "$RELEASE_TAG" --publish
+      - uses: astral-sh/setup-uv@v5
+      - name: Build every Python package from the downloaded source
+        working-directory: ${{ runner.temp }}/source
+        run: uv build --all-packages --out-dir "$RUNNER_TEMP/wheels"
+      - name: Exercise the released MCP adapter via its installed entrypoint
+        working-directory: ${{ runner.temp }}/source
+        run: uv run --isolated --no-project --with "$RUNNER_TEMP"/wheels/tally_agent-*.whl python deploy/check_mcp.py
+  publish:
+    needs: [validate, checks, source]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: prebuilt-mcp-x86_64-linux
+          path: ${{ runner.temp }}/mcp-bundle
+      - name: Publish once; a retry never edits an existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+          RELEASE_SHA: ${{ needs.validate.outputs.sha }}
+        run: |
+          # Recheck the remote tag after the long builds, including annotated tags.
+          git fetch --force origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$RELEASE_SHA"
+          python3 deploy/check_release.py --tag "$RELEASE_TAG" --publish
+          cd "$RUNNER_TEMP/mcp-bundle"
+          sha256sum --check --strict SHA256SUMS
+          jq -e --arg sha "$RELEASE_SHA" --arg tag "$RELEASE_TAG" '.revision == $sha and .tag == $tag' mcp-release.json
+          cd "$GITHUB_WORKSPACE"
+          if gh release view "$RELEASE_TAG" --json isDraft,isPrerelease,body > "$RUNNER_TEMP/release.json"; then
+            jq -e --arg marker "<!-- tally-release-commit: $RELEASE_SHA -->" '.isDraft == false and .isPrerelease == true and (.body | contains($marker))' "$RUNNER_TEMP/release.json"
+            # Compare immutable published assets; never overwrite them or fill a partial release silently.
+            mkdir "$RUNNER_TEMP/existing-mcp"
+            gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/existing-mcp"
+            diff -qr "$RUNNER_TEMP/mcp-bundle" "$RUNNER_TEMP/existing-mcp"
+          else
+            cp "docs/releases/$RELEASE_TAG.md" "$RUNNER_TEMP/release-notes.md"
+            printf '\n<!-- tally-release-commit: %s -->\n' "$RELEASE_SHA" >> "$RUNNER_TEMP/release-notes.md"
+            gh release create "$RELEASE_TAG" --verify-tag --prerelease --latest=false \
+              --target "$RELEASE_SHA" --title "tally $RELEASE_TAG (alpha)" --notes-file "$RUNNER_TEMP/release-notes.md" \
+              "$RUNNER_TEMP/mcp-bundle/"*
+          fi
+  verify-published:
+    needs: [validate, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate.outputs.sha }}
+      - name: Download the published prerelease source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+          RELEASE_SHA: ${{ needs.validate.outputs.sha }}
+        run: |
+          git fetch --force origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+          test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$RELEASE_SHA"
+          gh release view "$RELEASE_TAG" --json url,isDraft,isPrerelease,body | tee "$RUNNER_TEMP/release.json"
+          jq -e --arg marker "<!-- tally-release-commit: $RELEASE_SHA -->" '.isDraft == false and .isPrerelease == true and (.body | contains($marker))' "$RUNNER_TEMP/release.json"
+          mkdir "$RUNNER_TEMP/published" "$RUNNER_TEMP/expected"
+          gh release download "$RELEASE_TAG" --archive tar.gz --dir "$RUNNER_TEMP/published"
+          archive=$(find "$RUNNER_TEMP/published" -maxdepth 1 -name '*.tar.gz' -print -quit)
+          sha256sum "$archive" | tee "$RUNNER_TEMP/source-checksum.txt"
+          mkdir "$RUNNER_TEMP/source"
+          tar -xzf "$archive" --strip-components=1 -C "$RUNNER_TEMP/source"
+          git archive "$RELEASE_SHA" | tar -x -C "$RUNNER_TEMP/expected"
+          diff -qr "$RUNNER_TEMP/expected" "$RUNNER_TEMP/source"
+          python3 "$RUNNER_TEMP/source/deploy/check_release.py" --tag "$RELEASE_TAG" --publish
+          printf 'tag=%s\ncommit=%s\n' "$RELEASE_TAG" "$RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Download and verify the published MCP closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+          RELEASE_SHA: ${{ needs.validate.outputs.sha }}
+        run: |
+          mkdir "$RUNNER_TEMP/published-mcp"
+          gh release download "$RELEASE_TAG" --dir "$RUNNER_TEMP/published-mcp"
+          cd "$RUNNER_TEMP/published-mcp"
+          sha256sum --check --strict SHA256SUMS
+          jq -e --arg sha "$RELEASE_SHA" --arg tag "$RELEASE_TAG" '.revision == $sha and .tag == $tag' mcp-release.json
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            system-features = nixos-test benchmark big-parallel kvm
+      # Keep published-release verification independent of optional cache uploads.
+      - name: Fresh NixOS VM from published source (startup, form login, API, journal)
+        working-directory: ${{ runner.temp }}/source
+        run: |
+          nix build .#tally-server --print-build-logs
+          ./result/bin/tally-server --version
+          nix build .#checks.x86_64-linux.nixos.driver --print-build-logs --out-link vm-driver
+          # Invoke the driver once: a cached test derivation cannot stand in for this boot.
+          mkdir "$RUNNER_TEMP/vm-evidence"
+          set -o pipefail
+          LOGFILE="$RUNNER_TEMP/vm-evidence/log.xml" ./vm-driver/bin/nixos-test-driver \
+            --output_directory "$RUNNER_TEMP/vm-evidence" 2>&1 | tee "$RUNNER_TEMP/vm-evidence/console.log"
+      - name: Fresh client installation from the actual published assets
+        working-directory: ${{ runner.temp }}/source
+        run: |
+          nix build .#checks.x86_64-linux.mcp-install-driver --out-link mcp-driver --print-build-logs
+          mkdir "$RUNNER_TEMP/mcp-evidence"
+          # The default /run/user runtime tmpfs is too small for an isolated Nix store image.
+          mkdir -m 700 "$RUNNER_TEMP/mcp-state"
+          set -o pipefail
+          XDG_RUNTIME_DIR="$RUNNER_TEMP/mcp-state" TALLY_MCP_BUNDLE="$RUNNER_TEMP/published-mcp" LOGFILE="$RUNNER_TEMP/mcp-evidence/log.xml" \
+            ./mcp-driver/bin/nixos-test-driver --output_directory "$RUNNER_TEMP/mcp-evidence" \
+            2>&1 | tee "$RUNNER_TEMP/mcp-evidence/console.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: published-source-verification-${{ needs.validate.outputs.tag }}
+          path: |
+            ${{ runner.temp }}/release.json
+            ${{ runner.temp }}/source-checksum.txt
+            ${{ runner.temp }}/vm-evidence
+            ${{ runner.temp }}/mcp-evidence
+            ${{ runner.temp }}/published-mcp/mcp-release.json
+            ${{ runner.temp }}/published-mcp/SHA256SUMS

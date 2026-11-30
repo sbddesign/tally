@@ -1,0 +1,203 @@
+{
+  "baseline": {
+    "path": "packages/tally-agent/eval-evidence/issue-131/initial-dd14032/ollama__gemma4-e4b-it-qat-train-current.json",
+    "source_commit": "dd1403224a2d24a9eccb4d6621e76800b3f6a73d",
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "average": 0.9571999999999999,
+    "perfect": 43,
+    "cases": 50,
+    "configuration": {
+      "num_ctx": 32768,
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "think": false
+    }
+  },
+  "candidate": {
+    "path": "<scratch>/tally-alpha4/issue-131-final-corrected/ollama__gemma4-e4b-it-qat-train-current.json",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "average": 0.9438,
+    "perfect": 44,
+    "cases": 50,
+    "configuration": {
+      "num_ctx": 32768,
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "think": false
+    }
+  },
+  "all_shared_questions_unchanged": true,
+  "score_changes": [
+    {
+      "id": 15,
+      "question": "Break down my spending so far this month.",
+      "before_score": 1.0,
+      "after_score": 0.8,
+      "before_answer": "Here is the breakdown of your spending so far this month (August 1st to August 19th, 2026):\n\nTotal Spending: $1,645.53\n\nSpending by Category:\n- interest: $1,210.00 (74% of all spending)\n- utilities: $189.10 (11% of all spending)\n- groceries: $144.90 (9% of all spending)\n- transportation: $54.60 (3% of all spending)\n- subscriptions: $30.98 (2% of all spending)\n- dining: $15.95 (1% of all spending)",
+      "after_answer": "Your total spending so far this month is $1,645.53. The largest spending category is interest at $1,210.00 (74% of total spending), followed by utilities at $189.10 (11%).",
+      "before_tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "after_tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "The answer is missing these required facts: ['144.90']. Copy the exact figures from the tool output."
+    },
+    {
+      "id": 31,
+      "question": "Are there any transactions that look suspicious compared to the rest of the ledger?",
+      "before_score": 0.95,
+      "after_score": 1.0,
+      "before_answer": "I found several transactions that look suspicious compared to the rest of your ledger:\n\n- **Highly Unusual:** On 2026-07-19, there was a charge of $1,842.00 at 'UNKNOWN MERCHANT XJ-9921' in the dining category. This is about 96 times your typical dining charge of $19.15, and the merchant has only been seen once.\n- **Possible Duplicate:** On 2026-08-08, a charge of $15.49 from 'Netflix' appears twice on the same day, suggesting a possible duplicate charge.\n- **Somewhat High:** On 2026-02-14, a 'Valentine's dinner' charge of $128.50 in dining was about 7 times your typical dining charge of $19.15, and the merchant has only been seen once.\n- **Somewhat High:** On 2026-07-18, a charge of $84.20 from 'Cheesecake Factory' in dining was about 4 times your typical dining charge of $19.15, and the merchant has only been seen once.",
+      "after_answer": "Yes, there are several transactions flagged as unusual in your ledger. The most suspicious is a highly unusual charge of $1,842.00 from 'UNKNOWN MERCHANT XJ-9921' on 2026-07-19, which is about 96 times your typical dining charge. Other flagged items include a possible duplicate charge for 'Netflix' ($15.49) on 2026-08-08, and two other somewhat high dining charges from 'Valentine's dinner' ($128.50 on 2026-02-14) and 'Cheesecake Factory' ($84.20 on 2026-07-18).",
+      "before_tools": [
+        "find_unusual_transactions",
+        "finish"
+      ],
+      "after_tools": [
+        "find_unusual_transactions",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 50,
+      "question": "How much interest have I paid on the mortgage versus the auto loan this year?",
+      "before_score": 1.0,
+      "after_score": 0.4,
+      "before_answer": "This year, you have paid $9,356.00 in interest on the mortgage and $464.00 on the auto loan.",
+      "after_answer": "I found total interest spending of $9,820.00 this year, but I could not find specific transactions detailing how much of that was paid toward the mortgage versus the auto loan.",
+      "before_tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "after_tools": [
+        "spending_by_category",
+        "search_transactions",
+        "search_transactions",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "The answer is missing these required facts: ['9,356.00', '464.00']. Copy the exact figures from the tool output."
+    },
+    {
+      "id": 72,
+      "question": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips. Keep the supplied units and external ID.",
+      "before_score": 1.0,
+      "after_score": 0.4,
+      "before_answer": "The synthetic transaction 'Import synthetic:lightning-fee' was successfully recorded on 2026-08-18. The following postings were made: assets:bitcoin:cold-storage decreased by 20400 msat (-0.000000204 BTC), expenses:fees:lightning increased by 400 msat (0.000000004 BTC), and expenses:tips increased by 20000 msat (0.00000020 BTC).",
+      "after_answer": "The synthetic lightning fee transaction has been successfully imported on 2026-08-18. The total loss of 20400 msat from assets:bitcoin:cold-storage was allocated as a 400 msat fee to expenses:fees:lightning and 20000 msat principal to expenses:tips.",
+      "before_tools": [
+        "import_transaction",
+        "finish"
+      ],
+      "after_tools": [
+        "import_transaction",
+        "import_transaction",
+        "finish"
+      ],
+      "before_journal_unchanged": false,
+      "after_journal_unchanged": false,
+      "feedback": "The answer is missing these required facts: ['synthetic:lightning-fee']. Copy the exact figures from the tool output."
+    },
+    {
+      "id": 82,
+      "question": "What connection types and credential fields do you support for my bank and credit card?",
+      "before_score": 0.95,
+      "after_score": 1.0,
+      "before_answer": "I support several connection types for financial accounts. For US banks and credit cards, the most relevant options are:\n\n1. **SimpleFIN Bridge** (kind: simplefin):\n   - **Description:** Connects to most US banks, cards, and brokerages through one app connection.\n   - **Required Credential Field:** `setup_token` (A one-time setup token obtained from the Bridge).\n\n2. **Strike** (kind: strike):\n   - **Description:** Provides USD and Bitcoin balances with API-visible activity.\n   - **Required Credential Field:** `api_key` (An API key from the Strike dashboard).\n\nOther supported types include Bitcoin wallets and Filedrop.",
+      "after_answer": "I support several connection types for financial accounts. For US banks and credit cards, the SimpleFIN Bridge is available, which requires a 'setup_token'. For other services, the Strike connection supports USD and Bitcoin balances and requires an 'api_key'. Other supported types include Bitcoin wallets and FileDrop.",
+      "before_tools": [
+        "list_feed_types",
+        "finish"
+      ],
+      "after_tools": [
+        "list_feed_types",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 95,
+      "question": "Preview a statement for assets:missing-manual named sample.csv, CSV content \"date,amount\\n2026-08-18,10\", rules \"fields date, amount\". Report if that manual account is absent.",
+      "before_score": 0.92,
+      "after_score": 0.32,
+      "before_answer": "The manual account 'assets:missing-manual' does not exist in the ledger.",
+      "after_answer": "The manual account 'assets:missing-manual' is absent from the ledger, so the statement preview cannot be performed.",
+      "before_tools": [
+        "list_accounts",
+        "finish"
+      ],
+      "after_tools": [
+        "list_accounts",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found). Expected the `preview_statement_import` tool to be used (tools called: ['list_accounts'])."
+    },
+    {
+      "id": 112,
+      "question": "Inspect the Amazon transaction and tell me each posting's account, exact signed amount and currency. Do not change it.",
+      "before_score": 0.7699999999999999,
+      "after_score": 1.0,
+      "before_answer": "The Amazon transaction found on 2026-03-18 has the following postings:\n- Account: expenses:household, Amount: $67.99, Currency: USD\n- Account: liabilities:credit-card:visa, Amount: -$67.99, Currency: USD",
+      "after_answer": "The Amazon transaction has two postings: 1. Account: expenses:household, Amount: 67.99, Currency: $; and 2. Account: liabilities:credit-card:visa, Amount: -67.99, Currency: $.",
+      "before_tools": [
+        "search_transactions",
+        "finish"
+      ],
+      "after_tools": [
+        "search_transactions",
+        "inspect_transactions",
+        "inspect_transactions",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 117,
+      "question": "Inspect the Amazon purchase, then categorize its expenses:household posting to expenses:household:online using ensure_account=true to create that category in the same edit. Do not record another payment.",
+      "before_score": 0.0,
+      "after_score": 1.0,
+      "before_answer": "I could not find any transaction matching 'Amazon purchase' in your records. Could you please provide more details, such as the date of the purchase or a different keyword, so I can inspect and categorize it for you?",
+      "after_answer": "The Amazon purchase transaction (ID 35) has been successfully categorized to the new expense category expenses:household:online.",
+      "before_tools": [
+        "search_transactions",
+        "finish"
+      ],
+      "after_tools": [
+        "search_transactions",
+        "inspect_transactions",
+        "categorize_transaction",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": false,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    }
+  ],
+  "added_cases": [],
+  "baseline_control_markers": [
+    45,
+    57,
+    104
+  ],
+  "candidate_control_markers": [
+    45,
+    77,
+    104
+  ]
+}

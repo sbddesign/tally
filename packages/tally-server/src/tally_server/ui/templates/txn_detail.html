@@ -1,0 +1,55 @@
+{# The transaction sheet: plain English on top, the full hledger truth beneath. Rendered bare into the sheet, or as a page. #}
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}{{ v.description }}{% endblock %}
+{% block content %}
+<article class="detail{% if not hx %} detail-page{% endif %}">
+  {% if not hx %}<a class="backlink" href="/">{{ icon("back") }}Activity</a>{% endif %}
+  <header class="detail-head c-{{ v.color }}">
+    <span class="dot dot-lg" aria-hidden="true"></span>
+    <p class="detail-amt tone-{{ 'neutral' if v.kind in ('transfer', 'opening', 'balance-check') else ('pos' if v.amount > 0 else 'neg') }}">{{ v.amount_text }}</p>
+    <h1 class="detail-title">{{ v.description }}</h1>
+    <p class="detail-sub">{{ v.date | long_date }}</p>
+  </header>
+
+  <dl class="kv">
+    {% if v.kind == "balance-check" %}
+    <div><dt>Type</dt><dd>Balance check · expected balance, no money moved</dd></div>
+    {% elif v.kind == "transfer" %}
+    <div><dt>Type</dt><dd>Transfer{% if v.route %} · {{ v.route }}{% endif %}</dd></div>
+    {% elif v.kind == "opening" %}
+    <div><dt>Type</dt><dd>Opening balance</dd></div>
+    {% else %}
+    <div><dt>Category</dt><dd>{% if v.category_path %}<a href="/accounts/{{ v.category_path }}">{{ v.category }}</a>{% else %}{{ v.category }}{% endif %}{% if v.category_parent %} <span class="muted">· {{ v.category_parent }}</span>{% endif %}</dd></div>
+    {% endif %}
+    {% if v.counter_path %}<div><dt>Account</dt><dd><a href="/accounts/{{ v.counter_path }}">{{ v.counter }}</a></dd></div>{% endif %}
+    {% if v.native_text %}<div><dt>Amount</dt><dd>{{ v.native_text }}</dd></div>{% endif %}
+    {% if t.tags.memo %}<div><dt>{{ vocab(t.tags.connector).memo }}</dt><dd>{{ t.tags.memo }}</dd></div>{% endif %}
+    {% if v.kind == "uncategorized" %}<div><dt>Status</dt><dd><span class="badge badge-warn">Uncategorized</span> <span class="muted">Ask the agent to file it.</span></dd></div>{% endif %}
+  </dl>
+
+  <details class="disclosure" open>
+    <summary>{{ icon("chevron", "i disc-chev") }}In the books</summary>
+    <div class="disc-body">
+      <ul class="postings">
+        {% for p in postings %}
+        <li class="posting">
+          <span class="posting-main"><a href="/accounts/{{ p.path }}" class="posting-name">{{ p.name }}</a><code class="path">{{ p.path }}</code></span>
+          <span class="posting-amt{% if p.usd < 0 %} tone-neg{% elif p.usd > 0 %} tone-pos{% endif %}">{{ p.text }}{% if p.assertion %} {{ p.assertion }}{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <dl class="kv kv-tech">
+        <div><dt>Journal entry</dt><dd>#{{ t.index }}{% if t.status %} · status <code>{{ t.status }}</code>{% endif %}</dd></div>
+        {% if v.ext_id %}<div><dt>Feed id</dt><dd><code>{{ v.ext_id }}</code></dd></div>{% endif %}
+        {% if v.connector %}<div><dt>Connector</dt><dd><a href="/connectors">{{ v.connector }}</a></dd></div>{% endif %}
+        {% for k, val in tags.items() %}<div><dt>{{ k }}</dt><dd>{{ val }}</dd></div>{% endfor %}
+        {% if provenance %}
+        <div><dt>Written to</dt><dd><code>{{ provenance.file }}</code> · {{ provenance.imported_at | dt }}</dd></div>
+        {% if provenance.run %}<div><dt>Sync run</dt><dd><a href="/sync">#{{ provenance.run.id }}</a>{% if provenance.run.git_sha %} · commit <code>{{ provenance.run.git_sha | shortsha }}</code>{% endif %}</dd></div>{% endif %}
+        {% endif %}
+      </dl>
+    </div>
+  </details>
+</article>
+{% endblock %}

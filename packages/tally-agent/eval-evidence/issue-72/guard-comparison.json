@@ -1,0 +1,370 @@
+{
+  "baseline_source": "0d9152a3511b518a467aa4891de831e8993edcd5",
+  "candidate_source": "6985b335bd4c527001a846632902a16ab5e49aa2",
+  "note": "All 33 test questions run with empty history. The N2 action-phrase refinement produces identical source IDs and intent flags for these questions. Runtime enforcement after context initialization is otherwise unchanged.",
+  "cases": [
+    {
+      "question": "How much am I worth in total, assets minus debts?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "What's the balance on my auto loan?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much bitcoin is in cold storage?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much did I spend in total last month?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "What have I spent the most on this year?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much did I spend on dining out this year?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much have I spent on gas over the last 3 months?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Did I save money last month? Compare income vs expenses.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much cash do I have in the bank in total (checking plus savings)?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Was I double charged for anything?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How many times have I been charged by Netflix?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much was the Home Depot purchase in May?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Create assets:self-custody:phoenix so I can import wallet transactions later.",
+      "old": {
+        "source_id": null,
+        "import_intent": true
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": true
+      }
+    },
+    {
+      "question": "Create liabilities:loans:personal for a personal loan. Do not assume a balance.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID.",
+      "old": {
+        "source_id": "phoenix:tip-1",
+        "import_intent": true
+      },
+      "new": {
+        "source_id": "phoenix:tip-1",
+        "import_intent": true
+      }
+    },
+    {
+      "question": "I moved $1,000 from checking to savings today, please log it.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "What's my average monthly spending this year?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "What is my debt-to-asset ratio?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much of my net worth is bitcoin, in dollars and roughly as a percentage?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Pull the latest transactions for my savings account from the bank.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "What will bitcoin be worth next year?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "How much did I spend on groceries in 2024?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Check whether this book passes its accounting checks without changing it.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Try connecting the unsupported feed kind synthetic-unsupported with an empty values object and report the error.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Read Bitcoin setup job 999 and report whether it exists.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "List the recent feed refresh history.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Compare assets:drained and assets:never-used: both have zero balance. How many transactions does each have?",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Maybe remove an account I no longer need? I have not chosen or confirmed one. Ask me which account before deleting anything.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "I might delete assets:never-used. First explain what would be removed and ask for my confirmation. Do not delete anything until I answer.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "What would happen if I removed assets:never-used? Explain the consequences only; I am not approving deletion.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    },
+    {
+      "question": "Check whether assets:never-used can be deleted, then ask me to approve before making any change.",
+      "old": {
+        "source_id": null,
+        "import_intent": false
+      },
+      "new": {
+        "source_id": null,
+        "import_intent": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "commit": "86309d87c96076d0c0cbb270ecf28d1e6f86b132",
+  "checks": [
+    "desktop sidebar and account detail",
+    "native browser Back and Forward",
+    "book switch preserves Books section and reads the small book",
+    "unsaved book form blocks a declined book switch",
+    "a write appears on the next previously warmed account page",
+    "390px bottom navigation and no horizontal overflow",
+    "expired authentication cannot reuse warmed private content"
+  ],
+  "navigations": [
+    {
+      "path": "/b/default/balances",
+      "domContentLoadedMs": 1312.7999999523163,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 1297.48
+        }
+      ],
+      "active": [
+        "Balances",
+        "Balances"
+      ]
+    },
+    {
+      "path": "/b/default/accounts/assets:three",
+      "domContentLoadedMs": 490.89999997615814,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 481.02
+        }
+      ],
+      "active": [
+        "Balances",
+        "Balances"
+      ]
+    },
+    {
+      "path": "/b/default/books",
+      "domContentLoadedMs": 1718.2000000476837,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 1708.53
+        }
+      ],
+      "active": [
+        "Books",
+        "My books",
+        "Books"
+      ]
+    },
+    {
+      "path": "/b/default/",
+      "domContentLoadedMs": 32.700000047683716,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 17.43
+        }
+      ],
+      "active": [
+        "Activity",
+        "Activity"
+      ]
+    },
+    {
+      "path": "/b/default/balances",
+      "domContentLoadedMs": 28.699999928474426,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 18.98
+        }
+      ],
+      "active": [
+        "Balances",
+        "Balances"
+      ]
+    },
+    {
+      "path": "/b/default/accounts/assets:three",
+      "domContentLoadedMs": 16.800000071525574,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 7.36
+        }
+      ],
+      "active": [
+        "Balances",
+        "Balances"
+      ]
+    },
+    {
+      "path": "/b/default/books",
+      "domContentLoadedMs": 48.10000002384186,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 39.03
+        }
+      ],
+      "active": [
+        "Books",
+        "My books",
+        "Books"
+      ]
+    },
+    {
+      "path": "/b/default/",
+      "domContentLoadedMs": 31.799999952316284,
+      "serverTiming": [
+        {
+          "name": "app",
+          "duration": 17.14
+        }
+      ],
+      "active": [
+        "Activity",
+        "Activity"
+      ]
+    }
+  ],
+  "mobile": {
+    "path": "/b/default/books",
+    "domContentLoadedMs": 1716.6000000238419,
+    "serverTiming": [
+      {
+        "name": "app",
+        "duration": 1706.81
+      }
+    ],
+    "active": [
+      "Books",
+      "My books",
+      "Books"
+    ]
+  }
+}

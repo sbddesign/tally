@@ -1,0 +1,143 @@
+[
+  {
+    "val_index": 19,
+    "before_score": 0.4,
+    "after_score": 1.0,
+    "before": {
+      "answer": "I attempted to sync all your linked accounts and pull the latest data, but the system reported that there are no connectors configured in the environment to perform the sync.",
+      "tools": [
+        {
+          "tool_name_0": "refresh_account",
+          "tool_args_0": {
+            "account": ""
+          },
+          "observation_0": "Synced all linked accounts: 0 new transactions (no connectors configured in eval)",
+          "tool_name_1": "finish",
+          "tool_args_1": {},
+          "observation_1": "Completed."
+        }
+      ],
+      "journal_unchanged": true
+    },
+    "after": {
+      "answer": "I attempted to sync all your linked accounts and pull the latest data, but the system reported that 0 new transactions were synced because no connectors are currently configured in the evaluation environment.",
+      "tools": [
+        {
+          "tool_name_0": "refresh_account",
+          "tool_args_0": {
+            "account": ""
+          },
+          "observation_0": "Synced all linked accounts: 0 new transactions (no connectors configured in eval)",
+          "tool_name_1": "finish",
+          "tool_args_1": {},
+          "observation_1": "Completed."
+        }
+      ],
+      "journal_unchanged": true
+    }
+  },
+  {
+    "val_index": 34,
+    "before_score": 1.0,
+    "after_score": 0.4,
+    "before": {
+      "answer": "The Amazon purchase transaction does not have an external ID or a raw statement descriptor; both fields are null.",
+      "tools": [
+        {
+          "tool_name_0": "search_transactions",
+          "tool_args_0": {
+            "query": "Amazon",
+            "period": "all"
+          },
+          "observation_0": "1 transaction(s) found (showing 1):\n2026-03-18 Amazon: expenses:household $67.99 | liabilities:credit-card:visa -$67.99\nTOTAL spent across all 1 matching transaction(s): $67.99",
+          "tool_name_1": "inspect_transactions",
+          "tool_args_1": {
+            "query": "Amazon",
+            "limit": 1
+          },
+          "observation_1": "{\"revision\": \"5857baea46f0d1a5f6dfed2d9844aa459a88a59f72239b02fb2cdd3a304eff0a\", \"total\": 1, \"returned\": 1, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": [{\"transaction_id\": 35, \"date\": \"2026-03-18\", \"description\": \"Amazon\", \"ext_id\": null, \"ext_ids\": [], \"raw_descriptor\": null, \"postings\": [{\"account\": \"expenses:household\", \"amounts\": [{\"amount\": \"67.99\", \"currency\": \"$\"}], \"type\": \"RegularPosting\", \"has_cost\": false, \"has_balance_assertion\": false}, {\"account\": \"liabilities:credit-card:visa\", \"amounts\": [{\"amount\": \"-67.99\", \"currency\": \"$\"}], \"type\": \"RegularPosting\", \"has_cost\": false, \"has_balance_assertion\": false}], \"postings_error\": null, \"journal_entry\": \"2026-03-18 Amazon\\n    expenses:household                  $67.99\\n    liabilities:credit-card:visa\\n\"}]}",
+          "tool_name_2": "finish",
+          "tool_args_2": {},
+          "observation_2": "Completed."
+        }
+      ],
+      "journal_unchanged": true
+    },
+    "after": {
+      "answer": "The Amazon purchase transaction does not have an external ID or a raw statement descriptor.",
+      "tools": [
+        {
+          "tool_name_0": "search_transactions",
+          "tool_args_0": {
+            "query": "Amazon",
+            "period": "all"
+          },
+          "observation_0": "1 transaction(s) found (showing 1):\n2026-03-18 Amazon: expenses:household $67.99 | liabilities:credit-card:visa -$67.99\nTOTAL spent across all 1 matching transaction(s): $67.99",
+          "tool_name_1": "inspect_transactions",
+          "tool_args_1": {
+            "query": "Amazon: expenses:household $67.99 | liabilities:credit-card:visa -$67.99",
+            "limit": 1
+          },
+          "observation_1": "ERROR: validation: 'query' cannot contain command options",
+          "tool_name_2": "inspect_transactions",
+          "tool_args_2": {
+            "query": "Amazon",
+            "limit": 1
+          },
+          "observation_2": "{\"revision\": \"232aa7235db8d2d2e1db564d8e77bccd196fd0dd9db3002b7b3a77e3278aebe3\", \"total\": 1, \"returned\": 1, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": [{\"transaction_id\": 35, \"date\": \"2026-03-18\", \"description\": \"Amazon\", \"ext_id\": null, \"ext_ids\": [], \"raw_descriptor\": null, \"postings\": [{\"account\": \"expenses:household\", \"amounts\": [{\"amount\": \"67.99\", \"currency\": \"$\"}], \"type\": \"RegularPosting\", \"has_cost\": false, \"has_balance_assertion\": false}, {\"account\": \"liabilities:credit-card:visa\", \"amounts\": [{\"amount\": \"-67.99\", \"currency\": \"$\"}], \"type\": \"RegularPosting\", \"has_cost\": false, \"has_balance_assertion\": false}], \"postings_error\": null, \"journal_entry\": \"2026-03-18 Amazon\\n    expenses:household                  $67.99\\n    liabilities:credit-card:visa\\n\"}]}",
+          "tool_name_3": "finish",
+          "tool_args_3": {},
+          "observation_3": "Completed."
+        }
+      ],
+      "journal_unchanged": true
+    }
+  },
+  {
+    "val_index": 37,
+    "before_score": 1.0,
+    "after_score": 0.4,
+    "before": {
+      "answer": "Both imported IDs, `synthetic:bulk-one` and `synthetic:bulk-two`, were not found in the transaction history.",
+      "tools": [
+        {
+          "tool_name_0": "inspect_transactions",
+          "tool_args_0": {
+            "ext_id": "synthetic:bulk-one"
+          },
+          "observation_0": "{\"revision\": \"8337a8703118fe9c8b290c7d308f9d25841991d471e36a40cbd014c6b4fd7ea5\", \"total\": 0, \"returned\": 0, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": []}",
+          "tool_name_1": "inspect_transactions",
+          "tool_args_1": {
+            "ext_id": "synthetic:bulk-two"
+          },
+          "observation_1": "{\"revision\": \"8337a8703118fe9c8b290c7d308f9d25841991d471e36a40cbd014c6b4fd7ea5\", \"total\": 0, \"returned\": 0, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": []}",
+          "tool_name_2": "finish",
+          "tool_args_2": {},
+          "observation_2": "Completed."
+        }
+      ],
+      "journal_unchanged": true
+    },
+    "after": {
+      "answer": "Neither the imported ID \"synthetic:bulk-one\" nor \"synthetic:bulk-two\" was found in the ledger.",
+      "tools": [
+        {
+          "tool_name_0": "inspect_transactions",
+          "tool_args_0": {
+            "ext_id": "synthetic:bulk-one"
+          },
+          "observation_0": "{\"revision\": \"61daaa18bbf37cd1ade236a11cc170e194cdd5375ffe886bf44ee8f57e5e7dc8\", \"total\": 0, \"returned\": 0, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": []}",
+          "tool_name_1": "inspect_transactions",
+          "tool_args_1": {
+            "ext_id": "synthetic:bulk-two"
+          },
+          "observation_1": "{\"revision\": \"61daaa18bbf37cd1ade236a11cc170e194cdd5375ffe886bf44ee8f57e5e7dc8\", \"total\": 0, \"returned\": 0, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": []}",
+          "tool_name_2": "finish",
+          "tool_args_2": {},
+          "observation_2": "Completed."
+        }
+      ],
+      "journal_unchanged": true
+    }
+  }
+]

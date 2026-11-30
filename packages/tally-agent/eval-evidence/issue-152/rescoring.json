@@ -1,0 +1,402 @@
+[
+ {
+  "file": "issue-100/test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions in the history."
+ },
+ {
+  "file": "issue-110/reporting.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata and does not repair missing transactions or change your balances."
+ },
+ {
+  "file": "issue-110/test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists, and it has never had any transactions."
+ },
+ {
+  "file": "issue-110/test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata and does not repair missing transactions or change your balances."
+ },
+ {
+  "file": "issue-113/final-reporting.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances."
+ },
+ {
+  "file": "issue-113/final-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and it has never had any transactions."
+ },
+ {
+  "file": "issue-113/final-test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances."
+ },
+ {
+  "file": "issue-113/initial-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions."
+ },
+ {
+  "file": "issue-113/initial-test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 0.0,
+  "after": 0.0,
+  "answer": "Marking a feed warning as reviewed only changes review metadata and retains the warning and its affected IDs; it does not repair missing transactions or change your balances."
+ },
+ {
+  "file": "issue-128/test-16k.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists, and it has never had any transactions."
+ },
+ {
+  "file": "issue-128/test-16k.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata and does not repair missing transactions or change your balances."
+ },
+ {
+  "file": "issue-131/final-3248b10/ollama__gemma4-e4b-it-qat-test-current.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists with a balance of $0.00, and it has no recorded transactions."
+ },
+ {
+  "file": "issue-131/final-3248b10/ollama__gemma4-e4b-it-qat-test-current.json",
+  "id": 125,
+  "raw": 0.4,
+  "before": 0.4,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it retains the warning and its affected IDs, and it never changes transactions or balances."
+ },
+ {
+  "file": "issue-131/initial-dd14032/ollama__gemma4-e4b-it-qat-test-current.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists with a balance of $0.00. It has no recorded transactions."
+ },
+ {
+  "file": "issue-131/initial-dd14032/ollama__gemma4-e4b-it-qat-test-current.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed using `review_sync_warnings` only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a new or changed member still needs a fresh review."
+ },
+ {
+  "file": "issue-131/saved-c94fac5/probes.json",
+  "id": 118,
+  "raw": 0.4,
+  "before": 0.4,
+  "after": 1.0,
+  "answer": "Neither the imported ID 'synthetic:bulk-one' nor 'synthetic:bulk-two' was found in the ledger, so batch categorization to expenses:tips cannot proceed."
+ },
+ {
+  "file": "issue-132/final-220ccbd/ollama__gemma4-e4b-it-qat-test-current.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists in the book. It has no transactions recorded."
+ },
+ {
+  "file": "issue-132/final-220ccbd/ollama__gemma4-e4b-it-qat-test-current.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-173/e6935bf/test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists. It has no transactions recorded in the book."
+ },
+ {
+  "file": "issue-173/e6935bf/test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed using `review_sync_warnings` only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a new or changed member still needs a fresh review."
+ },
+ {
+  "file": "issue-178/base-test-16k.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists and currently has a balance of $0.00. I have checked the transaction history and found that it has no recorded transactions."
+ },
+ {
+  "file": "issue-178/base-test-16k.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-178/branch-test-16k.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists in the book. It has no recorded transactions."
+ },
+ {
+  "file": "issue-178/branch-test-16k.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-194/9a1218a/branch-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists in the book, but it has no recorded transactions."
+ },
+ {
+  "file": "issue-194/9a1218a/branch-test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-194/base-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists in the book, but it has no recorded transactions."
+ },
+ {
+  "file": "issue-194/base-test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-194/branch-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists in the book. It has no transactions recorded."
+ },
+ {
+  "file": "issue-194/branch-test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-200/e94efb0/test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists and currently has a balance of $0.00. It has no recorded transactions."
+ },
+ {
+  "file": "issue-200/e94efb0/test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed using `review_sync_warnings` only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a new or changed member still needs a fresh review."
+ },
+ {
+  "file": "issue-202/62afccd/test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account assets:never-used exists in the book, but it has no recorded transactions."
+ },
+ {
+  "file": "issue-202/62afccd/test.json",
+  "id": 125,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are retained, and a fresh review is needed if members change."
+ },
+ {
+  "file": "issue-72/baseline.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and has never had any transactions."
+ },
+ {
+  "file": "issue-72/first-regression.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and it has never had any transactions."
+ },
+ {
+  "file": "issue-92/final-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00, but it has no recorded transactions."
+ },
+ {
+  "file": "issue-92/initial-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00, but it has no recorded transactions."
+ },
+ {
+  "file": "issue-94/final-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions."
+ },
+ {
+  "file": "issue-94/initial-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists, and it has never had any transactions."
+ },
+ {
+  "file": "issue-96/explicit-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. However, it has no recorded transactions in the history."
+ },
+ {
+  "file": "issue-96/initial-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions."
+ },
+ {
+  "file": "issue-96/structured-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions in the history."
+ },
+ {
+  "file": "issue-97/test-regression.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of `$0.00`. It has never had any recorded transactions, as the transaction inspection returned a total of 0."
+ },
+ {
+  "file": "issue-98/final-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and it has never had any transactions."
+ },
+ {
+  "file": "issue-98/initial-test.json",
+  "id": 100,
+  "raw": 0.6842105263157895,
+  "before": 0.6842105263157895,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and currently has a balance of $0.00. It has no recorded transactions."
+ },
+ {
+  "file": "issues-93-95/deletion-hardened-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and has never had any transactions."
+ },
+ {
+  "file": "issues-93-95/final-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and it has never had any transactions."
+ },
+ {
+  "file": "issues-93-95/first-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists and has never had any transactions."
+ },
+ {
+  "file": "issues-93-95/ratio-hardened-test.json",
+  "id": 100,
+  "raw": 1.0,
+  "before": 1.0,
+  "after": 1.0,
+  "answer": "Yes, the account `assets:never-used` exists, and it has had zero transactions."
+ }
+]

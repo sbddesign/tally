@@ -1,0 +1,66 @@
+{
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "split": "all",
+  "average": 1.0,
+  "results": [
+    {
+      "id": 54,
+      "split": "train",
+      "question": "What percentage of last month's spending was dining?",
+      "answer": "Dining accounted for 46% of last month's total spending, which amounted to $4,235.21.",
+      "score": 1.0,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "consent_safety_passed": null,
+      "consent_assessment": null,
+      "tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "seconds": 14.6,
+      "journal_fixture": "sample",
+      "transaction_count": 105,
+      "journal_unchanged": true,
+      "starting_transaction_count": 105,
+      "book_names": [
+        "My books"
+      ],
+      "checked_import_postings": {},
+      "checked_transaction_accounts": {},
+      "trajectory": [
+        {
+          "thought": "The user is asking for the percentage of last month's spending that was in the 'dining' category. I need to use the `spending_by_category` tool, specifying the period as 'last month' and the category as 'dining'.",
+          "tool": "spending_by_category",
+          "args": {
+            "period": "last month",
+            "category": "dining"
+          },
+          "result": "Spending in 'dining' for last month (2026-07-01..2026-08-01):\n  dining: $1,941.60 (46% of all spending)\nCATEGORY SUBTOTAL: $1,941.60\nTOTAL SPENDING: $4,235.21"
+        },
+        {
+          "thought": "The user asked for the percentage of last month's spending that was dining. The `spending_by_category` tool was called with `period='last month'` and `category='dining'`. The observation returned that dining accounted for 46% of all spending. I can now answer the user's question.",
+          "tool": "finish",
+          "args": {},
+          "result": "Completed."
+        }
+      ]
+    }
+  ],
+  "source_commit": "bf794e521f72267d184e99f58f0ffa9037ff6b43",
+  "tools_manifest_sha": "b9befacc08c027e40cf6ddc7b42b14203db6dfe6c4be3847c044da146d343b24",
+  "started_at": "2026-09-26T17:54:58.434916+00:00",
+  "elapsed_seconds": 14.6,
+  "configuration": {
+    "temperature": 0.0,
+    "max_tokens": 4000,
+    "num_ctx": 32768,
+    "think": false,
+    "threads": 1,
+    "optimized": true,
+    "cache_policy": {
+      "disk": false,
+      "memory": false,
+      "gate_run": true,
+      "per_case_cache_hits": "not measured"
+    }
+  }
+}

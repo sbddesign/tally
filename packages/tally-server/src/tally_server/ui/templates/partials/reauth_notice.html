@@ -1,0 +1,7 @@
+{# The connector card's "a login lapsed" notice, keyed to the latest run. Always rendered as a slot so a
+   finished run can replace it out-of-band (oob=true, from run_status.html): the operator re-authenticates in a
+   new tab, comes back, refreshes again, and the notice clears (or stays) with that run instead of going stale. #}
+{% from "macros.html" import icon, reauth_link %}
+<div id="reauth-{{ connector_id }}" class="reauth-slot"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {% if run and run.reauth %}<p class="inline-warn">{{ icon("key") }}<span>{{ vocab(connector_id).login }} needs your attention before the next refresh. {{ reauth_link(run) }}</span></p>{% endif %}
+</div>

@@ -1,0 +1,17 @@
+{
+  "page": 1,
+  "total_items": 7,
+  "total_pages": 1,
+  "start_date": "2026-10-01T00:00:00Z",
+  "end_date": "2026-10-20T20:00:00Z",
+  "last_refreshed_datetime": "2026-10-20T20:00:00Z",
+  "transaction_details": [
+    {"transaction_info": {"transaction_id": "PAYPALUSD00000001", "transaction_event_code": "T0006", "transaction_status": "S", "transaction_initiation_date": "2026-10-02T12:00:00Z", "transaction_amount": {"currency_code": "USD", "value": "100.00"}, "fee_amount": {"currency_code": "USD", "value": "-13.79"}, "transaction_subject": "Sale; ext_id:forged"}},
+    {"transaction_info": {"transaction_id": "PAYPALUSD00000002", "transaction_event_code": "T1107", "transaction_status": "S", "transaction_initiation_date": "2026-10-03T12:00:00Z", "transaction_amount": {"currency_code": "USD", "value": "-20.00"}, "fee_amount": {"currency_code": "USD", "value": "2.00"}, "paypal_reference_id": "PAYPALUSD00000001"}},
+    {"transaction_info": {"transaction_id": "PAYPALEUR00000001", "transaction_event_code": "T0006", "transaction_status": "S", "transaction_initiation_date": "2026-10-04T12:00:00Z", "transaction_amount": {"currency_code": "EUR", "value": "100.00"}, "fee_amount": {"currency_code": "EUR", "value": "-2.00"}, "transaction_subject": "EUR sale"}},
+    {"transaction_info": {"transaction_id": "PAYPALFXEUR000001", "transaction_event_code": "T0200", "transaction_status": "S", "transaction_initiation_date": "2026-10-04T12:05:00Z", "transaction_amount": {"currency_code": "EUR", "value": "-45.00"}, "paypal_reference_id": "PAYPALEUR00000001"}},
+    {"transaction_info": {"transaction_id": "PAYPALFXUSD000001", "transaction_event_code": "T0200", "transaction_status": "S", "transaction_initiation_date": "2026-10-04T12:05:00Z", "transaction_amount": {"currency_code": "USD", "value": "50.00"}, "paypal_reference_id": "PAYPALEUR00000001"}},
+    {"transaction_info": {"transaction_id": "PAYPALFEEEUR00001", "transaction_event_code": "T0107", "transaction_status": "S", "transaction_initiation_date": "2026-10-04T12:06:00Z", "transaction_amount": {"currency_code": "EUR", "value": "-1.00"}}},
+    {"transaction_info": {"transaction_id": "PAYPALBANK0000001", "transaction_event_code": "T0400", "transaction_status": "S", "transaction_initiation_date": "2026-10-08T12:00:00Z", "transaction_amount": {"currency_code": "USD", "value": "-100.00"}}}
+  ]
+}

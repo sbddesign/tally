@@ -1,0 +1,49 @@
+{# The in/out/net strip and the activity feed for one period. Root carries id="period-view" so period changes swap it wholesale. #}
+{% from "macros.html" import txn_row, empty, icon %}
+<div id="period-view" class="period-view">
+  <section class="strip" aria-label="Summary for {{ period_title }}">
+    <div class="strip-head">
+      <h2 class="strip-title">{{ period_title }}</h2>
+      {% if period_note %}<span class="strip-note">{{ period_note }}</span>{% endif %}
+    </div>
+    <dl class="strip-figures">
+      <div class="fig"><dt>In</dt><dd class="tone-pos">{{ income | usd }}</dd></div>
+      <div class="fig"><dt>Out</dt><dd>{{ (0 - spend) | usd if spend else (0 | usd) }}</dd></div>
+      <div class="fig fig-net"><dt>Net</dt><dd class="{{ 'tone-pos' if net > 0 else ('tone-neg' if net < 0 else '') }}">{{ net | usd(signed=True) }}</dd></div>
+    </dl>
+    <a class="strip-link" href="/categories?period={{ period | urlencode }}">By category<svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+  </section>
+
+  {% if attention %}
+  <section class="attention" aria-labelledby="attention-title">
+    <h2 class="section-title" id="attention-title">Needs attention</h2>
+    <ul class="attn-list">
+      {% for a in attention %}
+      <li>
+        <a class="attn attn-{{ a.tone }}" href="{{ a.href }}">
+          {{ icon(a.icon, "i attn-icon") }}
+          <span class="attn-main"><span class="attn-title">{{ a.title }}</span><span class="attn-detail">{{ a.detail }}</span></span>
+          {{ icon("chevron", "i attn-chev") }}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="feed" aria-label="Transactions for {{ period_title }}">
+    {% if days %}
+      {% for label, items in days %}
+      <div class="day">
+        <h3 class="day-head">{{ label }}</h3>
+        <ul class="rows">
+          {% for v in items %}{{ txn_row(v) }}{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+      {% if total > shown %}<p class="feed-note">Showing the newest {{ shown }} of {{ total | plural("transaction") }}. Open an account for the full list.</p>{% endif %}
+    {% else %}
+      {{ empty("No transactions in " ~ period_title ~ ".", "Nothing was recorded in this period. Try a wider one, or refresh a feed.") }}
+    {% endif %}
+  </section>
+</div>

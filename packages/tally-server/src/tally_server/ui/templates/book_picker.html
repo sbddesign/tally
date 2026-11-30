@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Choose a book{% endblock %}
+{% block content %}
+<div class="page book-picker">
+  <h1 class="page-title">Choose a book</h1>
+  <p class="lede">Each book has its own accounts, balances, and activity.</p>
+  <ul class="book-grid" data-count="{{ available_books[:3] | length }}" aria-label="Books">
+    {% for book in available_books[:3] %}
+    <li><a class="book-card" href="/b/{{ book.id }}/">
+      {{ icon("books", "i book-card-icon") }}
+      <span class="book-card-name">{{ book.name }}</span>
+      <span class="book-card-open">Open book{{ icon("chevron") }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+  {% if available_books | length > 3 %}
+  <section class="book-overflow" aria-labelledby="more-books">
+    <h2 class="section-title" id="more-books">More books</h2>
+    <table class="book-table">
+      <thead><tr><th scope="col">Book</th></tr></thead>
+      <tbody>{% for book in available_books[3:] %}
+        <tr><td><a href="/b/{{ book.id }}/"><span>{{ book.name }}</span>{{ icon("chevron") }}</a></td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

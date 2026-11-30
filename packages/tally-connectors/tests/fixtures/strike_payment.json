@@ -1,0 +1,12 @@
+{
+  "paymentId": "pay-1",
+  "state": "COMPLETED",
+  "completed": "2026-08-15T00:01:00+00:00",
+  "amount": { "amount": "0.00050000", "currency": "BTC" },
+  "totalFee": { "amount": "0.00000120", "currency": "BTC" },
+  "totalAmount": { "amount": "0.00050120", "currency": "BTC" },
+  "lightning": {
+    "networkFee": { "amount": "0.00000120", "currency": "BTC" },
+    "preImage": "ab12..."
+  }
+}

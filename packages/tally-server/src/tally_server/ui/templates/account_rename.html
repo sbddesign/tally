@@ -1,0 +1,22 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% block title %}Rename account{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/accounts/{{ name }}">Back to account</a></nav>
+  <header class="page-head"><h1 class="page-title">Rename account</h1></header>
+  <p class="lede">Change this account’s path and any accounts inside it. Its transactions, balance checks and feed links will follow the new path.</p>
+  <p class="muted">Current path: <code class="path">{{ name }}</code></p>
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <form class="map-form form-page" method="post" action="/accounts/{{ name }}/rename">
+    <div class="field field-wide">
+      <label for="rename-path">New account path</label>
+      <input id="rename-path" class="input" name="ledger_account" value="{{ new_name }}" required autocomplete="off" spellcheck="false" aria-describedby="rename-hint">
+      <span class="hint" id="rename-hint">Keep the first part, such as assets or liabilities. Separate the remaining parts with colons. The last part supplies the name shown on Balances.</span>
+    </div>
+    <div class="field-row actions">
+      <button class="btn btn-primary" type="submit">Rename account</button>
+      <a class="btn btn-quiet" href="/accounts/{{ name }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

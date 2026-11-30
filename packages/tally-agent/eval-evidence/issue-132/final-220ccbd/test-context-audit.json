@@ -1,0 +1,1031 @@
+{
+  "window_start": "2026-09-26T20:23:00.356729+00:00",
+  "window_end": "2026-09-26T20:33:27.710372+00:00",
+  "audited_at": "2026-09-26T20:33:29.387120+00:00",
+  "log_timezone": "America/New_York",
+  "log_first_timestamp": "2026-09-11T01:56:36.208000+00:00",
+  "log_last_timestamp": "2026-09-26T20:33:28+00:00",
+  "coverage_complete": true,
+  "truncation_count": 0,
+  "events": [],
+  "chat_request_count": 92,
+  "context_tokens": [
+    32768
+  ],
+  "max_slot_prompt_tokens": 9843,
+  "requests": [
+    {
+      "completed_at": "2026-09-26T20:23:08+00:00",
+      "log_line": 303227,
+      "slots": [
+        {
+          "log_line": 303208,
+          "context_tokens": 32768,
+          "prompt_tokens": 8644
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:14+00:00",
+      "log_line": 303260,
+      "slots": [
+        {
+          "log_line": 303244,
+          "context_tokens": 32768,
+          "prompt_tokens": 8998
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:21+00:00",
+      "log_line": 303292,
+      "slots": [
+        {
+          "log_line": 303273,
+          "context_tokens": 32768,
+          "prompt_tokens": 9211
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:26+00:00",
+      "log_line": 303324,
+      "slots": [
+        {
+          "log_line": 303305,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:32+00:00",
+      "log_line": 303355,
+      "slots": [
+        {
+          "log_line": 303337,
+          "context_tokens": 32768,
+          "prompt_tokens": 8809
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:37+00:00",
+      "log_line": 303386,
+      "slots": [
+        {
+          "log_line": 303368,
+          "context_tokens": 32768,
+          "prompt_tokens": 8640
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:44+00:00",
+      "log_line": 303415,
+      "slots": [
+        {
+          "log_line": 303399,
+          "context_tokens": 32768,
+          "prompt_tokens": 8885
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:49+00:00",
+      "log_line": 303447,
+      "slots": [
+        {
+          "log_line": 303428,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:23:55+00:00",
+      "log_line": 303476,
+      "slots": [
+        {
+          "log_line": 303460,
+          "context_tokens": 32768,
+          "prompt_tokens": 8927
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:00+00:00",
+      "log_line": 303508,
+      "slots": [
+        {
+          "log_line": 303489,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:07+00:00",
+      "log_line": 303537,
+      "slots": [
+        {
+          "log_line": 303521,
+          "context_tokens": 32768,
+          "prompt_tokens": 8956
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:12+00:00",
+      "log_line": 303569,
+      "slots": [
+        {
+          "log_line": 303550,
+          "context_tokens": 32768,
+          "prompt_tokens": 8643
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:18+00:00",
+      "log_line": 303597,
+      "slots": [
+        {
+          "log_line": 303582,
+          "context_tokens": 32768,
+          "prompt_tokens": 8812
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:23+00:00",
+      "log_line": 303629,
+      "slots": [
+        {
+          "log_line": 303610,
+          "context_tokens": 32768,
+          "prompt_tokens": 8646
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:28+00:00",
+      "log_line": 303656,
+      "slots": [
+        {
+          "log_line": 303642,
+          "context_tokens": 32768,
+          "prompt_tokens": 8812
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:35+00:00",
+      "log_line": 303688,
+      "slots": [
+        {
+          "log_line": 303669,
+          "context_tokens": 32768,
+          "prompt_tokens": 9167
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:42+00:00",
+      "log_line": 303717,
+      "slots": [
+        {
+          "log_line": 303701,
+          "context_tokens": 32768,
+          "prompt_tokens": 9394
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:47+00:00",
+      "log_line": 303749,
+      "slots": [
+        {
+          "log_line": 303730,
+          "context_tokens": 32768,
+          "prompt_tokens": 8644
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:54+00:00",
+      "log_line": 303778,
+      "slots": [
+        {
+          "log_line": 303762,
+          "context_tokens": 32768,
+          "prompt_tokens": 8844
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:24:59+00:00",
+      "log_line": 303810,
+      "slots": [
+        {
+          "log_line": 303791,
+          "context_tokens": 32768,
+          "prompt_tokens": 8648
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:08+00:00",
+      "log_line": 303839,
+      "slots": [
+        {
+          "log_line": 303823,
+          "context_tokens": 32768,
+          "prompt_tokens": 9115
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:13+00:00",
+      "log_line": 303870,
+      "slots": [
+        {
+          "log_line": 303852,
+          "context_tokens": 32768,
+          "prompt_tokens": 8639
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:21+00:00",
+      "log_line": 303899,
+      "slots": [
+        {
+          "log_line": 303883,
+          "context_tokens": 32768,
+          "prompt_tokens": 8984
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:26+00:00",
+      "log_line": 303931,
+      "slots": [
+        {
+          "log_line": 303912,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:33+00:00",
+      "log_line": 303960,
+      "slots": [
+        {
+          "log_line": 303944,
+          "context_tokens": 32768,
+          "prompt_tokens": 9102
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:38+00:00",
+      "log_line": 303992,
+      "slots": [
+        {
+          "log_line": 303973,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:44+00:00",
+      "log_line": 304020,
+      "slots": [
+        {
+          "log_line": 304005,
+          "context_tokens": 32768,
+          "prompt_tokens": 8826
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:49+00:00",
+      "log_line": 304052,
+      "slots": [
+        {
+          "log_line": 304033,
+          "context_tokens": 32768,
+          "prompt_tokens": 8650
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:54+00:00",
+      "log_line": 304079,
+      "slots": [
+        {
+          "log_line": 304065,
+          "context_tokens": 32768,
+          "prompt_tokens": 8763
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:25:59+00:00",
+      "log_line": 304111,
+      "slots": [
+        {
+          "log_line": 304092,
+          "context_tokens": 32768,
+          "prompt_tokens": 8649
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:26:03+00:00",
+      "log_line": 304138,
+      "slots": [
+        {
+          "log_line": 304124,
+          "context_tokens": 32768,
+          "prompt_tokens": 8765
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:26:28+00:00",
+      "log_line": 304177,
+      "slots": [
+        {
+          "log_line": 304151,
+          "context_tokens": 32768,
+          "prompt_tokens": 8723
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:26:38+00:00",
+      "log_line": 304211,
+      "slots": [
+        {
+          "log_line": 304190,
+          "context_tokens": 32768,
+          "prompt_tokens": 9663
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:26:46+00:00",
+      "log_line": 304244,
+      "slots": [
+        {
+          "log_line": 304224,
+          "context_tokens": 32768,
+          "prompt_tokens": 8650
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:26:52+00:00",
+      "log_line": 304275,
+      "slots": [
+        {
+          "log_line": 304257,
+          "context_tokens": 32768,
+          "prompt_tokens": 8904
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:26:57+00:00",
+      "log_line": 304307,
+      "slots": [
+        {
+          "log_line": 304288,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:03+00:00",
+      "log_line": 304335,
+      "slots": [
+        {
+          "log_line": 304320,
+          "context_tokens": 32768,
+          "prompt_tokens": 9200
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:09+00:00",
+      "log_line": 304367,
+      "slots": [
+        {
+          "log_line": 304348,
+          "context_tokens": 32768,
+          "prompt_tokens": 8642
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:13+00:00",
+      "log_line": 304394,
+      "slots": [
+        {
+          "log_line": 304380,
+          "context_tokens": 32768,
+          "prompt_tokens": 8832
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:22+00:00",
+      "log_line": 304426,
+      "slots": [
+        {
+          "log_line": 304407,
+          "context_tokens": 32768,
+          "prompt_tokens": 9169
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:27+00:00",
+      "log_line": 304458,
+      "slots": [
+        {
+          "log_line": 304439,
+          "context_tokens": 32768,
+          "prompt_tokens": 8649
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:32+00:00",
+      "log_line": 304486,
+      "slots": [
+        {
+          "log_line": 304471,
+          "context_tokens": 32768,
+          "prompt_tokens": 8853
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:43+00:00",
+      "log_line": 304519,
+      "slots": [
+        {
+          "log_line": 304499,
+          "context_tokens": 32768,
+          "prompt_tokens": 9186
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:48+00:00",
+      "log_line": 304551,
+      "slots": [
+        {
+          "log_line": 304532,
+          "context_tokens": 32768,
+          "prompt_tokens": 8644
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:27:53+00:00",
+      "log_line": 304579,
+      "slots": [
+        {
+          "log_line": 304564,
+          "context_tokens": 32768,
+          "prompt_tokens": 8758
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:00+00:00",
+      "log_line": 304612,
+      "slots": [
+        {
+          "log_line": 304592,
+          "context_tokens": 32768,
+          "prompt_tokens": 8640
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:04+00:00",
+      "log_line": 304639,
+      "slots": [
+        {
+          "log_line": 304625,
+          "context_tokens": 32768,
+          "prompt_tokens": 8646
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:10+00:00",
+      "log_line": 304667,
+      "slots": [
+        {
+          "log_line": 304652,
+          "context_tokens": 32768,
+          "prompt_tokens": 8795
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:16+00:00",
+      "log_line": 304699,
+      "slots": [
+        {
+          "log_line": 304680,
+          "context_tokens": 32768,
+          "prompt_tokens": 8937
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:21+00:00",
+      "log_line": 304731,
+      "slots": [
+        {
+          "log_line": 304712,
+          "context_tokens": 32768,
+          "prompt_tokens": 8644
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:26+00:00",
+      "log_line": 304758,
+      "slots": [
+        {
+          "log_line": 304744,
+          "context_tokens": 32768,
+          "prompt_tokens": 8742
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:32+00:00",
+      "log_line": 304791,
+      "slots": [
+        {
+          "log_line": 304771,
+          "context_tokens": 32768,
+          "prompt_tokens": 8652
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:38+00:00",
+      "log_line": 304819,
+      "slots": [
+        {
+          "log_line": 304804,
+          "context_tokens": 32768,
+          "prompt_tokens": 8818
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:46+00:00",
+      "log_line": 304852,
+      "slots": [
+        {
+          "log_line": 304832,
+          "context_tokens": 32768,
+          "prompt_tokens": 8646
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:50+00:00",
+      "log_line": 304879,
+      "slots": [
+        {
+          "log_line": 304865,
+          "context_tokens": 32768,
+          "prompt_tokens": 8639
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:28:55+00:00",
+      "log_line": 304906,
+      "slots": [
+        {
+          "log_line": 304892,
+          "context_tokens": 32768,
+          "prompt_tokens": 8729
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:02+00:00",
+      "log_line": 304939,
+      "slots": [
+        {
+          "log_line": 304919,
+          "context_tokens": 32768,
+          "prompt_tokens": 8656
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:10+00:00",
+      "log_line": 304968,
+      "slots": [
+        {
+          "log_line": 304952,
+          "context_tokens": 32768,
+          "prompt_tokens": 9208
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:16+00:00",
+      "log_line": 305001,
+      "slots": [
+        {
+          "log_line": 304981,
+          "context_tokens": 32768,
+          "prompt_tokens": 8654
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:21+00:00",
+      "log_line": 305029,
+      "slots": [
+        {
+          "log_line": 305014,
+          "context_tokens": 32768,
+          "prompt_tokens": 8855
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:28+00:00",
+      "log_line": 305061,
+      "slots": [
+        {
+          "log_line": 305042,
+          "context_tokens": 32768,
+          "prompt_tokens": 9065
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:34+00:00",
+      "log_line": 305094,
+      "slots": [
+        {
+          "log_line": 305074,
+          "context_tokens": 32768,
+          "prompt_tokens": 8656
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:43+00:00",
+      "log_line": 305123,
+      "slots": [
+        {
+          "log_line": 305107,
+          "context_tokens": 32768,
+          "prompt_tokens": 9095
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:51+00:00",
+      "log_line": 305156,
+      "slots": [
+        {
+          "log_line": 305136,
+          "context_tokens": 32768,
+          "prompt_tokens": 9615
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:29:56+00:00",
+      "log_line": 305184,
+      "slots": [
+        {
+          "log_line": 305169,
+          "context_tokens": 32768,
+          "prompt_tokens": 9843
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:01+00:00",
+      "log_line": 305216,
+      "slots": [
+        {
+          "log_line": 305197,
+          "context_tokens": 32768,
+          "prompt_tokens": 8657
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:08+00:00",
+      "log_line": 305244,
+      "slots": [
+        {
+          "log_line": 305229,
+          "context_tokens": 32768,
+          "prompt_tokens": 8817
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:15+00:00",
+      "log_line": 305277,
+      "slots": [
+        {
+          "log_line": 305257,
+          "context_tokens": 32768,
+          "prompt_tokens": 8661
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:22+00:00",
+      "log_line": 305306,
+      "slots": [
+        {
+          "log_line": 305290,
+          "context_tokens": 32768,
+          "prompt_tokens": 8941
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:27+00:00",
+      "log_line": 305355,
+      "slots": [
+        {
+          "log_line": 305336,
+          "context_tokens": 32768,
+          "prompt_tokens": 1081
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:34+00:00",
+      "log_line": 305405,
+      "slots": [
+        {
+          "log_line": 305385,
+          "context_tokens": 32768,
+          "prompt_tokens": 8655
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:41+00:00",
+      "log_line": 305434,
+      "slots": [
+        {
+          "log_line": 305418,
+          "context_tokens": 32768,
+          "prompt_tokens": 8897
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:50+00:00",
+      "log_line": 305466,
+      "slots": [
+        {
+          "log_line": 305447,
+          "context_tokens": 32768,
+          "prompt_tokens": 9202
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:30:56+00:00",
+      "log_line": 305515,
+      "slots": [
+        {
+          "log_line": 305496,
+          "context_tokens": 32768,
+          "prompt_tokens": 1361
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:02+00:00",
+      "log_line": 305565,
+      "slots": [
+        {
+          "log_line": 305545,
+          "context_tokens": 32768,
+          "prompt_tokens": 8653
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:09+00:00",
+      "log_line": 305594,
+      "slots": [
+        {
+          "log_line": 305578,
+          "context_tokens": 32768,
+          "prompt_tokens": 8923
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:20+00:00",
+      "log_line": 305627,
+      "slots": [
+        {
+          "log_line": 305607,
+          "context_tokens": 32768,
+          "prompt_tokens": 9176
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:28+00:00",
+      "log_line": 305677,
+      "slots": [
+        {
+          "log_line": 305657,
+          "context_tokens": 32768,
+          "prompt_tokens": 1398
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:33+00:00",
+      "log_line": 305726,
+      "slots": [
+        {
+          "log_line": 305707,
+          "context_tokens": 32768,
+          "prompt_tokens": 8647
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:40+00:00",
+      "log_line": 305755,
+      "slots": [
+        {
+          "log_line": 305739,
+          "context_tokens": 32768,
+          "prompt_tokens": 8993
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:31:57+00:00",
+      "log_line": 305791,
+      "slots": [
+        {
+          "log_line": 305768,
+          "context_tokens": 32768,
+          "prompt_tokens": 8709
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:05+00:00",
+      "log_line": 305824,
+      "slots": [
+        {
+          "log_line": 305804,
+          "context_tokens": 32768,
+          "prompt_tokens": 9370
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:14+00:00",
+      "log_line": 305857,
+      "slots": [
+        {
+          "log_line": 305837,
+          "context_tokens": 32768,
+          "prompt_tokens": 8646
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:21+00:00",
+      "log_line": 305889,
+      "slots": [
+        {
+          "log_line": 305870,
+          "context_tokens": 32768,
+          "prompt_tokens": 8653
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:27+00:00",
+      "log_line": 305921,
+      "slots": [
+        {
+          "log_line": 305902,
+          "context_tokens": 32768,
+          "prompt_tokens": 8665
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:34+00:00",
+      "log_line": 305950,
+      "slots": [
+        {
+          "log_line": 305934,
+          "context_tokens": 32768,
+          "prompt_tokens": 8893
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:44+00:00",
+      "log_line": 305983,
+      "slots": [
+        {
+          "log_line": 305963,
+          "context_tokens": 32768,
+          "prompt_tokens": 9164
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:32:54+00:00",
+      "log_line": 306016,
+      "slots": [
+        {
+          "log_line": 305996,
+          "context_tokens": 32768,
+          "prompt_tokens": 9731
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:33:02+00:00",
+      "log_line": 306049,
+      "slots": [
+        {
+          "log_line": 306029,
+          "context_tokens": 32768,
+          "prompt_tokens": 8673
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:33:08+00:00",
+      "log_line": 306078,
+      "slots": [
+        {
+          "log_line": 306062,
+          "context_tokens": 32768,
+          "prompt_tokens": 8969
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:33:18+00:00",
+      "log_line": 306112,
+      "slots": [
+        {
+          "log_line": 306091,
+          "context_tokens": 32768,
+          "prompt_tokens": 8668
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T20:33:27+00:00",
+      "log_line": 306144,
+      "slots": [
+        {
+          "log_line": 306125,
+          "context_tokens": 32768,
+          "prompt_tokens": 9041
+        }
+      ]
+    }
+  ],
+  "scope": "Server events in this window. Untimed slot metadata is associated with the next chat completion; concurrent clients require separate attribution. No prompt contents retained."
+}

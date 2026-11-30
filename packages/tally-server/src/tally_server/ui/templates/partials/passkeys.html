@@ -1,0 +1,17 @@
+{# A person's passkeys, with rename and remove. Each form swaps this block back into #passkeys. #}
+{% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+<ul class="items">
+{% for k in keys %}
+  <li class="item">
+    <form class="item-main item-form" hx-post="/settings/passkeys/{{ k.id }}/rename" hx-target="#passkeys" hx-swap="innerHTML">
+      <label class="visually-hidden" for="pk-{{ k.id }}">Passkey name</label>
+      <input id="pk-{{ k.id }}" class="input input-inline" name="name" value="{{ k.name }}" maxlength="64" required>
+      <button type="submit" class="btn btn-quiet btn-sm">Rename</button>
+    </form>
+    <span class="item-meta">Added {{ k.created_at[:10] | short_date(today_date) }} · {% if k.last_used_at %}last used {{ k.last_used_at | rel }}{% else %}not used yet{% endif %}{% if k.backed_up %} · synced to a cloud keychain{% endif %}</span>
+    <form class="item-action" hx-post="/settings/passkeys/{{ k.id }}/remove" hx-target="#passkeys" hx-swap="innerHTML" hx-confirm="Remove the passkey “{{ k.name }}”? The device it lives on won't be able to sign in.">
+      <button type="submit" class="btn btn-quiet btn-sm"{% if keys | length < 2 %} disabled title="Add another passkey before removing this one"{% endif %}>Remove</button>
+    </form>
+  </li>
+{% endfor %}
+</ul>

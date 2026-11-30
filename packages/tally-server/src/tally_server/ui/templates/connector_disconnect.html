@@ -1,0 +1,31 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Disconnect {{ impact.name }}{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/connectors">Feeds</a></nav>
+  <header class="page-head"><h1 class="page-title">Disconnect {{ impact.name }}?</h1></header>
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <p class="lede">Updates stop and the saved credential is removed. Your accounts, imported transactions and run history stay.</p>
+  <p>This feed’s balance checks are removed from every book. Earlier mismatches are not resolved by disconnecting.</p>
+  {% if impact.kind == 'bitcoin' %}<p>The wallet and descriptors in Bitcoin Core stay untouched.</p>{% endif %}
+  {% if impact.status != 'connected' %}<p class="inline-warn">Cleanup has already started. Retry to finish removing the remaining balance checks and credential.</p>{% endif %}
+  <h2 class="section-title">Affected accounts across all books</h2>
+  {% if impact.accounts %}
+  <table class="table">
+    <thead><tr><th>Account</th><th>Book</th><th>Last known check</th></tr></thead>
+    <tbody>{% for account in impact.accounts %}<tr>
+      <td data-label="Account"><span class="cell-title">{{ account.account | name }}</span><span class="cell-meta path">{{ account.account }}</span></td>
+      <td data-label="Book">{{ account.book_name }}</td>
+      <td data-label="Last known check">{{ 'Needs reconciliation' if account.needs_reconciliation else 'See run history' }}</td>
+    </tr>{% endfor %}</tbody>
+  </table>
+  {% else %}<p>No linked or retained destination accounts were found. Any entries already in your books stay.</p>{% endif %}
+  <p class="hint">The feed moves to Disconnected feeds. Reconnect there with a new credential to reuse its original identity.</p>
+  <form method="post" action="/connectors/{{ impact.id }}/remove" class="field-row actions">
+    <input type="hidden" name="impact_token" value="{{ impact.token }}">
+    <button class="btn btn-primary" type="submit">{{ 'Retry disconnecting' if impact.status != 'connected' else 'Disconnect feed' }}</button>
+    <a class="btn btn-quiet" href="/connectors">Cancel</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+== test start 2026-11-03T17:52:18
+exit 0 end 2026-11-03T18:03:53
+SCORE 94.7%   perfect 37/41   692s
+report: test.json
+== train start 2026-11-03T18:03:53
+exit 0 end 2026-11-03T18:23:51
+SCORE 97.3%   perfect 45/51   1194s
+report: train.json
+head at end 819f23c
+ALLDONE

@@ -1,0 +1,36 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Connect a feed{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/connectors">Feeds</a></nav>
+  <header class="page-head">
+    <h1 class="page-title">Connect a feed</h1>
+  </header>
+  <p class="lede">A feed pulls balances and transactions from an institution into the books. Paste its credential here once; it is kept on the server and never shown again. Accounts nothing can reach are added on <a href="/balances">Balances</a> instead.</p>
+
+  <ul class="kinds">
+    {% for k in kinds %}
+    <li class="kind">
+      <div class="kind-main">
+        <span class="kind-title">{% if k.setup %}{{ k.setup.title }}{% else %}{{ k.kind | capitalize }}{% endif %}</span>
+        <span class="kind-blurb">{% if k.kind == "bitcoin" %}Connect a watch-only wallet through your Bitcoin Core node. Its history loads in the background.{% elif k.setup %}{{ k.setup.blurb }}{% else %}Set up on the server.{% endif %}</span>
+        {% if not k.setup and k.kind != "bitcoin" %}<code class="kind-hint">{{ k.hint }}</code>{% endif %}
+      </div>
+      <div class="kind-action">
+        {% if k.kind == "bitcoin" %}
+          <a class="btn btn-primary btn-sm" href="/connectors/new/bitcoin">{{ icon("link") }}Connect</a>
+        {% elif not k.setup %}
+          <span class="muted small">Server only</span>
+        {% elif k.connected %}
+          <a class="btn btn-quiet btn-sm" href="/connectors/{{ k.connected.id }}/credential">Update credential</a>
+          <a class="textlink" href="/connectors/new/{{ k.kind }}?another=1">Add another{{ icon("chevron") }}</a>
+        {% else %}
+          <a class="btn btn-primary btn-sm" href="/connectors/new/{{ k.kind }}">{{ icon("link") }}Connect</a>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

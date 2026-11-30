@@ -1,0 +1,34 @@
+{# The file inbox of a filedrop connector: what is in each account folder, plus the upload form.
+   The upload form replaces this whole block (hx-target on the <details>). #}
+{% from "macros.html" import icon %}
+<details class="disclosure inbox" id="inbox-{{ connector_id }}" open>
+  <summary>{{ icon("chevron", "i disc-chev") }}Files</summary>
+  <div class="disc-body">
+    {% if builtin %}
+    <p class="muted">One folder per account you keep yourself. Add accounts on <a href="/balances">Balances</a> and import statements from each account's own page, where the columns are matched and previewed first. Files dropped here skip that step: they are read as tally's <code>date,amount,description</code> layout unless an hledger <code>.rules</code> file sits beside them.</p>
+    {% else %}
+    <p class="muted">One folder per account. Drop transaction CSVs (any layout, with an hledger <code>.rules</code> file if it isn't tally's <code>date,amount,description</code>), a <code>balances.csv</code> of dated statement balances, or <code>account.json</code>. Then press Refresh.</p>
+    {% endif %}
+    {% for folder, items in files.items() %}
+    <p class="feed-facts"><code class="path">{{ folder }}/</code>
+      {% for f in items %}<span class="muted"> · </span>{{ f.name }} <span class="muted">({{ f.size }} B)</span>{% else %}<span class="muted"> · empty</span>{% endfor %}
+    </p>
+    {% endfor %}
+    <form class="map-form" hx-post="/connectors/{{ connector_id }}/files" hx-target="#inbox-{{ connector_id }}" hx-swap="outerHTML" hx-encoding="multipart/form-data">
+      <div class="field">
+        <label for="acct-{{ connector_id }}">Account folder</label>
+        <input id="acct-{{ connector_id }}" class="input" type="text" name="account" list="folders-{{ connector_id }}" placeholder="401k" spellcheck="false" required>
+        <datalist id="folders-{{ connector_id }}">{% for folder in files %}<option value="{{ folder }}">{% endfor %}</datalist>
+      </div>
+      <div class="field">
+        <label for="file-{{ connector_id }}">File</label>
+        <input id="file-{{ connector_id }}" class="input" type="file" name="file" accept=".csv,.rules,.json" required>
+      </div>
+      <div class="field-row actions">
+        <button type="submit" class="btn btn-primary btn-sm">Upload</button>
+        {% if stored %}<span class="muted">Saved {{ stored }}.</span>{% endif %}
+      </div>
+      {% if error %}<div class="error field-row" role="alert">{{ error }}</div>{% endif %}
+    </form>
+  </div>
+</details>

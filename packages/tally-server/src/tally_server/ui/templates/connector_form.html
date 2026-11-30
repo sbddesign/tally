@@ -1,0 +1,47 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}{% if reconnect %}Reconnect {{ form.name }}{% elif conn %}Update {{ conn.name }}{% else %}Connect {{ setup.title }}{% endif %}{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/connectors">Feeds</a>{% if not conn %}<span class="crumb-sep" aria-hidden="true">/</span><a href="/connectors/new">Connect a feed</a>{% endif %}</nav>
+  <header class="page-head">
+    <div>
+      <h1 class="page-title">{% if reconnect %}Reconnect {{ form.name }}{% elif conn %}Update the credential for {{ conn.name }}{% else %}Connect {{ setup.title }}{% endif %}</h1>
+      {% if conn %}<p class="page-sub"><code class="path">{{ conn.id }}</code> · {{ setup.title }}</p>{% endif %}
+    </div>
+  </header>
+  <p class="lede">{{ setup.blurb }} {% if conn %}The new credential replaces the stored one; linked accounts and everything already in the books stay as they are.{% else %}Once connected, the feed looks for its accounts right away and you choose where each one goes in the books.{% endif %}</p>
+
+  {% if reconnect %}<p class="lede">Enter a new credential for the same source. The original feed identity and written account destinations stay fixed. Review the discovered accounts before refreshing. A different upstream source or changed transaction IDs can create duplicates.</p>{% endif %}
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+  <form class="map-form form-page" method="post" action="{% if conn %}/connectors/{{ conn.id }}/credential{% else %}/connectors{% endif %}">
+    {% if reconnect %}<input type="hidden" name="reconnect_id" value="{{ form.id }}">{% endif %}
+    {% if not conn %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}
+    {% for f in setup.fields %}
+    <div class="field field-wide">
+      <label for="cred-{{ f.name }}">{{ f.label }}</label>
+      <input id="cred-{{ f.name }}" class="input" type="{% if f.secret %}password{% else %}text{% endif %}" name="{{ f.name }}" placeholder="{{ f.placeholder }}"{% if f.secret %} autocomplete="new-password"{% else %} autocomplete="off"{% endif %} spellcheck="false" required>
+      {% if f.help %}<span class="hint">{{ f.help }}</span>{% endif %}
+    </div>
+    {% endfor %}
+    {% if not conn %}
+    <details class="field field-wide"{% if form.id != kind or (form.name and form.name != setup.title) %} open{% endif %}>
+      <summary class="field-label">Name and id</summary>
+      <div class="field">
+        <label for="conn-name">Shown as</label>
+        <input id="conn-name" class="input" type="text" name="name" value="{{ form.name }}" placeholder="{{ setup.title }}" maxlength="64" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="conn-id">Feed id</label>
+        <input id="conn-id" class="input" type="text" name="id" value="{{ form.id }}"{% if reconnect %} readonly{% endif %} placeholder="{{ kind }}" spellcheck="false" autocomplete="off">
+        <span class="hint">{% if reconnect %}The original ID stays fixed to preserve this feed’s import history.{% else %}Letters, digits, - and _. It names the journal folder the feed writes to (<code>imports/{{ form.id or kind }}/</code>). Change it only to connect a second {{ setup.title }} account.{% endif %}</span>
+      </div>
+    </details>
+    {% endif %}
+    <div class="field-row actions">
+      <button type="submit" class="btn btn-primary">{% if conn %}{{ icon("key") }}Save credential{% else %}{{ icon("link") }}{{ "Reconnect" if reconnect else "Connect" }}{% endif %}</button>
+      <a class="btn btn-quiet" href="/connectors">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

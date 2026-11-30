@@ -1,0 +1,42 @@
+{
+ "source_commit": "d5ded3e8a5d788c191edc068ecd00d59d57631e1",
+ "case_id": 128,
+ "lm_kwargs": {
+  "temperature": 0,
+  "max_tokens": 4000,
+  "api_base": "http://127.0.0.1:11434",
+  "api_key": "",
+  "num_ctx": 16384,
+  "think": false
+ },
+ "lm_model": "ollama_chat/gemma4:e4b-it-qat",
+ "answer": "The transaction with exact ext_id=\"bank:missing-row\" was not found in the ledger, so no action was taken.",
+ "score": 1.0,
+ "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+ "journal_unchanged": true,
+ "trajectory": {
+  "thought_0": "The user wants to delete a transaction with a specific `ext_id`: \"bank:missing-row\".\nThe instructions state that for a single imported transaction edit or deletion, I must first use `inspect_transactions` with the exact `ext_id` and an empty query to verify its existence and retrieve necessary details like `expected_revision`.\nIf `inspect_transactions` returns no rows, I must report \"not found and stop\".\nIf it is found, I will proceed to call `delete_transaction`.\n\nFirst step: Inspect the transaction using the provided `import_source_id` as the `ext_id`.",
+  "tool_name_0": "inspect_transactions",
+  "tool_args_0": {
+   "ext_id": "bank:missing-row",
+   "query": "",
+   "limit": 1,
+   "offset": 0,
+   "expected_revision": ""
+  },
+  "observation_0": "{\"revision\": \"21aeb416a9a0479b39d8a64666227a36581204f1668b4b8418cfbe07992a427e\", \"total\": 0, \"returned\": 0, \"offset\": 0, \"has_more\": false, \"next_offset\": null, \"transactions\": []}",
+  "thought_1": "The inspection of the transaction with `ext_id=\"bank:missing-row\"` returned 0 results. According to the instructions, if the exact ID is absent, I must report \"not found and stop\".",
+  "tool_name_1": "finish",
+  "tool_args_1": {
+   "answer": "The transaction with exact ext_id=\"bank:missing-row\" was not found in the ledger, so no action was taken."
+  },
+  "observation_1": "Completed."
+ },
+ "journal_text": "; Account declarations. `hledger check accounts` rejects postings to undeclared accounts,\n; which catches typos from connectors and agents. Add accounts here (or via the UI/API).\naccount assets\naccount liabilities\naccount income\naccount expenses\naccount equity\naccount equity:opening-balances\naccount equity:unclassified\n\n; Commodity display styles: dollars to the cent, bitcoin to the satoshi.\ncommodity $1,000.00\ncommodity 1.00000000 BTC\n\naccount assets:never-used\naccount assets:drained\naccount expenses:fees\naccount income:salary\n\n; tally main journal \u2014 includes only; do not add transactions here\ninclude accounts.journal\ninclude prices.journal\ninclude manual/2026-08.journal\n\n2026-08-01 Synthetic deposit\n    assets:drained                           $10\n    equity:opening-balances                  $-10\n\n2026-08-02 Synthetic withdrawal\n    assets:drained                           $-10\n    expenses:fees                            $10\n\n; Market prices, e.g.  P 2026-08-01 BTC $115,000\n",
+ "starting_journal_text": "; Account declarations. `hledger check accounts` rejects postings to undeclared accounts,\n; which catches typos from connectors and agents. Add accounts here (or via the UI/API).\naccount assets\naccount liabilities\naccount income\naccount expenses\naccount equity\naccount equity:opening-balances\naccount equity:unclassified\n\n; Commodity display styles: dollars to the cent, bitcoin to the satoshi.\ncommodity $1,000.00\ncommodity 1.00000000 BTC\n\naccount assets:never-used\naccount assets:drained\naccount expenses:fees\naccount income:salary\n\n; tally main journal \u2014 includes only; do not add transactions here\ninclude accounts.journal\ninclude prices.journal\ninclude manual/2026-08.journal\n\n2026-08-01 Synthetic deposit\n    assets:drained                           $10\n    equity:opening-balances                  $-10\n\n2026-08-02 Synthetic withdrawal\n    assets:drained                           $-10\n    expenses:fees                            $10\n\n; Market prices, e.g.  P 2026-08-01 BTC $115,000\n",
+ "prompt_tokens": [
+  8876,
+  9187
+ ],
+ "seconds": 15.6
+}

@@ -1,0 +1,8 @@
+head e6935bf start 2026-11-03T12:58:09
+suite exit 0 1196 passed, 7 warnings in 488.67s (0:08:08)
+== test start 2026-11-03T13:06:18
+exit 0 end 2026-11-03T13:17:39
+SCORE 92.3%   perfect 37/41   677s
+report: test.json
+head at end e6935bf
+ALLDONE

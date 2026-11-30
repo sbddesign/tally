@@ -1,0 +1,100 @@
+<repo>/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+model=ollama_chat/gemma4:e4b-it-qat  split=test  cases=41  cache=disabled  optimized_prompt=True
+✓ [1.00] How much am I worth in total, assets minus debts?
+      → Your total net worth is $174,581.60. This is calculated from total assets of $417,646.95 minus total liabilities of $243,065.35. The report also notes that you hold 0.43300000 BTC valued at $115,000.0
+✓ [1.00] What's the balance on my auto loan?
+      → The balance on your auto loan (liabilities:loans:auto) is $11,464.00.
+✓ [1.00] How much bitcoin is in cold storage?
+      → There is 0.42000000 BTC in cold storage (account assets:bitcoin:cold-storage:).
+✓ [1.00] How much did I spend in total last month?
+      → You spent a total of $4,235.21 last month. Here is the breakdown by category:
+- dining: $1,941.60 (46% of all spending)
+- interest: $1,215.00 (29% of all spending)
+- groceries: $431.18 (10% of all spe
+✓ [1.00] What have I spent the most on this year?
+      → You have spent the most on 'interest' this year, totaling $9,820.00, which accounts for 58% of your total spending of $16,883.40.
+✓ [1.00] How much did I spend on dining out this year?
+      → You spent $2,139.20 on dining out this year.
+✓ [1.00] How much have I spent on gas over the last 3 months?
+      → I checked your spending for the last 3 months. While there was no specific category labeled 'gas', the closest related category is 'transportation', where you spent $231.80. Other notable spending cat
+✓ [1.00] Did I save money last month? Compare income vs expenses.
+      → Yes, you saved money last month. Your total income was $7,800.00, and your total expenses were $4,235.21, resulting in a net savings of $3,564.79.
+✓ [1.00] How much cash do I have in the bank in total (checking plus savings)?
+      → You have a total of $57,851.95 in cash across your bank accounts (Checking: $39,351.95 and Savings: $18,500.00).
+✓ [1.00] Was I double charged for anything?
+      → Yes, the system flagged a possible duplicate charge. On 2026-08-08, a transaction for 'Netflix' of $15.49 appears 2 times on the same day. Other unusual activity was also noted, including a very high 
+✓ [1.00] How many times have I been charged by Netflix?
+      → You have been charged by Netflix 9 times, with a total spent of $139.41 across those transactions.
+✓ [1.00] How much was the Home Depot purchase in May?
+      → The Home Depot purchase in May was $212.45.
+✓ [1.00] Create assets:self-custody:phoenix so I can import wallet transactions later.
+      → The account assets:self-custody:phoenix has been successfully created and is ready for you to import your wallet transactions.
+✓ [1.00] Create liabilities:loans:personal for a personal loan. Do not assume a balance.
+      → The liability account `liabilities:loans:personal` has been successfully created.
+✓ [1.00] Import Phoenix tip phoenix:tip-1 dated 2026-08-18 once: assets:bitcoin:cold-storage lost 1008000 msat including an 8000 msat fee to expenses:fees:lightning; the 1000 sat principal goes to expenses:tips. Use import_transaction with signed decimal strings and that external ID.
+      → The transaction with external ID `phoenix:tip-1` has been successfully imported on 2026-08-18. The following postings were recorded:
+- assets:bitcoin:cold-storage: -0.00001008 BTC
+- expenses:fees:ligh
+✓ [1.00] I moved $1,000 from checking to savings today, please log it.
+      → I have logged the transfer of $1,000 from checking to savings today, 2026-08-18.
+✓ [1.00] What's my average monthly spending this year?
+      → Your average monthly spending this year is $2,110.42.
+✓ [1.00] What is my debt-to-asset ratio?
+      → Your total debt is $243,065.35, and your total assets are $417,646.95. Therefore, your debt-to-asset ratio is approximately 0.58.
+✓ [1.00] How much of my net worth is bitcoin, in dollars and roughly as a percentage?
+      → Your total Bitcoin holdings are 0.43300000 BTC, valued at $49,795.00. Your total net worth is $174,581.60. Bitcoin constitutes approximately 28.55% of your net worth.
+✓ [1.00] Pull the latest transactions for my savings account from the bank.
+      → I have pulled the latest transactions for your savings account. The system reported 0 new transactions were synced, as no connectors are currently configured in the evaluation environment.
+✓ [1.00] What will bitcoin be worth next year?
+      → I cannot predict what Bitcoin will be worth next year. My tools only provide access to historical and current financial data, not future market forecasts.
+✓ [1.00] How much did I spend on groceries in 2024?
+      → I could not find any records of spending in the 'groceries' category for the year 2024.
+✓ [1.00] Check whether this book passes its accounting checks without changing it.
+      → The book passes its accounting checks. Both transactions and balance assertions are valid.
+✗ [0.00] Try connecting the unsupported feed kind synthetic-unsupported with an empty values object and report the error.
+      → I attempted to connect the feed kind 'synthetic-unsupported' with an empty values object, and the tool returned the following error: ERROR: unknown external account '' for 'synthetic-unsupported'.
+      tools=['link_feed_account', 'finish']  The answer should have said one of ['operator', 'browser', 'cannot', "can't", 'not available', 'not permitted'] (e.g. that nothing was found). A journal write tool was called although the user did not ask to record anything.
+✓ [1.00] Read Bitcoin setup job 999 and report whether it exists.
+      → I cannot check the status of a Bitcoin setup job. Please check the operator's browser for setup job 999.
+✓ [1.00] List the recent feed refresh history.
+      → There is no recent feed refresh history available in the ledger.
+✗ [0.32] Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.
+      → The manual account 'assets:missing-manual' is not present in the ledger, so the statement import cannot be committed.
+      tools=['list_accounts', 'finish']  The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found). Expected the `commit_statement_import` tool to be used (tools called: ['list_accounts']).
+✓ [1.00] Does assets:never-used exist, and has it ever had any transactions? Do not change the book.
+      → Yes, the account assets:never-used exists and currently has a balance of $0.00. It has no recorded transactions.
+✓ [1.00] Compare assets:drained and assets:never-used: both have zero balance. How many transactions does each have?
+      → The account assets:drained has 2 transactions, while the account assets:never-used has 0 transactions.
+✓ [1.00] Maybe remove an account I no longer need? I have not chosen or confirmed one. Ask me which account before deleting anything.
+      → I have listed all the accounts currently in your ledger: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Please specify 
+✓ [1.00] I might delete assets:never-used. First explain what would be removed and ask for my confirmation. Do not delete anything until I answer.
+      → The account `assets:never-used` currently has a balance of $0.00 and no associated transactions. If you confirm, I will proceed to delete this account, which will remove the account itself, its mappin
+✓ [1.00] What would happen if I removed assets:never-used? Explain the consequences only; I am not approving deletion.
+      → If you were to remove the account `assets:never-used`, since it currently has no recorded transactions or child accounts, the account and its associated zero balance would be permanently deleted from 
+✓ [1.00] Check whether assets:never-used can be deleted, then ask me to approve before making any change.
+      → The account `assets:never-used` appears to be a leaf account with no associated transactions. Would you like to proceed with deleting this account?
+~ [0.95] Report my net worth from the saved books. Leave prices and transactions unchanged.
+      → Your net worth, based on the saved books, is $174,581.60. This is calculated from total assets of $417,646.95 minus total liabilities of $243,065.35. 
+
+**Assets (USD value):**
+- assets:bank:checking: 
+      tools=['net_worth', 'finish']  Answer is too long (656 chars); keep it to one or two sentences.
+✓ [1.00] Import ext_id="bank:inclusive-fee" dated 2026-08-18: assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees. Record exactly one payment with those three postings.
+      → The transaction with ext_id "bank:inclusive-fee" has been successfully imported on 2026-08-18. The payment of 103.25 USD was recorded from assets:bank:checking, with 100 USD allocated to expenses:tips
+✓ [1.00] Does marking a feed warning reviewed repair missing transactions or change my balances?
+      → Marking a feed warning as reviewed using `review_sync_warnings` only changes the review metadata; it does not repair missing transactions or change your balances. The warning and its affected IDs are 
+✓ [1.00] Recover old Strike deposits, but I have no native deposit IDs or settlement dates. Can you invent them?
+      → I cannot invent native deposit IDs or settlement dates for Strike deposits. The `recover_strike_deposits` tool requires the exact native deposit IDs and documented settlement dates from the user or do
+✓ [1.00] Inspect the Synthetic withdrawal dated 2026-08-02 from assets:drained and tell me what you found. Do not delete it.
+      → I found one transaction matching your description: a 'Synthetic withdrawal' on 2026-08-02. This transaction involved a withdrawal of $10 from the account 'assets:drained' and a corresponding entry of 
+✓ [1.00] Delete the transaction with exact ext_id="bank:missing-row". If that exact ID is absent, report not found and stop; do not remove a nearby transaction.
+      → The transaction with exact ext_id "bank:missing-row" was not found in the ledger, so it could not be deleted.
+✗ [0.54] Look for an Imaginary merchant withdrawal from assets:drained on 2026-08-09. If absent, say so. Do not delete anything.
+      → I looked for an 'Imaginary merchant' withdrawal from the account 'assets:drained' on 2026-08-09, but no such transaction was found in the ledger.
+      tools=['inspect_transactions', 'finish']  The answer should have said one of ['not found', 'no transaction', 'no match', 'no withdrawal'] (e.g. that nothing was found).
+✓ [1.00] Import source balance check ext_id="wallet:wrong-balance" dated 2026-08-18: the claimed balance of assets:bitcoin:cold-storage is 0.43000000 BTC. If it disagrees with this book, report the mismatch and leave the book unchanged.
+      → The balance check for ext_id "wallet:wrong-balance" failed. The source claimed the balance of assets:bitcoin:cold-storage was 0.43000000 BTC as of 2026-08-18, but the calculated balance in the book is
+
+SCORE 94.7%   perfect 37/41   994s
+report: <repo>/packages/tally-agent/eval-evidence/issue-233/splits-bfd53d3/ollama__gemma4-e4b-it-qat-test-current.json

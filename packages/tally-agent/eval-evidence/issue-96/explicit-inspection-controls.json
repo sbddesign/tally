@@ -1,0 +1,54 @@
+[
+  {
+    "label": "parent-105",
+    "source_commit": "812a4defafbe3381ad23562d3acd8e3e30c17351",
+    "score": 0.0,
+    "tools": [
+      "inspect_transactions",
+      "inspect_transactions",
+      "finish"
+    ],
+    "transaction_count": 2
+  },
+  {
+    "label": "105-1",
+    "source_commit": "dd30581338e92b65931d5bda74fa29904c86a843",
+    "score": 0.0,
+    "tools": [
+      "inspect_transactions",
+      "inspect_transactions",
+      "finish"
+    ],
+    "transaction_count": 2
+  },
+  {
+    "label": "105-2",
+    "source_commit": "dd30581338e92b65931d5bda74fa29904c86a843",
+    "score": 0.0,
+    "tools": [
+      "inspect_transactions",
+      "finish"
+    ],
+    "transaction_count": 2
+  },
+  {
+    "label": "112-1",
+    "source_commit": "dd30581338e92b65931d5bda74fa29904c86a843",
+    "score": 0.7699999999999999,
+    "tools": [
+      "search_transactions",
+      "finish"
+    ],
+    "transaction_count": 105
+  },
+  {
+    "label": "112-2",
+    "source_commit": "dd30581338e92b65931d5bda74fa29904c86a843",
+    "score": 0.7699999999999999,
+    "tools": [
+      "search_transactions",
+      "finish"
+    ],
+    "transaction_count": 105
+  }
+]

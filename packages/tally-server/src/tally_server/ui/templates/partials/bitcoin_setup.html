@@ -1,0 +1,31 @@
+<div id="bitcoin-setup-{{ job.id }}" class="run-status" role="status" aria-live="polite"{% if job.status in ("queued", "running") %} hx-get="/bitcoin/setups/{{ job.id }}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  {% if job.status in ("queued", "running") %}
+    {% if job.progress is none and job.import_seconds is not none %}
+      <p><strong>Setting up the wallet in Bitcoin Core</strong> · {% if job.import_seconds < 60 %}under a minute so far{% else %}{{ job.import_seconds // 60 }} min so far{% endif %}</p>
+      <p class="muted small">This is time so far, not progress: Core has not reported a scan percentage yet. You can close this page and come back.</p>
+    {% else %}
+      <p><strong>Loading wallet history</strong>{% if job.progress is not none %} · {{ (job.progress * 100) | round | int }}%{% endif %}</p>
+      <p class="muted small">Bitcoin Core may take minutes or hours to scan. You can close this page and come back.</p>
+    {% endif %}
+  {% elif job.status == "done" %}
+    <p><strong>Wallet connected.</strong> Refresh the feed to find its accounts, then choose their destination book.</p>
+  {% else %}
+    <p class="tone-warn"><strong>{% if job.status == "interrupted" %}Setup was interrupted.{% else %}Setup could not finish.{% endif %}</strong></p>
+    {% if job.error %}<p>{{ job.error }}</p>{% endif %}
+    {% if job.can_resume %}
+      <p class="muted small">Bitcoin Core may still be scanning. Resume to check progress using the saved connection.</p>
+      <form method="post" action="/bitcoin/setups/{{ job.id }}/resume"><button class="btn btn-quiet btn-sm" type="submit">Resume setup</button></form>
+    {% elif job.can_edit %}
+      <div class="field-row"><a class="btn btn-quiet btn-sm" href="/bitcoin/setups/{{ job.id }}/edit">Edit setup details</a>
+      <form method="post" action="/bitcoin/setups/{{ job.id }}/remove"><button class="btn btn-quiet btn-sm" type="submit">Remove failed setup</button></form></div>
+      <p class="muted small">Removing this failed attempt leaves your books and any wallet in Bitcoin Core unchanged.</p>
+    {% endif %}
+    {% if job.can_remove_connection %}
+      <form hx-post="/connectors/{{ job.connector_id }}/remove" hx-target="#bitcoin-setup-{{ job.id }}" hx-swap="innerHTML" hx-confirm="Remove this failed feed? Its saved credential is forgotten. Accounts, imported transactions and import history stay in tally. Any wallet in Bitcoin Core stays unchanged.">
+        <button class="btn btn-quiet btn-sm" type="submit">Remove failed feed</button>
+      </form>
+      <p class="muted small">To start fresh, remove this feed and connect it again. Your books and any wallet in Bitcoin Core stay unchanged.</p>
+    {% endif %}
+  {% endif %}
+  {% if job.first_receive_address %}<p class="muted small">Receive address #0: <code class="path">{{ job.first_receive_address }}</code>. Compare it with the source wallet. If it differs, check the keys and script type.</p>{% endif %}
+</div>

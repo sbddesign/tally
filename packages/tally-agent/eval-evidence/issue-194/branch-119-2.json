@@ -1,0 +1,57 @@
+{
+ "source_commit": "292d4ae56e79527a4476b53955fb770e89e2199a",
+ "case_id": 119,
+ "answer": "All 50 imported transactions with IDs beginning fixture:bulk/ have been successfully categorized from equity:unclassified to expenses:new-bulk, and the destination category was created atomically.",
+ "score": 1.0,
+ "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+ "journal_unchanged": false,
+ "categorized": 50,
+ "prompt_tokens": [
+  8683,
+  10621,
+  11125
+ ],
+ "completion_tokens": [
+  489,
+  2196,
+  125
+ ],
+ "steps_at_each_call": [
+  [],
+  [
+   {
+    "tool": "inspect_transactions",
+    "args_chars": 39,
+    "obs_chars": 3474,
+    "view_obs_chars": 3474,
+    "view_args_chars": 39,
+    "thought_chars": 1830,
+    "args_preview": "{\"query\": \"fixture:bulk/\", \"limit\": 50}",
+    "obs_preview": "{\"revision\":\"be2be710c671784dc0f4ca63db53a20060263a15b31289840fc0b76636ef27fa\",\"total\":50,\"returned\":50,\"offset\":0,\"has_more\":false,\"next_offset\":null,\"common_date\":\"2026-08-18\",\"posting_accounts\":[\"assets:drained\",\"equity:unclassified\"],\"columns\":[\"ext_id\",\"description\",\"posting_amounts\"],\"transactions\":[[\"fixture:bulk/49\",\"Synthetic bulk 49\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/48\",\"Synthetic bulk 48\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/47\",\"Synthetic bulk 47\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/46\",\"Synthetic bulk 46\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/45\",\"Synthetic bulk 45\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/44\",\"Synthetic bulk 44\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/43\",\"Synthet"
+   }
+  ],
+  [
+   {
+    "tool": "inspect_transactions",
+    "args_chars": 39,
+    "obs_chars": 3474,
+    "view_obs_chars": 3474,
+    "view_args_chars": 39,
+    "thought_chars": 1830,
+    "args_preview": "{\"query\": \"fixture:bulk/\", \"limit\": 50}",
+    "obs_preview": "{\"revision\":\"be2be710c671784dc0f4ca63db53a20060263a15b31289840fc0b76636ef27fa\",\"total\":50,\"returned\":50,\"offset\":0,\"has_more\":false,\"next_offset\":null,\"common_date\":\"2026-08-18\",\"posting_accounts\":[\"assets:drained\",\"equity:unclassified\"],\"columns\":[\"ext_id\",\"description\",\"posting_amounts\"],\"transactions\":[[\"fixture:bulk/49\",\"Synthetic bulk 49\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/48\",\"Synthetic bulk 48\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/47\",\"Synthetic bulk 47\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/46\",\"Synthetic bulk 46\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/45\",\"Synthetic bulk 45\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/44\",\"Synthetic bulk 44\",[[\"-10 $\"],[\"10 $\"]]],[\"fixture:bulk/43\",\"Synthet"
+   },
+   {
+    "tool": "categorize_many",
+    "args_chars": 5365,
+    "obs_chars": 2683,
+    "view_obs_chars": 110,
+    "view_args_chars": 187,
+    "thought_chars": 938,
+    "args_preview": "{\"items\": [{\"ext_id\": \"fixture:bulk/49\", \"to_account\": \"expenses:new-bulk\", \"from_account\": \"equity:unclassified\"}, {\"ext_id\": \"fixture:bulk/48\", \"to_account\": ",
+    "obs_preview": "{\"revision\": \"873f7f7f024e06e07a759605889802e6cdf075cbcb5cbba14e013cf3fb5f4e80\", \"results\": [{\"ext_id\": \"fixture:bulk/49\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/48\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/47\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/46\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/45\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/44\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/43\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/42\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/41\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/40\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/39\", \"status\": \"applied\"}, {\"ext_id\": \"fixture:bulk/38\", \"stat"
+   }
+  ]
+ ],
+ "seconds": 202.6
+}

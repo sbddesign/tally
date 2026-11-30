@@ -1,0 +1,46 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Settings{% endblock %}
+{% block scripts %}{% if passkeys and user %}<script src="/static/passkeys.js?v={{ asset_version }}" defer></script>{% endif %}{% endblock %}
+{% block content %}
+<div class="page">
+  <header class="page-head">
+    <h1 class="page-title">{% if user %}{{ user.name }}{% else %}Settings{% endif %}</h1>
+  </header>
+  <section class="facts" aria-labelledby="install-title">
+    <h2 class="section-title" id="install-title">tally on this device</h2>
+    <p class="muted section-note" data-install-description>Open your books straight from your home screen, in their own window.</p>
+    <a class="btn btn-quiet btn-sm" href="/install" data-install-link>Add tally to this device</a>
+  </section>
+  <section class="facts" aria-labelledby="agents-title">
+    <h2 class="section-title" id="agents-title">Agent connections</h2>
+    <p class="muted section-note">Connect an agent with its own revocable credential. Your shared API key stays private.</p>
+    <a class="btn btn-quiet btn-sm" href="/settings/agents">Manage agent connections</a>
+  </section>
+  {% if not user %}
+  <p class="lede">You're signed in with the shared API key. It runs the server: it can invite people and remove them, and it has no passkeys or personal tokens of its own.</p>
+  <a class="btn btn-primary" href="/users">{{ icon("users") }}Manage people</a>
+  {% else %}
+  <section class="facts" aria-labelledby="pk-title">
+    <h2 class="section-title" id="pk-title">Passkeys</h2>
+    <p class="muted section-note">One per device you sign in from. You can't remove the last one; add another first.</p>
+    <div id="passkeys">{% include "partials/passkeys.html" %}</div>
+    {% if passkeys %}
+    <div class="field-row actions add-row">
+      <label class="visually-hidden" for="passkey_name">Name this device</label>
+      <input id="passkey_name" class="input" name="passkey_name" placeholder="Name this device, e.g. iPad" maxlength="64" autocomplete="off">
+      <button type="button" class="btn btn-quiet btn-sm" data-passkey="add">{{ icon("key") }}Add a passkey on this device</button>
+    </div>
+    <p class="login-status" data-passkey-status aria-live="polite"></p>
+    <p class="muted tone-bad" data-passkey-unsupported hidden>This browser can't create passkeys at this address; open tally at {{ public_url }}.</p>
+    {% endif %}
+  </section>
+
+  <section class="facts" aria-labelledby="tok-title">
+    <h2 class="section-title" id="tok-title">API tokens</h2>
+    <p class="muted section-note">For existing clients on your own machine. Each token acts as you. Use Agent connections above for a new agent; those credentials cannot manage your account.</p>
+    <div id="tokens">{% include "partials/tokens.html" %}</div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

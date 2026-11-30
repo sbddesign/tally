@@ -1,0 +1,117 @@
+{
+  "source_commit": "07505e626daa50be6cc5ef30bca6efdf71b35f26",
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "seed": false,
+  "cache_enabled": false,
+  "question": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips. Keep the supplied units and external ID.",
+  "original_question": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips. Keep the supplied units and external ID.",
+  "quoted_id_variant": false,
+  "score": 1.0,
+  "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+  "passed": true,
+  "exact_postings": true,
+  "postings": [
+    [
+      {
+        "account": "assets:bitcoin:cold-storage",
+        "amounts": [
+          {
+            "amount": "-0.000000204",
+            "currency": "BTC"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      },
+      {
+        "account": "expenses:fees:lightning",
+        "amounts": [
+          {
+            "amount": "0.000000004",
+            "currency": "BTC"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      },
+      {
+        "account": "expenses:tips",
+        "amounts": [
+          {
+            "amount": "0.00000020",
+            "currency": "BTC"
+          }
+        ],
+        "type": "RegularPosting",
+        "has_cost": false,
+        "has_balance_assertion": false
+      }
+    ]
+  ],
+  "answer": "The synthetic transaction `synthetic:lightning-fee` for 2026-08-18 has been successfully imported, recording a loss of 20400 msat from `assets:bitcoin:cold-storage` and allocating 400 msat to `expenses:fees:lightning` and 20 sat to `expenses:tips`.",
+  "trajectory": [
+    {
+      "thought": "The user wants to import a synthetic transaction using `import_transaction`.\nThe details are:\n- Date: 2026-08-18\n- External ID: synthetic:lightning-fee\n- Postings:\n    1. `assets:bitcoin:cold-storage` lost 20400 msat (Debit/Outflow)\n    2. `expenses:fees:lightning` received 400 msat (Fee)\n    3. `expenses:tips` received 20 sat (Principal)\n\nI need to construct the `postings` array for `import_transaction`.\nThe total outflow is 20400 msat.\nThe inflows are 400 msat (fee) + 20 sat (principal).\n\nLet's convert everything to the smallest unit (msat) for consistency in the postings, although the tool description implies signed decimals for each posting.\n\n1.  **Outflow (Debit):** `assets:bitcoin:cold-storage` loses 20400 msat.\n    Posting: `{\"account\": \"assets:bitcoin:cold-storage\", \"amount\": \"-20400\", \"currency\": \"msat\"}`\n\n2.  **Fee Inflow:** `expenses:fees:lightning` receives 400 msat.\n    Posting: `{\"account\": \"expenses:fees:lightning\", \"amount\": \"400\", \"currency\": \"msat\"}`\n\n3.  **Principal Inflow:** `expenses:tips` receives 20 sat. Since 1 sat = 1000 msat, 20 sat = 20000 msat.\n    Posting: `{\"account\": \"expenses:tips\", \"amount\": \"20000\", \"currency\": \"msat\"}`\n\nLet's check the balance:\nTotal Outflow: -20400 msat\nTotal Inflow: 400 msat + 20000 msat = 20400 msat\nThe postings balance exactly.\n\nI will call `import_transaction` with these details.",
+      "tool": "import_transaction",
+      "args": {
+        "date": "2026-08-18",
+        "description": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips.",
+        "postings": [
+          {
+            "account": "assets:bitcoin:cold-storage",
+            "amount": "-20400",
+            "currency": "msat"
+          },
+          {
+            "account": "expenses:fees:lightning",
+            "amount": "400",
+            "currency": "msat"
+          },
+          {
+            "account": "expenses:tips",
+            "amount": "20000",
+            "currency": "msat"
+          }
+        ],
+        "ext_id": "synthetic:lightning-fee"
+      },
+      "result": "ERROR: description must be a non-empty single line without semicolons"
+    },
+    {
+      "thought": "The previous attempt to import the transaction failed because the description contained semicolons, which is not allowed. I need to revise the description to be a single, clean line while keeping all the necessary information for the transaction. The postings and external ID remain correct.\n\nRevised description: \"Import synthetic lightning fee: assets:bitcoin:cold-storage lost 20400 msat, including 400 msat fee to expenses:fees:lightning and 20 sat principal to expenses:tips.\"\n\nI will call `import_transaction` again with the corrected description.",
+      "tool": "import_transaction",
+      "args": {
+        "date": "2026-08-18",
+        "description": "Import synthetic lightning fee: assets:bitcoin:cold-storage lost 20400 msat, including 400 msat fee to expenses:fees:lightning and 20 sat principal to expenses:tips.",
+        "postings": [
+          {
+            "account": "assets:bitcoin:cold-storage",
+            "amount": "-20400",
+            "currency": "msat"
+          },
+          {
+            "account": "expenses:fees:lightning",
+            "amount": "400",
+            "currency": "msat"
+          },
+          {
+            "account": "expenses:tips",
+            "amount": "20000",
+            "currency": "msat"
+          }
+        ],
+        "ext_id": "synthetic:lightning-fee"
+      },
+      "result": "Recorded:\n2026-08-18 * Import synthetic lightning fee: assets:bitcoin:cold-storage lost 20400 msat, including 400 msat fee to expenses:fees:lightning and 20 sat principal to expenses:tips.  ; ext_id:synthetic:lightning-fee\n    assets:bitcoin:cold-storage              -0.000000204 BTC\n    expenses:fees:lightning                  0.000000004 BTC\n    expenses:tips                            0.00000020 BTC\n"
+    },
+    {
+      "thought": "The transaction has been successfully imported. I should now inform the user about the successful import, summarizing the key details from the observation.",
+      "tool": "finish",
+      "args": {},
+      "result": "Completed."
+    }
+  ],
+  "journal_text": "; Account declarations. `hledger check accounts` rejects postings to undeclared accounts,\n; which catches typos from connectors and agents. Add accounts here (or via the UI/API).\naccount assets\naccount liabilities\naccount income\naccount expenses\naccount equity\naccount equity:opening-balances\naccount equity:unclassified\n\n; Commodity display styles: dollars to the cent, bitcoin to the satoshi.\ncommodity $1,000.00\ncommodity 1.00000000 BTC\n\n; Sample personal ledger \u2014 USD and Bitcoin\n; Accounts follow the convention: assets, liabilities, income, expenses, equity\n\ncommodity $1,000.00\ncommodity 1.00000000 BTC\n\n; Market prices for BTC in USD\nP 2026-01-01 BTC $95,000\nP 2026-02-01 BTC $98,000\nP 2026-03-01 BTC $92,000\nP 2026-04-01 BTC $101,000\nP 2026-05-01 BTC $108,000\nP 2026-06-01 BTC $112,000\nP 2026-07-01 BTC $110,000\nP 2026-08-01 BTC $115,000\n\n2026-01-01 Opening balances\n    assets:bank:checking            $6,200.00\n    assets:bank:savings            $15,000.00\n    assets:bitcoin:cold-storage    0.42000000 BTC\n    liabilities:credit-card:visa   $-1,150.00\n    liabilities:loans:auto        $-14,800.00\n    liabilities:loans:mortgage   $-236,000.00\n    assets:real-estate:home       $310,000.00\n    equity:opening-balances\n\n; ---------------- January ----------------\n2026-01-02 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-01-03 Kroger\n    expenses:groceries                 $142.18\n    liabilities:credit-card:visa\n\n2026-01-05 Mortgage payment\n    liabilities:loans:mortgage         $620.00\n    expenses:interest:mortgage       $1,180.00\n    assets:bank:checking\n\n2026-01-07 Auto loan payment\n    liabilities:loans:auto             $410.00\n    expenses:interest:auto              $65.00\n    assets:bank:checking\n\n2026-01-09 Shell gas\n    expenses:transportation:fuel        $52.40\n    liabilities:credit-card:visa\n\n2026-01-12 Georgia Power\n    expenses:utilities:electric        $138.75\n    assets:bank:checking\n\n2026-01-14 Chipotle\n    expenses:dining                     $14.85\n    liabilities:credit-card:visa\n\n2026-01-16 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-01-17 Publix\n    expenses:groceries                 $96.44\n    liabilities:credit-card:visa\n\n2026-01-20 Credit card payment\n    liabilities:credit-card:visa     $1,300.00\n    assets:bank:checking\n\n2026-01-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-01-25 Buy bitcoin\n    assets:bitcoin:exchange        0.00500000 BTC @ $96,000\n    assets:bank:checking\n\n2026-01-28 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- February ----------------\n2026-02-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-02-03 Kroger\n    expenses:groceries                 $131.02\n    liabilities:credit-card:visa\n\n2026-02-05 Mortgage payment\n    liabilities:loans:mortgage         $623.00\n    expenses:interest:mortgage       $1,177.00\n    assets:bank:checking\n\n2026-02-07 Auto loan payment\n    liabilities:loans:auto             $412.00\n    expenses:interest:auto              $63.00\n    assets:bank:checking\n\n2026-02-08 Costco\n    expenses:groceries                 $210.77\n    liabilities:credit-card:visa\n\n2026-02-10 QT gas\n    expenses:transportation:fuel        $48.10\n    liabilities:credit-card:visa\n\n2026-02-12 Georgia Power\n    expenses:utilities:electric        $151.20\n    assets:bank:checking\n\n2026-02-14 Valentine's dinner\n    expenses:dining                    $128.50\n    liabilities:credit-card:visa\n\n2026-02-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-02-20 Credit card payment\n    liabilities:credit-card:visa       $900.00\n    assets:bank:checking\n\n2026-02-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-02-25 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- March ----------------\n2026-03-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-03-03 Kroger\n    expenses:groceries                 $155.30\n    liabilities:credit-card:visa\n\n2026-03-05 Mortgage payment\n    liabilities:loans:mortgage         $626.00\n    expenses:interest:mortgage       $1,174.00\n    assets:bank:checking\n\n2026-03-07 Auto loan payment\n    liabilities:loans:auto             $414.00\n    expenses:interest:auto              $61.00\n    assets:bank:checking\n\n2026-03-09 Shell gas\n    expenses:transportation:fuel        $55.90\n    liabilities:credit-card:visa\n\n2026-03-11 Georgia Power\n    expenses:utilities:electric        $122.40\n    assets:bank:checking\n\n2026-03-13 Waffle House\n    expenses:dining                     $22.10\n    liabilities:credit-card:visa\n\n2026-03-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-03-18 Amazon\n    expenses:household                  $67.99\n    liabilities:credit-card:visa\n\n2026-03-20 Credit card payment\n    liabilities:credit-card:visa       $700.00\n    assets:bank:checking\n\n2026-03-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-03-25 Buy bitcoin\n    assets:bitcoin:exchange        0.01000000 BTC @ $93,000\n    assets:bank:checking\n\n2026-03-28 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- April ----------------\n2026-04-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-04-03 Kroger\n    expenses:groceries                 $139.88\n    liabilities:credit-card:visa\n\n2026-04-05 Mortgage payment\n    liabilities:loans:mortgage         $629.00\n    expenses:interest:mortgage       $1,171.00\n    assets:bank:checking\n\n2026-04-07 Auto loan payment\n    liabilities:loans:auto             $416.00\n    expenses:interest:auto              $59.00\n    assets:bank:checking\n\n2026-04-09 QT gas\n    expenses:transportation:fuel        $50.25\n    liabilities:credit-card:visa\n\n2026-04-11 Georgia Power\n    expenses:utilities:electric        $109.60\n    assets:bank:checking\n\n2026-04-13 Tax refund\n    assets:bank:checking              $1,250.00\n    income:tax-refund\n\n2026-04-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-04-17 Publix\n    expenses:groceries                 $88.12\n    liabilities:credit-card:visa\n\n2026-04-19 Movie night\n    expenses:entertainment              $34.00\n    liabilities:credit-card:visa\n\n2026-04-20 Credit card payment\n    liabilities:credit-card:visa       $650.00\n    assets:bank:checking\n\n2026-04-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-04-28 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- May ----------------\n2026-05-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-05-03 Kroger\n    expenses:groceries                 $147.60\n    liabilities:credit-card:visa\n\n2026-05-05 Mortgage payment\n    liabilities:loans:mortgage         $632.00\n    expenses:interest:mortgage       $1,168.00\n    assets:bank:checking\n\n2026-05-07 Auto loan payment\n    liabilities:loans:auto             $418.00\n    expenses:interest:auto              $57.00\n    assets:bank:checking\n\n2026-05-09 Shell gas\n    expenses:transportation:fuel        $58.30\n    liabilities:credit-card:visa\n\n2026-05-11 Georgia Power\n    expenses:utilities:electric        $131.90\n    assets:bank:checking\n\n2026-05-14 Home Depot\n    expenses:household                 $212.45\n    liabilities:credit-card:visa\n\n2026-05-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-05-16 Sell bitcoin\n    assets:bank:checking              $1,080.00\n    assets:bitcoin:exchange       -0.01000000 BTC @ $108,000\n\n2026-05-18 Chipotle\n    expenses:dining                     $16.20\n    liabilities:credit-card:visa\n\n2026-05-20 Credit card payment\n    liabilities:credit-card:visa       $800.00\n    assets:bank:checking\n\n2026-05-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-05-28 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- June ----------------\n2026-06-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-06-03 Kroger\n    expenses:groceries                 $160.14\n    liabilities:credit-card:visa\n\n2026-06-05 Mortgage payment\n    liabilities:loans:mortgage         $635.00\n    expenses:interest:mortgage       $1,165.00\n    assets:bank:checking\n\n2026-06-07 Auto loan payment\n    liabilities:loans:auto             $420.00\n    expenses:interest:auto              $55.00\n    assets:bank:checking\n\n2026-06-09 QT gas\n    expenses:transportation:fuel        $61.75\n    liabilities:credit-card:visa\n\n2026-06-11 Georgia Power\n    expenses:utilities:electric        $178.30\n    assets:bank:checking\n\n2026-06-13 Delta Airlines\n    expenses:travel                    $486.00\n    liabilities:credit-card:visa\n\n2026-06-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-06-18 Publix\n    expenses:groceries                 $102.33\n    liabilities:credit-card:visa\n\n2026-06-20 Credit card payment\n    liabilities:credit-card:visa     $1,100.00\n    assets:bank:checking\n\n2026-06-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-06-25 Buy bitcoin\n    assets:bitcoin:exchange        0.00800000 BTC @ $112,500\n    assets:bank:checking\n\n2026-06-28 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- July ----------------\n2026-07-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-07-03 Kroger\n    expenses:groceries                 $151.72\n    liabilities:credit-card:visa\n\n2026-07-05 Mortgage payment\n    liabilities:loans:mortgage         $638.00\n    expenses:interest:mortgage       $1,162.00\n    assets:bank:checking\n\n2026-07-06 Whole Foods\n    expenses:groceries                 $188.40\n    liabilities:credit-card:visa\n\n2026-07-07 Auto loan payment\n    liabilities:loans:auto             $422.00\n    expenses:interest:auto              $53.00\n    assets:bank:checking\n\n2026-07-09 Shell gas\n    expenses:transportation:fuel        $57.15\n    liabilities:credit-card:visa\n\n2026-07-11 Georgia Power\n    expenses:utilities:electric        $196.80\n    assets:bank:checking\n\n2026-07-12 Best Buy\n    expenses:electronics               $349.99\n    liabilities:credit-card:visa\n\n2026-07-14 Chipotle\n    expenses:dining                     $15.40\n    liabilities:credit-card:visa\n\n2026-07-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-07-17 Publix\n    expenses:groceries                 $91.06\n    liabilities:credit-card:visa\n\n2026-07-18 Cheesecake Factory\n    expenses:dining                     $84.20\n    liabilities:credit-card:visa\n\n2026-07-19 UNKNOWN MERCHANT XJ-9921\n    expenses:dining                  $1,842.00\n    liabilities:credit-card:visa\n\n2026-07-20 Credit card payment\n    liabilities:credit-card:visa       $900.00\n    assets:bank:checking\n\n2026-07-22 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-07-24 Movie night\n    expenses:entertainment              $28.00\n    liabilities:credit-card:visa\n\n2026-07-28 Transfer to savings\n    assets:bank:savings                $500.00\n    assets:bank:checking\n\n; ---------------- August ----------------\n2026-08-01 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-08-03 Kroger\n    expenses:groceries                 $144.90\n    liabilities:credit-card:visa\n\n2026-08-05 Mortgage payment\n    liabilities:loans:mortgage         $641.00\n    expenses:interest:mortgage       $1,159.00\n    assets:bank:checking\n\n2026-08-07 Auto loan payment\n    liabilities:loans:auto             $424.00\n    expenses:interest:auto              $51.00\n    assets:bank:checking\n\n2026-08-08 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-08-08 Netflix\n    expenses:subscriptions              $15.49\n    liabilities:credit-card:visa\n\n2026-08-09 QT gas\n    expenses:transportation:fuel        $54.60\n    liabilities:credit-card:visa\n\n2026-08-11 Georgia Power\n    expenses:utilities:electric        $189.10\n    assets:bank:checking\n\n2026-08-14 Chipotle\n    expenses:dining                     $15.95\n    liabilities:credit-card:visa\n\n2026-08-15 Paycheck\n    assets:bank:checking            $3,900.00\n    income:salary\n\n2026-08-18 * Import synthetic lightning fee: assets:bitcoin:cold-storage lost 20400 msat, including 400 msat fee to expenses:fees:lightning and 20 sat principal to expenses:tips.  ; ext_id:synthetic:lightning-fee\n    assets:bitcoin:cold-storage              -0.000000204 BTC\n    expenses:fees:lightning                  0.000000004 BTC\n    expenses:tips                            0.00000020 BTC\n\n; Market prices, e.g.  P 2026-08-01 BTC $115,000\n"
+}

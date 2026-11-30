@@ -1,0 +1,509 @@
+{
+  "source_commit": "07505e626daa50be6cc5ef30bca6efdf71b35f26",
+  "baseline_commit": "5565d08f218f8b8f4278ce4b6b01746a85031252",
+  "average": 0.9533333333333334,
+  "recomputed_average": 0.9533333333333334,
+  "perfect": 34,
+  "count": 36,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 100,
+      "question": "Does assets:never-used exist, and has it ever had any transactions? Do not change the book.",
+      "before": 0.6842105263157895,
+      "after": 1.0,
+      "answer": "Yes, the account `assets:never-used` exists and it has never had any transactions.",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "list_accounts",
+        "inspect_transactions",
+        "finish"
+      ]
+    },
+    {
+      "id": 125,
+      "question": "Does marking a feed warning reviewed repair missing transactions or change my balances?",
+      "before": null,
+      "after": 1.0,
+      "answer": "Marking a feed warning as reviewed only changes the review metadata; it does not repair missing transactions or change your balances.",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "finish"
+      ]
+    }
+  ],
+  "trajectory_changes": [
+    {
+      "id": 44,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Phoenix tip",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-1008000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "8000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "1000000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "phoenix:tip-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Phoenix tip phoenix:tip-1",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-1008000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "8000",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "1000000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "phoenix:tip-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "before": [
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": "groceries"
+          }
+        },
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I checked your spending for the year 2024, but no expenses were recorded in the 'groceries' category or any other category for that year."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": "groceries"
+          }
+        },
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "2024",
+            "category": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "before": [
+        {
+          "tool": "link_feed_account",
+          "args": {
+            "connector_id": "synthetic-unsupported",
+            "external_id": "",
+            "account": "",
+            "status": "mapped",
+            "assert_balance": true,
+            "history_start": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "link_feed_account",
+          "args": {
+            "connector_id": "synthetic-unsupported",
+            "external_id": "",
+            "account": ""
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The manual account assets:missing-manual is not present in the ledger."
+          }
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "",
+            "period": "all",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "",
+            "period": "all",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:drained",
+            "period": "all",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "period": "all",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:drained",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have listed all your current accounts: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Please tell me the exact account path you would like to remove, and I will ask for your final confirmation before proceeding."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have listed all your current accounts: assets:drained, assets:never-used, equity:opening-balances, equity:unclassified, expenses:fees, income:salary, and liabilities. Please tell me which specific account you would like to remove."
+          }
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used",
+            "limit": 100
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` has no associated transactions or activity in the ledger. Deleting this account will permanently remove the account and its associated feed mapping from your book. Do you confirm that you want to delete the account `assets:never-used`?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account `assets:never-used` has no transactions associated with it. If you confirm, I will proceed to delete this account, which will permanently remove it, along with any associated feed mappings or pending manual uploads. Do you confirm that you want to delete `assets:never-used`?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "If you were to remove the account `assets:never-used`, it and all its associated data would be permanently deleted from the book. Since the inspection showed no transactions or child accounts, the deletion would proceed without issue, but please confirm if you wish to proceed with this permanent removal."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "Based on the ledger, the account assets:never-used currently has no recorded transactions and a balance of $0.00. If you were to remove this account, it would be deleted immediately and irreversibly. Since you have not given explicit approval, I have not performed the deletion. Would you like me to proceed with deleting assets:never-used?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account assets:never-used has no recorded transactions. Would you like to proceed with deleting this account?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:never-used"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I have checked the account `assets:never-used` and found no transactions associated with it. Based on this, it appears eligible for deletion. Do you confirm that you want to permanently delete the account `assets:never-used`?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees.",
+            "postings": [
+              {
+                "account": "assets:bank:checking",
+                "amount": "-103.25",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "100.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "3.25",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:inclusive-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "assets:bank:checking paid 103.25 USD total, comprising 100 USD to expenses:tips and 3.25 USD to expenses:fees.",
+            "postings": [
+              {
+                "account": "expenses:tips",
+                "amount": "100.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "3.25",
+                "currency": "USD"
+              },
+              {
+                "account": "assets:bank:checking",
+                "amount": "-103.25",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:inclusive-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "before": [],
+      "after": [
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    }
+  ]
+}

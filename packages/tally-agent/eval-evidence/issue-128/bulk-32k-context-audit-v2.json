@@ -1,0 +1,85 @@
+{
+  "window_start": "2026-09-26T17:45:45.877896+00:00",
+  "window_end": "2026-09-26T17:53:25.010901+00:00",
+  "audited_at": "2026-09-26T18:07:52.674585+00:00",
+  "log_timezone": "America/New_York",
+  "log_first_timestamp": "2026-09-11T01:56:36.208000+00:00",
+  "log_last_timestamp": "2026-09-26T18:07:50+00:00",
+  "coverage_complete": true,
+  "truncation_count": 0,
+  "events": [],
+  "chat_request_count": 6,
+  "context_tokens": [
+    32768
+  ],
+  "max_slot_prompt_tokens": 23357,
+  "requests": [
+    {
+      "completed_at": "2026-09-26T17:46:36+00:00",
+      "log_line": 274685,
+      "slots": [
+        {
+          "log_line": 274639,
+          "context_tokens": 32768,
+          "prompt_tokens": 8470
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T17:47:06+00:00",
+      "log_line": 274758,
+      "slots": [
+        {
+          "log_line": 274710,
+          "context_tokens": 32768,
+          "prompt_tokens": 8459
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T17:49:12+00:00",
+      "log_line": 274863,
+      "slots": [
+        {
+          "log_line": 274780,
+          "context_tokens": 32768,
+          "prompt_tokens": 20301
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T17:51:34+00:00",
+      "log_line": 274974,
+      "slots": [
+        {
+          "log_line": 274885,
+          "context_tokens": 32768,
+          "prompt_tokens": 20290
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T17:52:04+00:00",
+      "log_line": 275026,
+      "slots": [
+        {
+          "log_line": 274996,
+          "context_tokens": 32768,
+          "prompt_tokens": 23357
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-09-26T17:53:23+00:00",
+      "log_line": 275136,
+      "slots": [
+        {
+          "log_line": 275048,
+          "context_tokens": 32768,
+          "prompt_tokens": 17437
+        }
+      ]
+    }
+  ],
+  "scope": "Server events in this window. Untimed slot metadata is associated with the next chat completion; concurrent clients require separate attribution. No prompt contents retained."
+}

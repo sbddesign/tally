@@ -1,0 +1,358 @@
+{
+  "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+  "cases": 50,
+  "all_completed_with_answer": true,
+  "all_answers_delivered_unchanged": true,
+  "results": [
+    {
+      "id": 0,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 3,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 4,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 6,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 9,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 12,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 15,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 17,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 22,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 23,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 26,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 29,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 31,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 34,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 37,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 40,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 45,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 46,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 49,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 50,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 51,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 54,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 57,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 60,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 62,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 65,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 67,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 70,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 72,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 74,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 75,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 76,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 77,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 80,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 82,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 84,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 86,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 89,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 91,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 93,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 95,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 98,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 99,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 104,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 105,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 112,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 114,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 117,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 119,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    },
+    {
+      "id": 120,
+      "last_tool": "finish",
+      "completed": true,
+      "nonempty_answer": true,
+      "answer_delivered_unchanged": true
+    }
+  ]
+}

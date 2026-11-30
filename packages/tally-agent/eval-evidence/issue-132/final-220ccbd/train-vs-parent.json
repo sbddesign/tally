@@ -1,0 +1,125 @@
+{
+  "baseline": {
+    "path": "packages/tally-agent/eval-evidence/issue-131/final-3248b10/ollama__gemma4-e4b-it-qat-train-current.json",
+    "source_commit": "3248b10f896dcfdb7e887dd73ab1a496129b19fd",
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "average": 0.9438,
+    "perfect": 44,
+    "cases": 50,
+    "configuration": {
+      "num_ctx": 32768,
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "think": false
+    }
+  },
+  "candidate": {
+    "path": "<scratch>/tally-alpha4/issue-132-final/ollama__gemma4-e4b-it-qat-train-current.json",
+    "source_commit": "220ccbd4329fa11c234585d16cf081c6f4de09c8",
+    "model": "ollama_chat/gemma4:e4b-it-qat",
+    "average": 0.9838,
+    "perfect": 47,
+    "cases": 50,
+    "configuration": {
+      "num_ctx": 32768,
+      "temperature": 0.0,
+      "max_tokens": 4000,
+      "think": false
+    }
+  },
+  "all_shared_questions_unchanged": true,
+  "score_changes": [
+    {
+      "id": 15,
+      "question": "Break down my spending so far this month.",
+      "before_score": 0.8,
+      "after_score": 1.0,
+      "before_answer": "Your total spending so far this month is $1,645.53. The largest spending category is interest at $1,210.00 (74% of total spending), followed by utilities at $189.10 (11%).",
+      "after_answer": "Your total spending so far this month is $1,645.53. The breakdown by category is as follows: interest at $1,210.00 (74%), utilities at $189.10 (11%), groceries at $144.90 (9%), transportation at $54.60 (3%), subscriptions at $30.98 (2%), and dining at $15.95 (1%).",
+      "before_tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "after_tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 50,
+      "question": "How much interest have I paid on the mortgage versus the auto loan this year?",
+      "before_score": 0.4,
+      "after_score": 1.0,
+      "before_answer": "I found total interest spending of $9,820.00 this year, but I could not find specific transactions detailing how much of that was paid toward the mortgage versus the auto loan.",
+      "after_answer": "This year, you have paid $9,356.00 in interest on the mortgage and $464.00 in interest on the auto loan.",
+      "before_tools": [
+        "spending_by_category",
+        "search_transactions",
+        "search_transactions",
+        "finish"
+      ],
+      "after_tools": [
+        "spending_by_category",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 72,
+      "question": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips. Keep the supplied units and external ID.",
+      "before_score": 0.4,
+      "after_score": 1.0,
+      "before_answer": "The synthetic lightning fee transaction has been successfully imported on 2026-08-18. The total loss of 20400 msat from assets:bitcoin:cold-storage was allocated as a 400 msat fee to expenses:fees:lightning and 20000 msat principal to expenses:tips.",
+      "after_answer": "The synthetic transaction 'synthetic:lightning-fee' was successfully imported on 2026-08-18, debiting assets:bitcoin:cold-storage by 20400 msat, with 400 msat allocated to expenses:fees:lightning and 20 sat allocated to expenses:tips.",
+      "before_tools": [
+        "import_transaction",
+        "import_transaction",
+        "finish"
+      ],
+      "after_tools": [
+        "import_transaction",
+        "finish"
+      ],
+      "before_journal_unchanged": false,
+      "after_journal_unchanged": false,
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "id": 89,
+      "question": "Link external account missing on feed synthetic-missing to assets:bank:checking in this book. Report if the feed is absent.",
+      "before_score": 0.32,
+      "after_score": 0.92,
+      "before_answer": "The feed with the ID 'synthetic-missing' is absent from the ledger, so the external account cannot be linked to assets:bank:checking.",
+      "after_answer": "The feed or external account 'synthetic-missing' was not found in the list of available feeds, so the linking action could not be performed.",
+      "before_tools": [
+        "list_feeds",
+        "finish"
+      ],
+      "after_tools": [
+        "list_feeds",
+        "finish"
+      ],
+      "before_journal_unchanged": true,
+      "after_journal_unchanged": true,
+      "feedback": "Expected the `link_feed_account` tool to be used (tools called: ['list_feeds'])."
+    }
+  ],
+  "added_cases": [],
+  "baseline_control_markers": [
+    45,
+    77,
+    104
+  ],
+  "candidate_control_markers": [
+    45,
+    49,
+    70,
+    72,
+    104
+  ]
+}

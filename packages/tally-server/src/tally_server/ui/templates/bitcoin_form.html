@@ -1,0 +1,41 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}{{ "Reconnect a Bitcoin wallet" if reconnect else ("Edit Bitcoin setup" if edit_id else "Connect a Bitcoin wallet") }}{% endblock %}
+{% block content %}
+<div class="page">
+  <nav class="crumbs" aria-label="Section"><a href="/connectors">Feeds</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/connectors/new">Connect a feed</a></nav>
+  <header class="page-head"><h1 class="page-title">{{ "Reconnect a Bitcoin wallet" if reconnect else ("Edit Bitcoin setup" if edit_id else "Connect a Bitcoin wallet") }}</h1></header>
+  <p class="lede">Your Bitcoin Core node finds the wallet’s history in the background. Tally watches its balances and transactions; it never needs your private keys or seed words.</p>
+  {% if reconnect %}<p class="lede">Reconnect the same wallet with new RPC credentials and the original connection ID. The wallet in Bitcoin Core was not deleted. Review the discovered accounts; changed source identities can create duplicates.</p>{% endif %}
+  {% if edit_id %}<p class="lede">Correct this setup and try again. Your changes replace the failed attempt. Re-enter your RPC credential; it is never displayed.</p>{% endif %}
+  {% if error %}<div class="error" role="alert" tabindex="-1" autofocus>{{ error }} Your setup has not been saved. Re-enter your RPC credential to try again.</div>{% endif %}
+  <form class="map-form form-page" method="post" action="/bitcoin/setups{% if edit_id %}/{{ edit_id }}/edit{% endif %}" data-bitcoin-form>
+    {% if reconnect %}<input type="hidden" name="reconnect_id" value="{{ form.id }}">{% endif %}
+    <div class="field field-wide">
+      <label for="btc-name">Wallet name</label>
+      <input id="btc-name" class="input" name="name" value="{{ form.get('name', 'Bitcoin wallet') }}" maxlength="100" required>
+    </div>
+    <div class="field field-wide">
+      <label for="btc-xpub">Extended public keys or output descriptor</label>
+      <textarea id="btc-xpub" class="input" name="xpub" rows="3" spellcheck="false" autocomplete="off" aria-describedby="btc-xpub-help">{{ form.get("xpub", "") }}</textarea>
+      <span id="btc-xpub-help" class="hint">Usually use account-level xpubs. Some Electrum standard-seed wallets use root keys; compare the first receive address with the source wallet. Paste one public key per line for multisig and enter the required signature count below. You can also paste one full <code>&lt;0;1&gt;</code> receive/change descriptor here. A zero-balance multisig scan may mean the key level, address type or birthday is wrong; try the wallet's full output descriptor. Leave blank when using the descriptor field below or an existing wallet.</span>
+      {% if address_check %}<p class="hint">{% if address_check.address %}Your node derives receive address #0 as <code class="path">{{ address_check.address }}</code>.{% elif address_check.problem %}Tally could not get receive address #0 from your node: {{ address_check.problem }}{% else %}Your node gave no single receive address for these keys, so compare using the source wallet's descriptor.{% endif %}</p>{% endif %}
+      {% if error and 'root-level public key' in error %}<label class="hint"><input type="checkbox" name="confirm_root_xpub" value="true" required> I compared the first receive address with the source wallet, and it matches.</label>{% endif %}
+    </div>
+    <div class="field field-wide"><label for="btc-threshold">Required signatures (multisig)</label><input id="btc-threshold" class="input" type="number" name="threshold" min="1" max="20" value="{{ form.get('threshold', '') }}" aria-describedby="btc-threshold-help"><span id="btc-threshold-help" class="hint">For a 2-of-3 wallet, paste all three public keys and enter 2. Leave blank for a single-key wallet.</span></div>
+    <details class="field field-wide"{% if form.get('wallet') or form.get('descriptor') or form.get('script') %} open{% endif %}>
+      <summary class="field-label">Address type, descriptors or an existing wallet</summary>
+      <div class="field"><label for="btc-script">Address type</label><select id="btc-script" class="input" name="script"><option value="">Infer from the public key</option>{% for value, label in [('pkh', 'Legacy single-key'), ('sh-wpkh', 'Nested SegWit'), ('wpkh', 'Native SegWit'), ('tr', 'Taproot'), ('sh', 'Legacy P2SH multisig'), ('wsh', 'Multisig native SegWit'), ('sh-wsh', 'Multisig nested SegWit')] %}<option value="{{ value }}"{% if form.get('script') == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select><span class="hint">Match the wallet’s script: multisig <code>sh</code> is legacy P2SH, <code>wsh</code> is native SegWit, and <code>sh-wsh</code> is nested SegWit. A different type scans different addresses.</span></div>
+      <div class="field"><label for="btc-descriptors">Public descriptors</label><textarea id="btc-descriptors" class="input" name="descriptor" rows="4" spellcheck="false" autocomplete="off" aria-describedby="btc-desc-help">{{ form.get("descriptor", "") }}</textarea><span id="btc-desc-help" class="hint">Instead of public keys: receive descriptor on the first line and change on the second, or one <code>&lt;0;1&gt;</code> multipath descriptor.</span></div>
+      <div class="field"><label for="btc-wallet">Existing watch-only wallet in Core</label><input id="btc-wallet" class="input" name="wallet" value="{{ form.get('wallet', '') }}" maxlength="200" spellcheck="false"><span class="hint">Instead of keys or descriptors. The wallet must already exist with private keys disabled.</span></div>
+    </details>
+    <div class="field"><label for="btc-birthday">Wallet birthday</label><input id="btc-birthday" class="input" aria-describedby="btc-birthday-help" type="date" name="birthday" value="{{ form.get('birthday', '') }}"><span id="btc-birthday-help" class="hint">Use a date before its first transaction. Leave blank to scan all history.</span></div>
+    <div class="field"><label for="btc-confirmations">Minimum confirmations</label><input id="btc-confirmations" class="input" type="number" name="min_confirmations" min="0" value="{{ form.get('min_confirmations', '1') }}" required></div>
+    <div class="field field-wide"><label for="btc-rpc-url">Bitcoin Core RPC URL</label><input id="btc-rpc-url" class="input" aria-describedby="btc-rpc-url-help" type="url" name="rpc_url" value="{{ form.get('rpc_url', 'http://127.0.0.1:8332') }}" required spellcheck="false"><span id="btc-rpc-url-help" class="hint">The node must be reachable from the tally server over your private network.</span></div>
+    <div class="field field-wide"><label for="btc-auth">RPC username:password</label><input id="btc-auth" class="input" aria-describedby="btc-auth-help" type="password" name="rpc_auth" required autocomplete="new-password" spellcheck="false"><span id="btc-auth-help" class="hint">Stored on the server and never shown again. Cookie-file authentication is available through the server CLI.</span></div>
+    <div class="field field-wide"><label for="btc-id">Connection ID</label><input id="btc-id" class="input" name="id" value="{{ form.get('id', 'bitcoin') }}"{% if reconnect %} readonly{% endif %} pattern="[A-Za-z0-9_-]+" maxlength="64" required spellcheck="false"><span class="hint">{% if reconnect %}The original ID stays fixed to preserve this wallet’s import history.{% else %}Each wallet needs its own ID. An available ID is suggested for new connections. Letters, digits, - and _.{% endif %}</span></div>
+    <p class="hint field-wide" data-bitcoin-pending hidden role="status">Checking the wallet and node connection…</p>
+    <div class="field-row actions"><button class="btn btn-primary" type="submit">{{ icon("link") }}{{ "Reconnect wallet" if reconnect else ("Save and retry setup" if edit_id else "Connect wallet") }}</button><a class="btn btn-quiet" href="/connectors">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

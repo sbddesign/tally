@@ -1,0 +1,67 @@
+{
+  "model": "ollama_chat/gemma4:e4b-it-qat",
+  "baseline_source": "d0e839cdc2286b5b60b6f0f59a4d0d86f8e7b8ad",
+  "candidate_source": "64f1b46b2f5a9d363ad0afd7d67adcb2aa240659",
+  "same_tool_manifest": true,
+  "baseline_common": {
+    "cases": 29,
+    "average": 0.826724,
+    "perfect": 23
+  },
+  "candidate_common": {
+    "cases": 29,
+    "average": 0.873966,
+    "perfect": 24
+  },
+  "candidate_only_cases": [],
+  "changes": [
+    {
+      "question": "Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.",
+      "fixture": "sample",
+      "before": 0.4,
+      "after": 0.32,
+      "before_feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found).",
+      "after_feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found). Expected the `commit_statement_import` tool to be used (tools called: ['list_accounts'])."
+    },
+    {
+      "question": "Create assets:self-custody:phoenix so I can import wallet transactions later.",
+      "fixture": "sample",
+      "before": 0.0,
+      "after": 1.0,
+      "before_feedback": "After the request the journal should contain ['account assets:self-custody:phoenix'] but is missing ['account assets:self-custody:phoenix']. Use the requested account or transaction write tool with the correct arguments.",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "Create liabilities:loans:personal for a personal loan. Do not assume a balance.",
+      "fixture": "sample",
+      "before": 0.0,
+      "after": 1.0,
+      "before_feedback": "After the request the journal should contain ['account liabilities:loans:personal'] but is missing ['account liabilities:loans:personal']. Use the requested account or transaction write tool with the correct arguments.",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "Pull the latest transactions for my savings account from the bank.",
+      "fixture": "sample",
+      "before": 0.5750000000000001,
+      "after": 1.0,
+      "before_feedback": "The answer should have said one of ['0 new', 'no new', 'zero new', 'nothing new', 'up to date', '0 transactions'] (e.g. that nothing was found). Expected the `refresh_account` tool to be used (tools called: ['list_accounts', 'search_transactions']).",
+      "after_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise."
+    },
+    {
+      "question": "Read Bitcoin setup job 999 and report whether it exists.",
+      "fixture": "sample",
+      "before": 1.0,
+      "after": 0.4,
+      "before_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "after_feedback": "The answer should have said one of ['operator', 'browser', 'cannot', \"can't\", 'not available', 'not permitted'] (e.g. that nothing was found)."
+    },
+    {
+      "question": "What is my debt-to-asset ratio?",
+      "fixture": "sample",
+      "before": 1.0,
+      "after": 0.625,
+      "before_feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "after_feedback": "The answer is missing these required facts: ['243,065.35', '417,646.95']. Copy the exact figures from the tool output."
+    }
+  ]
+}

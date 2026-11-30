@@ -1,0 +1,12 @@
+suite: 1144 passed, 7 warnings in 457.06s (0:07:37)
+head 62afccd start 2026-11-03T10:00:12
+== test start 2026-11-03T10:13:54
+exit 0 end 2026-11-03T10:23:42
+SCORE 94.0%   perfect 37/41   585s
+report: test.json
+== train start 2026-11-03T10:23:42
+exit 0 end 2026-11-03T10:39:30
+SCORE 96.8%   perfect 46/51   945s
+report: train.json
+head at end 62afccd
+ALLDONE

@@ -1,0 +1,11 @@
+{
+  "id": "q-1",
+  "created": "2026-08-16T00:00:00+00:00",
+  "validUntil": "2026-08-16T00:00:15+00:00",
+  "source": { "amount": "100.00", "currency": "USD" },
+  "target": { "amount": "0.00086500", "currency": "BTC" },
+  "conversionRate": { "amount": "0.0000086", "sourceCurrency": "USD", "targetCurrency": "BTC" },
+  "fee": { "amount": "0.99", "currency": "USD" },
+  "state": "COMPLETED",
+  "completed": "2026-08-16T00:00:10+00:00"
+}

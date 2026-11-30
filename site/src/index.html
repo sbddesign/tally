@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>tally: household books you own, kept by an agent you choose (alpha)</title>
+  <meta name="description" content="tally is an alpha, self-hosted accounting engine. Bank feeds become plain-text hledger entries on your own server, and a local or connected agent keeps the books. Experimental software: keep backups.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="alpha-bar" role="note">
+    <div class="wrap">
+      <strong>Alpha software.</strong> tally can lose or mis-file data and changes without notice between versions.
+      <a href="#alpha">Read the warnings before you try it</a>.
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="/" aria-label="tally home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><g><path d="M7 9v14M13 9v14M19 9v14M25 9v14"/><path d="M5 23.5 27 8.5"/></g></svg>
+        <span>tally</span>
+        <span class="badge badge-warn">alpha</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#feeds">Feeds</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#alpha">Alpha warnings</a></li>
+          <!-- if:public -->
+          <li><a href="https://github.com/sbddesign/tally">GitHub</a></li>
+          <!-- /if:public -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Household books you own, kept by an agent you choose.</h1>
+        <p class="lede">tally is a self-hosted accounting engine. Bank feeds become entries in a plain-text
+          <a href="https://hledger.org">hledger</a> journal on your own server. An agent does the bookkeeping, and
+          the browser shows the household what came in, what went out and what needs attention.</p>
+        <div class="actions">
+          <!-- if:public -->
+          <a class="btn btn-primary" href="https://github.com/sbddesign/tally/releases">Get it</a>
+          <!-- /if:public -->
+          <!-- if:private -->
+          <span class="btn btn-soon" role="note">Get it · coming soon</span>
+          <!-- /if:private -->
+          <a class="btn btn-quiet" href="#alpha">Read the alpha warnings</a>
+        </div>
+        <p class="meta">Current release: v0.1.0-alpha.6. <!-- if:public -->Open source; <a href="https://github.com/sbddesign/tally/releases">releases on GitHub</a>.<!-- /if:public --></p>
+      </div>
+
+      <figure class="demo" aria-labelledby="demo-cap">
+        <div class="demo-frame">
+          <div class="strip">
+            <p class="strip-title">January 2026</p>
+            <dl class="figs">
+              <div class="fig fig-net"><dt>Net</dt><dd class="tone-pos">+$4,931.82</dd></div>
+              <div class="fig"><dt>In</dt><dd class="tone-pos">+$7,800.00</dd></div>
+              <div class="fig"><dt>Out</dt><dd>−$2,868.18</dd></div>
+            </dl>
+          </div>
+          <p class="day">Mon, Jan 12</p>
+          <div class="row is-open">
+            <span class="dot c-teal" aria-hidden="true"></span>
+            <span class="row-main"><span class="row-title">Georgia Power</span><span class="row-meta">Electric · Utilities · Checking</span></span>
+            <span class="row-amt">−$138.75</span>
+          </div>
+          <div class="row">
+            <span class="dot c-none" aria-hidden="true"></span>
+            <span class="row-main"><span class="row-title">Chipotle</span><span class="row-meta">Uncategorized · Visa</span></span>
+            <span class="row-amt">−$14.85</span>
+          </div>
+          <div class="sheet" aria-label="Transaction detail">
+            <p class="sheet-cap">Transaction</p>
+            <p class="sheet-amt">−$138.75</p>
+            <p class="sheet-merchant">Georgia Power</p>
+            <p class="sheet-books">In the books</p>
+            <ul class="postings">
+              <li><span>Electric<code>expenses:utilities:electric</code></span><span class="num">$138.75</span></li>
+              <li><span>Checking<code>assets:bank:checking</code></span><span class="num">−$138.75</span></li>
+            </ul>
+            <p class="tech"><code>ext_id:simplefin:TRN-8f1a</code></p>
+          </div>
+        </div>
+        <figcaption id="demo-cap">Example data, not a real household. Plain English first; the hledger entry is one tap away.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" aria-labelledby="claims-title">
+      <div class="wrap">
+        <h2 id="claims-title">What tally is for</h2>
+        <ul class="claims">
+          <li>
+            <h3>Your books are plain text you own.</h3>
+            <p>The ledger is an ordinary hledger journal directory on your server. Ledger totals come from running the
+              real <code>hledger</code> over those files, so there is no second store of transactions to export from.
+              Balances your feeds report are shown beside them for comparison.</p>
+          </li>
+          <li>
+            <h3>Choose the agent that keeps your books.</h3>
+            <p>A built-in agent runs on your own machine against Ollama. You can also connect your own MCP or HTTP agent
+              with a separate credential you can revoke at any time.</p>
+          </li>
+          <li>
+            <h3>Private by default.</h3>
+            <p>The server is meant to be reached over Tailscale, and access to your books requires the server key,
+              a person's passkey or an agent credential. With the built-in local agent, your books stay in the
+              house.</p>
+          </li>
+          <li>
+            <h3>Calm for the person who didn't set it up.</h3>
+            <p>The browser answers "what did we spend and earn lately?" on a phone, flags what needs attention, and
+              keeps account paths and postings one tap away instead of in the opening line.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="wrap section" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><h3>Feeds pull from your institutions.</h3>
+          <p>Connectors fetch balances and transactions and append them to the journal. Stable IDs help prevent
+            repeat imports. Review overlapping uploads for possible duplicates. New transactions land as Uncategorized
+            until they are filed.</p></li>
+        <li><h3>Every write is checked.</h3>
+          <p>Writes are locked, validated with <code>hledger check</code>, rolled back on failure, and can be committed
+            to git. When a feed supplies a usable balance, tally can check it against the journal and flag a difference
+            for reconciliation.</p></li>
+        <li><h3>An agent does the bookkeeping.</h3>
+          <p>Categorizing, editing balanced entries, importing statements and refreshing feeds are tools the agent
+            calls through tally's API. The agent never edits files itself.</p></li>
+        <li><h3>The household reads the result.</h3>
+          <p>A phone-first web app shows the period summary, what needs attention and recent activity across separate
+            books. It can be added to a home screen.</p></li>
+      </ol>
+    </section>
+
+    <section id="feeds" class="wrap section" aria-labelledby="feeds-title">
+      <h2 id="feeds-title">Feeds in alpha.6</h2>
+      <p class="lede">What each feed reads, and what has not been checked yet.</p>
+      <ul class="feeds">
+        <li><span class="feed-name">SimpleFIN Bridge</span><span class="feed-note">Covers most US banks, cards and brokerages.</span></li>
+        <li><span class="feed-name">Strike</span><span class="feed-note">USD and bitcoin balances. Imports only the history Strike's API exposes.</span></li>
+        <li><span class="feed-name">Bitcoin wallet</span><span class="feed-note">Watch-only, through your own Bitcoin Core node. Single-sig or multisig.</span></li>
+        <li><span class="feed-name">Statements you keep yourself</span><span class="feed-note">CSV import for accounts with no feed, such as Venmo, Apple Cash, HSA or 401(k).</span></li>
+        <li><span class="feed-name">Stripe</span><span class="feed-note">Read-only restricted key. <span class="badge badge-warn">not yet checked on a live account</span></span></li>
+        <li><span class="feed-name">PayPal</span><span class="feed-note">Reporting API, read-only. <span class="badge badge-warn">tested only against saved sample responses</span></span></li>
+      </ul>
+      <p class="note">Bitcoin is a native commodity: BTC balances come first, with a separate USD valuation from a saved
+        Coinbase spot price.</p>
+    </section>
+
+    <section id="agents" class="wrap section" aria-labelledby="agents-title">
+      <h2 id="agents-title">Agents</h2>
+      <div class="split">
+        <div>
+          <h3>Built-in and local</h3>
+          <p>The bundled agent runs on your laptop against Ollama (<code>gemma4:e4b-it-qat</code>) and talks to you
+            through a terminal chat app. It has no internet access and no hledger of its own; its only side effects are
+            calls to your tally server.</p>
+        </div>
+        <div>
+          <h3>Bring your own</h3>
+          <p>Create a dedicated connection under Settings → Agent connections and use it from any MCP host or HTTP
+            client. Connections can be limited to selected books and revoked at any time. They cannot manage people,
+            passkeys, feed credentials or other agents.</p>
+        </div>
+      </div>
+      <p class="callout">A cloud-hosted agent may send what it reads to its provider. Choose an agent you trust with
+        financial data. Model answers can be wrong: review the postings it writes.</p>
+    </section>
+
+    <section id="alpha" class="wrap section" aria-labelledby="alpha-title">
+      <div class="warning">
+        <h2 id="alpha-title">Before you try it</h2>
+        <p class="warning-lead">tally is alpha software. Use it at your own risk.</p>
+        <ul>
+          <li><strong>It is experimental.</strong> It may lose data, import a transaction twice, or file it in the wrong
+            place. Some sync paths can still flag possible duplicates that need a person to review.</li>
+          <li><strong>Keep backups.</strong> Back up the journal and the SQLite database before every upgrade. The
+            database holds people, passkeys and agent credentials and cannot be rebuilt from the journal.</li>
+          <li><strong>Expect breaking changes.</strong> Alpha upgrades may break compatibility with earlier versions.</li>
+          <li><strong>You own its security.</strong> tally is self-hosted. Keeping the server private, patched and
+            backed up is your job.</li>
+          <li><strong>Agents make mistakes.</strong> The built-in model is measured on a test set, not guaranteed. Check
+            what it writes.</li>
+          <li><strong>Not financial, tax or legal advice.</strong> tally records and summarizes what your feeds and
+            agents give it. It does not tell you what to do with money.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="try" class="wrap section" aria-labelledby="try-title">
+      <h2 id="try-title">Trying the alpha</h2>
+      <!-- if:private -->
+      <p>The alpha is open to invited technical testers who run their own server. If you are invited you will get the
+        installation guide and release notes for v0.1.0-alpha.6.</p>
+      <!-- /if:private -->
+      <!-- if:public -->
+      <p>Download v0.1.0-alpha.6 from <a href="https://github.com/sbddesign/tally/releases">GitHub
+        releases</a> and read its release notes before you install. tally is open source under the
+        {{licence}} licence.</p>
+      <!-- /if:public -->
+      <dl class="kv">
+        <div><dt>Server</dt><dd>NixOS on x86_64-linux is the tested target. Other platforms are not release-verified.</dd></div>
+        <div><dt>Network</dt><dd>Tailscale for remote browser access, or an SSH tunnel.</dd></div>
+        <div><dt>Built-in agent</dt><dd>A machine running Ollama. Not needed for the server or for your own MCP agent.</dd></div>
+        <div><dt>Banks</dt><dd>A SimpleFIN Bridge account for US bank feeds.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <p>tally v0.1.0-alpha.6 · alpha software, no warranty.</p>
+      <!-- if:public -->
+      <p><a href="https://github.com/sbddesign/tally">Source on GitHub</a> · {{licence}}</p>
+      <!-- /if:public -->
+      <p>Built on <a href="https://hledger.org">hledger</a>. Figtree font, SIL Open Font License.</p>
+    </div>
+  </footer>
+</body>
+</html>

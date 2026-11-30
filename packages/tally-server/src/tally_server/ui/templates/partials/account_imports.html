@@ -1,0 +1,43 @@
+{% from "macros.html" import icon, badge, import_badge %}
+<div id="account-imports"{% if import_poll_run %} hx-get="/accounts/{{ name }}/imports?watch={{ import_poll_run }}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  {% if request.query_params.get('statement_refresh') == 'unavailable' %}<p class="inline-warn" role="status">No new refresh started. A refresh is already running or today’s refresh budget is used up. Try again when a refresh is available.</p>{% endif %}
+  {% if import_poll_run %}<p class="hint" role="status">Processing retained statements. This account will update when the refresh finishes.</p>{% endif %}
+  {% if import_pending %}<p class="inline-warn" role="status">{{ import_pending | plural("statement") }} awaiting processing. A refresh may already be running or today’s budget may be used up. Use Retry import when a refresh is available.</p>{% endif %}
+  {% if import_failed %}<p class="error" role="status">{{ import_failed | plural("import") }} needs attention. Review the details below before retrying.</p>{% endif %}
+  {% if import_changed %}<p class="inline-warn" role="status">Accepted source files have changed. Review the statement history below before uploading a revised statement.</p>{% endif %}
+  <details class="disclosure"{% if import_pending or import_failed or import_changed or import_poll_run %} open{% endif %}>
+    <summary>{{ icon("chevron", "i disc-chev") }}Statement history · {{ imports | length }}</summary>
+    <div class="disc-body">
+      {% if not imports %}<p class="muted">No statements imported yet. Choose Import statement to upload a CSV, check the preview and add it to this account.</p>{% endif %}
+      <ul class="statement-history">
+      {% for entry in imports %}
+        <li>
+          <div class="statement-heading">{{ import_badge(entry.status) }}<strong>{{ entry.file_name }}</strong></div>
+          <p class="hint">{% if entry.submitted_at %}Submitted {{ entry.submitted_at | dt }}{% else %}No tracked upload; original result unknown{% endif %} · {{ "Source retained" if entry.source_available else "Source not in account folder" }}</p>
+          {% if entry.message %}<p class="small">{{ entry.message }}</p>{% endif %}
+          <div class="field-row">
+            {% if entry.id %}<a class="textlink" href="/accounts/{{ name }}/imports/{{ entry.id }}">Import details{{ icon("chevron") }}</a>{% endif %}
+            {% if entry.status in ('pending', 'failed') %}<form method="post" action="/accounts/{{ name }}/imports/{{ entry.id }}/retry"><button class="btn btn-quiet btn-sm" type="submit"{% if import_poll_run %} disabled{% endif %}>Retry import</button></form>{% endif %}
+          </div>
+        </li>
+      {% endfor %}
+      </ul>
+      <p class="hint">Source files are kept for later processing. Repeated uploads appear as separate events; matching transaction identities are imported once. Categorization and posting corrections stay with your agent.</p>
+    </div>
+  </details>
+  <details class="disclosure">
+    <summary>{{ icon("chevron", "i disc-chev") }}Statement processing{% if manual_refresh and manual_refresh.status in ('failed', 'partial') %} · needs attention{% endif %}</summary>
+    <div class="disc-body">
+      <p class="hint">Refresh statements processes retained files and recorded balances across all accounts and books. Shared totals are not counts for an individual upload.</p>
+      <p class="hint">{{ manual_budget }} refresh requests left today.{% if manual_budget <= 0 %} Today’s refresh budget is used up; try again tomorrow.{% endif %}</p>
+      {% if manual_refresh %}
+      <p class="small">Latest shared refresh #{{ manual_refresh.id }} · {{ badge(manual_refresh.status) }} · {{ manual_refresh.started_at | dt }}</p>
+      {% if manual_refresh.error %}<p class="error" role="alert">{{ manual_refresh.error }}</p>{% endif %}
+      {% endif %}
+      <div class="field-row">
+        <form method="post" action="/accounts/{{ name }}/refresh-statements"><button class="btn btn-quiet btn-sm" type="submit"{% if import_poll_run %} disabled title="A refresh is already running"{% elif manual_budget <= 0 %} disabled title="Today’s refresh budget is used up"{% endif %}>{{ icon("refresh") }}Refresh statements</button></form>
+        <a class="textlink" href="/sync">All refresh results{{ icon("chevron") }}</a>
+      </div>
+    </div>
+  </details>
+</div>

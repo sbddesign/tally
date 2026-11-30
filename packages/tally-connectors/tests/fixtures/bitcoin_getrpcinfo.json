@@ -1,0 +1,13 @@
+{
+  "result": {
+    "active_commands": [
+      {
+        "method": "getrpcinfo",
+        "duration": 9
+      }
+    ],
+    "logpath": "/data/regtest/debug.log"
+  },
+  "error": null,
+  "id": 1
+}

@@ -1,0 +1,50 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, empty, badge, reauth_link, freshness_badge, chain_lag_badge %}
+{% block title %}Sync runs{% endblock %}
+{% block content %}
+<div class="page page-wide">
+  <a class="backlink" href="/connectors">{{ icon("back") }}Feeds</a>
+  <header class="page-head">
+    <h1 class="page-title">Sync runs</h1>
+  </header>
+  {% if runs is none %}
+    {{ empty("Feeds aren't available on this server.", "", "feeds") }}
+  {% elif not runs %}
+    {{ empty("No runs yet.", "Refresh a feed and its run will appear here.", "clock") }}
+  {% else %}
+  <div class="table-wrap">
+  <table class="table runs">
+    <thead><tr>
+      <th scope="col">Run</th><th scope="col">Feed</th><th scope="col">Status</th><th scope="col">Started → finished</th><th scope="col">Window</th>
+      <th scope="col" class="num">New</th><th scope="col" class="num">Skipped</th><th scope="col" class="num">Requests</th><th scope="col">Commit</th>
+    </tr></thead>
+    <tbody>
+    {% for r in runs %}
+      <tr>
+        <td data-label="Run" class="num">#{{ r.id }}</td>
+        <td data-label="Feed">{{ r.connector_id }}{% if r.dry_run %} {{ badge("muted", "dry run") }}{% endif %}</td>
+        <td data-label="Status">
+          {{ badge(r.status) }}{% if r.error %}<span class="cell-meta tone-bad" title="{{ r.error }}">{{ r.error | truncate(90) }}</span>{% endif %}{% with run=r %}{% include "partials/warning_groups.html" %}{% endwith %}{% if r.reauth %}{{ reauth_link(r) }}{% endif %}
+          {% if r.accounts and r.accounts.accounts %}
+          <details class="run-history-accounts">
+            <summary>Account data</summary>
+            <ul>{% for s in r.accounts.accounts %}
+              <li>{{ s.ledger_account | name }}{% if s.freshness != "no_source_date" %} · {{ s.balance_date | short_date(today_date) }}{% endif %} {{ freshness_badge(s.freshness, s.balance_date, s.max_balance_date, today_date) }} {{ chain_lag_badge(s.chain_lag) }}</li>
+            {% endfor %}</ul>
+          </details>
+          {% endif %}
+        </td>
+        <td data-label="Started"><span class="cell-title">{{ r.started_at | rel }}</span><span class="cell-meta">{{ r.started_at | dt }}{% if r.finished_at %} → {{ r.finished_at | dt }}{% endif %}</span></td>
+        <td data-label="Window">{% if r.window_start %}{{ r.window_start | short_date(today_date) }} → {{ r.window_end | short_date(today_date) }}{% else %}<span class="muted">balances only</span>{% endif %}</td>
+        <td data-label="New" class="num">{{ r.txns_new }}</td>
+        <td data-label="Skipped" class="num">{{ r.txns_skipped }}</td>
+        <td data-label="Requests" class="num">{{ r.requests_used }}</td>
+        <td data-label="Commit">{% if r.git_sha %}<code>{{ r.git_sha | shortsha }}</code>{% else %}<span class="muted">—</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

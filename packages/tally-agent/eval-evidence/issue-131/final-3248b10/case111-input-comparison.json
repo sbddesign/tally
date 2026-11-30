@@ -1,0 +1,11 @@
+{
+  "case_id": 111,
+  "first_thought_identical": true,
+  "first_tool_identical": true,
+  "first_args_identical": true,
+  "observation_except_revision_identical": true,
+  "seed_revision": "056efdd338ca56959a8efd9cf4ac3a273669c90633875d391b9ac6ea208804ec",
+  "saved_revision": "b9d2cff5b4f61c3afd2fe74d273c54003879a60d76b3f97649644c6f735a9d5c",
+  "source_mechanism": "tally_core/editing.py snapshot includes absolute root path in sha256; EvalProgram allocates a new temporary case directory each time",
+  "conclusion": "Inference: changed opaque revision token can account for divergent second-step behavior; these are not identical prompt bytes after the first observation. No inference replay performed."
+}

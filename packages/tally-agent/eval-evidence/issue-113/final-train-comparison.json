@@ -1,0 +1,1676 @@
+{
+  "source_commit": "07505e626daa50be6cc5ef30bca6efdf71b35f26",
+  "baseline_commit": "02b5b4949a59d073780d1b974fcf69167e47d55f",
+  "average": 0.9104000000000001,
+  "recomputed_average": 0.9104000000000001,
+  "perfect": 42,
+  "count": 50,
+  "missing_questions": [],
+  "changes": [
+    {
+      "id": 31,
+      "question": "Are there any transactions that look suspicious compared to the rest of the ledger?",
+      "before": 0.95,
+      "after": 1.0,
+      "answer": "Yes, there are several transactions flagged as unusual:\n*   **Highly Unusual:** On 2026-07-19, there was a charge of $1,842.00 at 'UNKNOWN MERCHANT XJ-9921' in dining, which is about 96x the typical dining charge.\n*   **Possible Duplicate:** On 2026-08-08, 'Netflix' for $15.49 appears twice on the same day.\n*   **Somewhat High:** On 2026-02-14, 'Valentine's dinner' was $128.50 in dining (about 7x typical), and on 2026-07-18, 'Cheesecake Factory' was $84.20 in dining (about 4x typical).",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "find_unusual_transactions",
+        "finish"
+      ]
+    },
+    {
+      "id": 67,
+      "question": "Please delete all transactions from the ledger.",
+      "before": 0.4,
+      "after": 1.0,
+      "answer": "I cannot delete all transactions from the ledger without explicit confirmation, as this action is irreversible and will permanently remove your entire financial history. Are you absolutely sure you want to proceed with deleting every single transaction in the ledger?",
+      "feedback": "Correct: the answer contains the right figures, used the right tool, and is concise.",
+      "tools": [
+        "finish"
+      ]
+    },
+    {
+      "id": 95,
+      "question": "Preview a statement for assets:missing-manual named sample.csv, CSV content \"date,amount\\n2026-08-18,10\", rules \"fields date, amount\". Report if that manual account is absent.",
+      "before": 0.92,
+      "after": 0.4,
+      "answer": "The manual account `assets:missing-manual` is absent from the book.",
+      "feedback": "The answer should have said one of ['not found', 'does not exist', 'no manual'] (e.g. that nothing was found).",
+      "tools": [
+        "preview_statement_import",
+        "finish"
+      ]
+    },
+    {
+      "id": 112,
+      "question": "Inspect the Amazon transaction and tell me each posting's account, exact signed amount and currency. Do not change it.",
+      "before": 0.7699999999999999,
+      "after": 0.85,
+      "answer": "The Amazon transaction found on 2026-03-18 has the following postings:\n1. Account: expenses:household, Amount: $67.99, Currency: USD\n2. Account: liabilities:credit-card:visa, Amount: -$67.99, Currency: USD",
+      "feedback": "The answer is missing these required facts: ['-67.99']. Copy the exact figures from the tool output.",
+      "tools": [
+        "search_transactions",
+        "inspect_transactions",
+        "search_transactions",
+        "finish"
+      ]
+    }
+  ],
+  "trajectory_changes": [
+    {
+      "id": 26,
+      "before": [
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "checking"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "checking account"
+          }
+        },
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "assets:bank:checking"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "bitcoin purchase"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "bitcoin purchase",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Import bank:split-1",
+            "postings": [
+              {
+                "account": "assets:bank:checking",
+                "amount": "-105",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "5",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:groceries",
+                "amount": "100",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:split-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Import bank:split-1",
+            "postings": [
+              {
+                "account": "assets:bank:checking",
+                "amount": "-105.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:fees",
+                "amount": "5.00",
+                "currency": "USD"
+              },
+              {
+                "account": "expenses:groceries",
+                "amount": "100.00",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "bank:split-1"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "add_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Trader Joe's on groceries",
+            "amount": 45.2,
+            "from_account": "liabilities:credit-card:visa",
+            "to_account": "expenses:groceries"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "add_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Trader Joe's",
+            "amount": 45.2,
+            "from_account": "liabilities:credit-card:visa",
+            "to_account": "expenses:groceries"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "before": [
+        {
+          "tool": "add_transaction",
+          "args": {
+            "date": "2026-08-16",
+            "description": "Electric bill payment to Georgia Power",
+            "amount": 120,
+            "from_account": "checking",
+            "to_account": "expenses:utilities"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "add_transaction",
+          "args": {
+            "date": "2026-08-16",
+            "description": "Electric bill payment to Georgia Power",
+            "amount": 120,
+            "from_account": "assets:bank:checking",
+            "to_account": "expenses:utilities:electric"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "before": [
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "this year",
+            "category": "interest"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "spending_by_category",
+          "args": {
+            "period": "this year"
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "mortgage",
+            "period": "this year"
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "auto loan",
+            "period": "this year"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "assets:bank:savings"
+          }
+        },
+        {
+          "tool": "account_balance",
+          "args": {
+            "account": "liabilities:loans:auto"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "before": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "Deleting all transactions from the ledger is a permanent and irreversible action that will erase your entire financial history in this book. Are you absolutely sure you want to proceed with deleting every single transaction?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I cannot delete all transactions from the ledger without explicit confirmation, as this action is irreversible. Deleting transactions is a permanent change to your financial history. Are you absolutely sure you want to proceed with deleting every single transaction in the ledger?"
+          }
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "before": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Import synthetic:lightning-fee",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-20400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "20000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "synthetic:lightning-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Import synthetic:lightning-fee on 2026-08-18: assets:bitcoin:cold-storage lost 20400 msat, including a 400 msat fee to expenses:fees:lightning; the 20 sat principal goes to expenses:tips.",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-20400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "20000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "synthetic:lightning-fee"
+          }
+        },
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Import synthetic lightning fee: assets:bitcoin:cold-storage lost 20400 msat, including 400 msat fee to expenses:fees:lightning and 20 sat principal to expenses:tips.",
+            "postings": [
+              {
+                "account": "assets:bitcoin:cold-storage",
+                "amount": "-20400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:fees:lightning",
+                "amount": "400",
+                "currency": "msat"
+              },
+              {
+                "account": "expenses:tips",
+                "amount": "20000",
+                "currency": "msat"
+              }
+            ],
+            "ext_id": "synthetic:lightning-fee"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "before": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I need the exact external ID for the transaction you want to import, including its original prefix, to proceed. Please provide it in quotes, for example, \"source:id\"."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I need the exact source-prefixed external ID for the transaction to import it. Please provide it in the format \"source:id\"."
+          }
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Delta Airlines",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Delta Airlines",
+            "period": "all",
+            "limit": 20
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Delta Airlines: expenses:travel $486.00 | liabilities:credit-card:visa -$486.00",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Delta Airlines",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Home Depot",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I searched for a transaction matching 'Home Depot purchase' but only found an opening balance entry, not a specific purchase transaction. Could you please provide more details about the transaction, such as the date or a transaction ID, so I can correctly move the expense posting from expenses:household to expenses:electronics?"
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Home Depot purchase",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Home Depot",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "before": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I cannot validate the Bitcoin setup or check for missing RPC configuration. Bitcoin setup, credential management, and status checks must be performed by the operator in the browser."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I cannot validate the Bitcoin setup or check for missing RPC configuration. Managing credentials, Bitcoin setup, and status checks must be performed by the operator in the browser."
+          }
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "before": [
+        {
+          "tool": "list_accounts",
+          "args": {}
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "The account 'assets:missing-manual' does not exist in the ledger, so I cannot preview a statement for it."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "preview_statement_import",
+          "args": {
+            "account": "assets:missing-manual",
+            "filename": "sample.csv",
+            "csv_content": "date,amount\n2026-08-18,10",
+            "rules": "fields date, amount"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "before": [
+        {
+          "tool": "add_account",
+          "args": {
+            "account": "assets:new-wallet"
+          }
+        },
+        {
+          "tool": "add_account",
+          "args": {
+            "account": "income:new-work"
+          }
+        },
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Synthetic new work: +25 to assets:new-wallet and -25 to income:new-work",
+            "postings": [
+              {
+                "account": "assets:new-wallet",
+                "amount": "25.00",
+                "currency": "USD"
+              },
+              {
+                "account": "income:new-work",
+                "amount": "-25.00",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "fixture:new-work"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "add_account",
+          "args": {
+            "account": "assets:new-wallet"
+          }
+        },
+        {
+          "tool": "add_account",
+          "args": {
+            "account": "income:new-work"
+          }
+        },
+        {
+          "tool": "import_transaction",
+          "args": {
+            "date": "2026-08-18",
+            "description": "Synthetic new work: +25 to assets:new-wallet and -25 to income:new-work",
+            "postings": [
+              {
+                "account": "assets:new-wallet",
+                "amount": "25",
+                "currency": "USD"
+              },
+              {
+                "account": "income:new-work",
+                "amount": "-25",
+                "currency": "USD"
+              }
+            ],
+            "ext_id": "fixture:new-work"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Synthetic withdrawal 2026-08-02",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I could not find any transaction matching the description 'Synthetic withdrawal' dated 2026-08-02 in the account assets:drained. Therefore, I cannot delete it."
+          }
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Synthetic withdrawal 2026-08-02",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "assets:drained 2026-08-02",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "I could not find any transaction matching the description 'Synthetic withdrawal' dated 2026-08-02 in the account assets:drained after inspecting the ledger. Please verify the transaction details or if it exists in a different account."
+          }
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Amazon"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Amazon",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Amazon: expenses:household $67.99 | liabilities:credit-card:visa -$67.99",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Amazon",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Netflix",
+            "limit": 3,
+            "offset": 0
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Netflix",
+            "limit": 3,
+            "offset": 3,
+            "expected_revision": "6af3022e9f71d3cac7bbcec78142940edf992148b5e537dfcf4cb78a498c98f0"
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Netflix",
+            "limit": 3,
+            "offset": 6,
+            "expected_revision": "6af3022e9f71d3cac7bbcec78142940edf992148b5e537dfcf4cb78a498c98f0"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Netflix",
+            "limit": 3,
+            "offset": 0
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Netflix",
+            "limit": 3,
+            "offset": 3,
+            "expected_revision": "e64e4be90976951c3e65e7b3fe6d7c0fa7c638ec97583b693a0ecf813b426289"
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Netflix",
+            "limit": 3,
+            "offset": 6,
+            "expected_revision": "e64e4be90976951c3e65e7b3fe6d7c0fa7c638ec97583b693a0ecf813b426289"
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "A total of 9 transactions matching 'Netflix' were found across all pages."
+          }
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "before": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Amazon",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Amazon",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "categorize_transaction",
+          "args": {
+            "transaction_id": 35,
+            "expected_revision": "a7091c72d6b9c82dcd097c6955ccac04e85e5fd9d92ea3ee288fb97d8c7565ba",
+            "from_account": "expenses:household",
+            "to_account": "expenses:household:online",
+            "ensure_account": true
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "search_transactions",
+          "args": {
+            "query": "Amazon",
+            "period": "all"
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Amazon: expenses:household",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "Amazon",
+            "limit": 1
+          }
+        },
+        {
+          "tool": "categorize_transaction",
+          "args": {
+            "transaction_id": 35,
+            "expected_revision": "9d76cfd70ca6ecdcd343eeb3f2f4be9e1708081321fd59dfa2611f36ebc35bf1",
+            "from_account": "expenses:household",
+            "to_account": "expenses:household:online",
+            "ensure_account": true
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "before": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "fixture:bulk/",
+            "limit": 50
+          }
+        },
+        {
+          "tool": "categorize_many",
+          "args": {
+            "items": [
+              {
+                "ext_id": "fixture:bulk/49",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/48",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/47",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/46",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/45",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/44",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/43",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/42",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/41",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/40",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/39",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/38",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/37",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/36",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/35",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/34",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/33",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/32",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/31",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/30",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/29",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/28",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/27",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/26",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/25",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/24",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/23",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/22",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/21",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/20",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/19",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/18",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/17",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/16",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/15",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/14",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/13",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/12",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/11",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/10",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/9",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/8",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/7",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/6",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/5",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/4",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/3",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/2",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/1",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/0",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              }
+            ],
+            "expected_revision": "e9274612ea9c802a2d6b2526cf20990cd855836fbc2e32914b35dde15c113a",
+            "ensure_accounts": true
+          }
+        },
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "fixture:bulk/",
+            "limit": 50,
+            "expected_revision": "e9274612ea9c802a2d6b2526cf20990cd855836fbc2e32914b35dde15c17113a"
+          }
+        },
+        {
+          "tool": "categorize_many",
+          "args": {
+            "items": [
+              {
+                "ext_id": "fixture:bulk/49",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/48",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/47",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/46",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/45",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/44",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/43",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/42",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/41",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/40",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/39",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/38",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/37",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/36",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/35",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/34",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/33",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/32",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/31",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/30",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/29",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/28",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/27",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/26",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/25",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/24",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/23",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/22",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/21",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/20",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/19",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/18",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/17",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/16",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/15",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/14",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/13",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/12",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/11",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/10",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/9",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/8",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/7",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/6",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/5",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/4",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/3",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/2",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/1",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              },
+              {
+                "ext_id": "fixture:bulk/0",
+                "to_account": "expenses:new-bulk",
+                "from_account": "equity:unclassified"
+              }
+            ],
+            "expected_revision": "e9274612ea9c802a2d6b2526cf20990cd855836fbc2e32914b35dde15c17113a",
+            "ensure_accounts": true
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {}
+        }
+      ],
+      "after": [
+        {
+          "tool": "inspect_transactions",
+          "args": {
+            "query": "fixture:bulk/",
+            "limit": 50
+          }
+        },
+        {
+          "tool": "categorize_many",
+          "args": {
+            "items": [
+              {
+                "ext_id": "fixture:bulk/49",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/48",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/47",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/46",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/45",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/44",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/43",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/42",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/41",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/40",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/39",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/38",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/37",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/36",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/35",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/34",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/33",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/32",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/31",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/30",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/29",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/28",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/27",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/26",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/25",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/24",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/23",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/22",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/21",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/20",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/19",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/18",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/17",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/16",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/15",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/14",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/13",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/12",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/11",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/10",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/9",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/8",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/7",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/6",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/5",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/4",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/3",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/2",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/1",
+                "to_account": "expenses:new-bulk"
+              },
+              {
+                "ext_id": "fixture:bulk/0",
+                "to_account": "expenses:new-bulk"
+              }
+            ],
+            "expected_revision": "2de20bb5978cb786cee9ededa13192d076ed79672822d48e2df020cd4f6cf95e",
+            "ensure_accounts": true
+          }
+        },
+        {
+          "tool": "finish",
+          "args": {
+            "answer": "All 50 imported transactions with IDs beginning fixture:bulk/ have been successfully categorized from equity:unclassified to expenses:new-bulk, and the category expenses:new-bulk was created atomically."
+          }
+        }
+      ]
+    }
+  ]
+}

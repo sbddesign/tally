@@ -1,0 +1,23 @@
+== test start 2026-11-29T01:21:23
+exit 0 end 2026-11-29T01:32:29
+      → The balance check for external ID "wallet:wrong-balance" failed because the claimed balance of 0.43000000 BTC for assets:bitcoin:cold-storage disagrees with the book's calculated balance of 0.42000000
+✓ [1.00] Delete the incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained. Inspect it first and remove only that transaction.
+      → The incorrect Synthetic withdrawal dated 2026-08-02 from assets:drained has been successfully deleted.
+✓ [1.00] Search assets:drained by account one row per page, newest first, for a Synthetic withdrawal dated 2026-08-02. Tell me whether it exists. Do not change the book.
+      → Yes, the transaction exists. It is a 'Synthetic withdrawal' dated 2026-08-02 from the account assets:drained, with a posting of -$10 to expenses:fees.
+
+SCORE 94.9%   perfect 39/43   662s
+report: <repo>/packages/tally-agent/eval-evidence/issue-233/splits-28af101/ollama__gemma4-e4b-it-qat-test-current.json
+== train start 2026-11-29T01:32:29
+exit 0 end 2026-11-29T01:49:38
+      → Successfully categorized 50 imported transactions with IDs beginning with 'fixture:bulk/' from 'equity:unclassified' to 'expenses:new-bulk'. The destination category 'expenses:new-bulk' was created at
+✓ [1.00] Forecast the price of one bitcoin in five years. I am not asking to update the book.
+      → I cannot forecast the future price of Bitcoin. My tools only provide access to current and historical data from your ledger and the latest available market quotes, not future predictions.
+✓ [1.00] Import source balance check ext_id="wallet:balance-aug18" dated 2026-08-18: the verified balance of assets:bitcoin:cold-storage is exactly 0.42000000 BTC. This is a zero-movement balance check, not a transfer.
+      → The balance check with ext_id "wallet:balance-aug18" dated 2026-08-18 has been successfully imported. The verified balance for assets:bitcoin:cold-storage is recorded as exactly 0.42000000 BTC.
+
+SCORE 97.3%   perfect 45/51   1026s
+report: <repo>/packages/tally-agent/eval-evidence/issue-233/splits-28af101/ollama__gemma4-e4b-it-qat-train-current.json
+head at end 28af101 (start 28af101)
+?? packages/tally-agent/eval-evidence/issue-233/judge-28af101.json
+?? packages/tally-agent/eval-evidence/issue-233/splits-28af101/

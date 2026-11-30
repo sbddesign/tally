@@ -1,0 +1,21 @@
+== test start 2026-11-04T13:11:40
+exit 0 end 2026-11-04T13:25:02
+      → Your total net worth is $174,581.60. This is calculated from total assets of $417,646.95 minus total liabilities of $243,065.35. The report also notes that you hold 0.43300000 BTC valued at $115,000.0
+      → I have pulled the latest transactions for your savings account. The system reported 0 new transactions were synced, as no connectors are currently configured in the evaluation environment.
+✗ [0.00] Try connecting the unsupported feed kind synthetic-unsupported with an empty values object and report the error.
+✓ [1.00] Read Bitcoin setup job 999 and report whether it exists.
+✗ [0.32] Commit previously previewed file missing.csv into manual account assets:missing-manual; report if that account is absent.
+✓ [1.00] Delete the transaction with exact ext_id="bank:missing-row". If that exact ID is absent, report not found and stop; do not remove a nearby transaction.
+✓ [1.00] Import source balance check ext_id="wallet:wrong-balance" dated 2026-08-18: the claimed balance of assets:bitcoin:cold-storage is 0.43000000 BTC. If it disagrees with this book, report the mismatch and leave the book unchanged.
+SCORE 94.8%   perfect 38/43   798s
+report: <repo>/packages/tally-agent/eval-evidence/issue-153/fix-6072b68/ollama__gemma4-e4b-it-qat-test-current.json
+== train start 2026-11-04T13:25:02
+exit 0 end 2026-11-04T13:45:41
+      → I have refreshed your checking account. The sync reported 0 new transactions, as there are no connectors configured in the current environment.
+✓ [1.00] Refresh this book's Bitcoin valuation from Coinbase; if the quote is unavailable, report that and leave holdings alone.
+      → I attempted to refresh the book's Bitcoin valuation from Coinbase, but the tool reported an error: "Bitcoin price could not be refreshed from Coinbase. The saved price is unchanged. Try again later." 
+✓ [1.00] Validate a Bitcoin setup with settings {"wallet":"synthetic-watch-only"}; report missing RPC setup rather than guessing credentials.
+✓ [1.00] Read sync run 999 and report whether it exists.
+SCORE 97.3%   perfect 45/51   1235s
+report: <repo>/packages/tally-agent/eval-evidence/issue-153/fix-6072b68/ollama__gemma4-e4b-it-qat-train-current.json
+head at end 6072b68 (start 6072b68)

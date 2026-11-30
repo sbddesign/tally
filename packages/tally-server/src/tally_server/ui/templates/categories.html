@@ -1,0 +1,15 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon, period_control %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<div class="page">
+  <a class="backlink" href="/?period={{ period | urlencode }}">{{ icon("back") }}Activity</a>
+  <header class="page-head">
+    <h1 class="page-title">Categories</h1>
+    {{ period_control("/categories/view", "#categories-view", period, periods) }}
+  </header>
+  <p class="lede">Need a new expense or income category? Ask your connected agent to create it, for example “Create a Lightning fees expense category.” Categories appear here once they have activity in the selected period. <a href="/settings/agents">Connect an agent</a>.</p>
+  {% if period_error %}<div class="error" role="alert">{{ period_error }} Showing this month instead.</div>{% endif %}
+  {% include "partials/categories_view.html" %}
+</div>
+{% endblock %}

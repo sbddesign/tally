@@ -1,0 +1,9 @@
+<div class="manual-tools" aria-label="Bitcoin price">
+  <p class="hint">{% if btc_price %}Saved price: {{ btc_price[1] | usd }} per BTC, as of {{ btc_price[0] | short_date }}.{% else %}No USD price saved for Bitcoin.{% endif %} Refresh to use the current Coinbase spot price.</p>
+  <form method="post" action="/prices/BTC/refresh" hx-post="/prices/BTC/refresh" hx-target="#price-refresh-result" hx-swap="innerHTML" hx-disabled-elt="find button" hx-indicator="this">
+    <input type="hidden" name="account_name" value="{{ price_account }}">
+    <button type="submit" class="btn btn-quiet">{{ icon("refresh") }}Refresh Bitcoin price</button>
+    <span class="htmx-indicator" role="status">Fetching price from Coinbase…</span>
+  </form>
+  <div id="price-refresh-result" aria-live="polite"></div>
+</div>

@@ -1,0 +1,69 @@
+{% extends "bare.html" if hx else "base.html" %}
+{% from "macros.html" import icon %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<div class="page">
+  <header class="page-head">
+    <h1 class="page-title">Books</h1>
+  </header>
+  <p class="lede">Everything tally shows comes from running <a href="https://hledger.org" rel="noopener">hledger</a> over plain-text journal files on this server. There is no other copy of the books.</p>
+
+  <section class="facts" aria-labelledby="manage-books-title">
+    <h2 class="section-title" id="manage-books-title">Your books</h2>
+    <ul class="file-list">{% for book in available_books %}<li><a href="/b/{{ book.id }}/books"{% if book.id == selected_book.id %} aria-current="page"{% endif %}>{{ book.name }}</a></li>{% endfor %}</ul>
+    <form method="post" action="/books/rename" class="book-form">
+      <div class="field"><label for="book-name">Name of this book</label><input class="input" id="book-name" name="name" value="{{ selected_book.name }}" maxlength="100" required></div>
+      <button class="btn btn-quiet" type="submit">Rename book</button>
+    </form>
+    <form method="post" action="/books/create" class="book-form">
+      <div class="field"><label for="new-book-name">New book name</label><input class="input" id="new-book-name" name="name" maxlength="100" placeholder="Business" required></div>
+      <button class="btn btn-primary" type="submit">Create book</button>
+    </form>
+    <p class="muted">A new book starts empty. Add an account or assign a feed to begin.</p>
+  </section>
+  <section class="facts" aria-labelledby="journal-title">
+    <h2 class="section-title" id="journal-title">Journal for {{ selected_book.name }}</h2>
+    <dl class="kv">
+      <div><dt>Directory</dt><dd><code class="path">{{ journal_dir }}</code></dd></div>
+      <div><dt>Layout</dt><dd>{% if multi_file %}Multi-file: <code>main.journal</code> includes the files below{% else %}Single file{% endif %}{% if strict %} · declared accounts are enforced{% endif %}</dd></div>
+      <div><dt>Files</dt><dd><ul class="file-list">{% for f in files %}<li>{{ icon("file") }}<code>{{ f }}</code></li>{% endfor %}</ul></dd></div>
+      <div><dt>Contents</dt><dd>{{ txn_count | plural("transaction") }} across {{ accounts | plural("account") }}{% if declared %} ({{ declared }} declared){% endif %}{% if first_date %} · {{ first_date | short_date }} to {{ last_date | short_date }}{% endif %}</dd></div>
+      <div><dt>Today</dt><dd>{{ today }} <span class="muted">(the date the books are read as of)</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="facts" aria-labelledby="money-title">
+    <h2 class="section-title" id="money-title">Currencies</h2>
+    <dl class="kv">
+      <div><dt>Commodities</dt><dd>{% if commodities %}{% for c in commodities %}<code>{{ c }}</code>{% if not loop.last %} {% endif %}{% endfor %}{% else %}<span class="muted">none yet</span>{% endif %}</dd></div>
+      {% for p in prices %}
+      <div><dt>{{ p.commodity }} price</dt><dd>{% if p.price is not none %}{{ p.price | usd }} <span class="muted">as of {{ p.date | short_date }}</span>{% else %}<span class="muted">no price recorded</span>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
+    {% include "partials/bitcoin_price.html" %}
+  </section>
+
+  <section class="facts" aria-labelledby="history-title">
+    <h2 class="section-title" id="history-title">History</h2>
+    <dl class="kv">
+      <div><dt>Git</dt><dd>{% if git_enabled and commit %}Every write is committed. Latest: <code>{{ commit.sha | shortsha }}</code> · {{ commit.message }} <span class="muted">· {{ commit.date | dt }}</span>{% elif git_enabled %}<span class="muted">The journal directory is not its own git repository, so writes are not committed.</span>{% elif commit %}<span class="muted">Git commits are switched off for this server. The journal repo's last commit (from earlier use) is <code>{{ commit.sha | shortsha }}</code> · {{ commit.date | dt }}.</span>{% else %}<span class="muted">Git commits are switched off for this server.</span>{% endif %}</dd></div>
+      <div><dt>Sync state</dt><dd><code class="path">{{ db_path }}</code> <span class="muted">· bookkeeping about feeds (rebuildable with <code>tally-server sync rebuild-index</code>) and the people who sign in (not rebuildable: back it up)</span></dd></div>
+      <div><dt>Scheduler</dt><dd>{{ scheduler }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="facts" aria-labelledby="engine-title">
+    <h2 class="section-title" id="engine-title">Engine</h2>
+    <dl class="kv">
+      <div><dt>hledger</dt><dd>{% if hledger %}<code>{{ hledger }}</code>{% else %}<span class="muted">version unavailable</span>{% endif %}</dd></div>
+      <div><dt>API</dt><dd><a href="/v1/docs">/v1/docs</a> <span class="muted">· the same tools the agent uses</span></dd></div>
+    </dl>
+  </section>
+
+  <div class="page-foot only-phone">
+    {% if is_operator %}<a class="btn btn-quiet" href="/users">{{ icon("users") }}People</a>{% endif %}
+    {% if principal %}<a class="btn btn-quiet" href="/settings">{{ icon("user") }}Settings</a>{% endif %}
+    <form method="post" action="/logout"><button type="submit" class="btn btn-quiet">{{ icon("logout") }}Log out of this browser</button></form>
+  </div>
+</div>
+{% endblock %}

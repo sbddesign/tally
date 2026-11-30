@@ -1,0 +1,10 @@
+{
+  "window_start": "2026-09-26T17:54:51.098191+00:00",
+  "window_end": "2026-09-26T17:55:13.524849+00:00",
+  "audited_at": "2026-09-26T17:59:28.481500+00:00",
+  "log_first_timestamp": "2026-09-11T01:56:36.208000+00:00",
+  "log_last_timestamp": "2026-09-26T17:45:56.204000+00:00",
+  "truncation_count": 0,
+  "events": [],
+  "scope": "Server events in the time window; concurrent clients would require separate attribution. No prompt contents retained."
+}

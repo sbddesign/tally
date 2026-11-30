@@ -1,0 +1,19 @@
+{
+  "source_commit": "f05ff6ad8aa8c9284286173b21c49117ef82a59e",
+  "command": [
+    ".venv/bin/python",
+    "packages/tally-agent/eval-evidence/issue-131/run_optimize_uncached.py"
+  ],
+  "configuration": {
+    "TALLY_AGENT_NUM_CTX": "32768",
+    "TALLY_AGENT_PROVIDER": "ollama",
+    "TALLY_AGENT_MODEL": "gemma4:e4b-it-qat",
+    "TALLY_AGENT_API_BASE": "http://127.0.0.1:11434",
+    "TALLY_AGENT_TEMPERATURE": "0",
+    "TALLY_AGENT_MAX_TOKENS": "4000",
+    "TALLY_AGENT_THINK": "0"
+  },
+  "started_at": 1790453449.716195,
+  "finished_at": 1790454115.425751,
+  "returncode": 0
+}
